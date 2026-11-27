@@ -130,6 +130,31 @@ pre code{background:none;padding:0;font-size:inherit}
 .back-home{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 1.1rem;padding:.3rem .65rem;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;color:inherit;background:rgba(0,0,0,.07)}
 .back-home:hover{background:rgba(0,0,0,.13)}
 @media (prefers-color-scheme:dark){.back-home{background:rgba(255,255,255,.1)}}
+
+/* Documento de la tarea (rellenable y exportable a PDF) */
+.ej-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.ej-actions button{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--blue);border-radius:999px;padding:.45rem 1rem;background:var(--bg);color:var(--blue);cursor:pointer}
+.ej-actions button[hidden]{display:none}
+.tarea-pdf-msg{font-size:.8rem;color:var(--muted)}
+.td-state{font-size:.8rem;color:var(--muted);margin-left:auto}
+.tarea-doc{background:#fff;color:#1a1a1a;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:2.2rem 2.4rem;margin:1rem 0 2rem;font-size:.95rem;line-height:1.6}
+.tarea-doc .td-title{font-size:1.35rem;font-weight:700;margin:0 0 .3rem;color:#1a1a1a}
+.tarea-doc .td-meta{margin:0 0 1.6rem;color:#555;font-size:.88rem;border-bottom:2px solid #1a1a1a;padding-bottom:.8rem}
+.tarea-doc .td-sec{font-size:1.08rem;font-weight:700;color:#a3206f;margin:2rem 0 .2rem}
+.tarea-doc .td-q{font-weight:700;margin:1.1rem 0 .4rem;color:#1a1a1a}
+.tarea-doc .td-input{display:block;width:100%;box-sizing:border-box;min-height:3.2em;margin:.2rem 0 .4rem;padding:.55rem .7rem;font:inherit;font-size:.95rem;line-height:1.6;color:#1a1a1a;background:#fbfaf3;border:1px dashed #c9c3a6;border-radius:6px;resize:none;overflow:hidden}
+.tarea-doc .td-input:focus{outline:none;border:1px solid #a3206f;background:#fff}
+.tarea-doc .td-input::placeholder{color:#aaa;font-style:italic}
+.tarea-doc .td-rich{min-height:3.2em;white-space:pre-wrap;word-wrap:break-word;cursor:text}
+.tarea-doc .td-rich:empty::before{content:attr(data-ph);color:#aaa;font-style:italic}
+.tarea-doc .td-rich b{font-weight:700}
+.tarea-doc .td-tbl{overflow-x:auto;margin:.3rem 0 .6rem}
+.tarea-doc .td-tbl table{width:100%;min-width:520px;border-collapse:collapse;font-size:.88rem}
+.tarea-doc .td-tbl th,.tarea-doc .td-tbl td{border:1px solid #d6d6d6;padding:.3rem;vertical-align:top;text-align:left}
+.tarea-doc .td-tbl th{background:#f3e3ec;color:#1a1a1a;font-weight:700;padding:.45rem .5rem}
+.tarea-doc .td-tbl th[scope=row]{background:#faf3f7;width:22%}
+.tarea-doc .td-tbl .td-input{margin:0;min-height:2.6em;font-size:.88rem;line-height:1.45;padding:.35rem .45rem}
+@media (max-width:640px){.tarea-doc{padding:1.3rem 1rem}}
 </style>
 <!-- fcn-rosa:inicio · Tema rosa de Fundamentos de computación en la nube (contraste: verde azulado) -->
 <style id="fcn-rosa-css">
@@ -1980,6 +2005,24 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
       </tbody>
     </table>
   </div>
+
+  <h2 id="tarea-2-2-detalles-de-entrega">2.- Detalles de entrega</h2>
+  <ul class="pts">
+    <li><strong>Formato:</strong> Word o PDF.</li>
+    <li><strong>Nombre del archivo:</strong> <code>[NombreApellido]_IFC_FCN02_Tarea.zip</code> → <code>AliciaBarroso_IFC_FCN02_Tarea.zip</code>.</li>
+    <li>El <strong>.zip</strong> contiene el documento con las respuestas y, si quieres, anexos (cuadros comparativos, tablas o esquemas).</li>
+    <li><strong>Extensión total orientativa:</strong> 6–10 páginas.</li>
+    <li>🚫 El trabajo debe ser <strong>original y de autoría propia</strong>. ✅ Las dudas se pueden plantear en el foro del aula virtual.</li>
+  </ul>
+
+  <h2 id="tarea-2-3-resultado">3.- Resultado</h2>
+  <p>Escribe tus respuestas directamente en cada recuadro: se guardan solas. Cuando termines, descarga el PDF (<code>AliciaBarroso_IFC_FCN02_Tarea.pdf</code>).</p>
+  <div class="key">
+    <span class="key-title">Pista: el .zip</span>
+    <p>Hay que entregarlo comprimido. En el iPad: app <strong>Archivos</strong> → mantén pulsado el PDF → <strong>Comprimir</strong>. En el Mac: clic derecho → <strong>Comprimir</strong>. Como el PDF ya tiene el nombre correcto, el .zip sale como <code>AliciaBarroso_IFC_FCN02_Tarea.zip</code>.</p>
+  </div>
+  <div class="ej-actions"><button type="button" class="tarea-pdf">⬇ Descargar PDF</button><span class="tarea-pdf-msg"></span></div>
+  <div class="tarea-doc" id="tarea2-doc"></div>
 </article>
 
 
@@ -2094,6 +2137,253 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
         it.classList.add('done');
         const ok=it.querySelector('.quiz-opts [data-ok]'); if(ok) ok.classList.add('ok');
       });
+    }
+  });
+})();
+</script>
+<script id="fcn-tarea2-js">
+/* ===== Tarea FCN02: documento rellenable (se guarda solo) y PDF ===== */
+(function(){
+  const T={
+    title:'Tarea FCN02 – Economía y facturación en la nube',
+    meta:'Fundamentos de Computación en la Nube (FCN) · Curso 2026/27 · Alicia Barroso Álvarez',
+    secs:[
+      {t:'Actividad 1. Desarrollo crítico: principios de facturación en la nube', items:[
+        {k:'1.1', q:'¿En qué consiste el modelo de pago por uso y en qué se diferencia del modelo tradicional (CAPEX vs OPEX)?'},
+        {k:'1.2', q:'Ventajas que este sistema aporta a las pequeñas y medianas empresas.'},
+        {k:'1.3', q:'Ejemplos de servicios de pago por uso en AWS, Azure o Google Cloud.'}
+      ]},
+      {t:'Actividad 2. Aplicación práctica: cálculo del Coste Total de la Propiedad (TCO)', items:[
+        {k:'2.1', q:'¿Qué se entiende por TCO en proyectos cloud?'},
+        {k:'2.2', q:'Desglose de costes directos e indirectos (licencias, soporte, tiempo técnico, migración…).'},
+        {k:'2.3', q:'¿Cómo puede cambiar la decisión de un proyecto al tener en cuenta el TCO y no solo la factura mensual?'}
+      ]},
+      {t:'Actividad 3. Comparación analítica: infraestructura local vs. nube pública', items:[
+        {k:'3.1', q:'Cuadro comparativo.', tabla:{cols:['Aspecto','Infraestructura local','Nube pública'],
+          rows:['Coste inicial','Coste operativo','Escalabilidad','Mantenimiento','Seguridad','Flexibilidad','Tiempo de despliegue']}},
+        {k:'3.2', q:'¿Qué modelo conviene a una startup tecnológica? Justificación con argumentos económicos y técnicos.'}
+      ]},
+      {t:'Actividad 4. Caso práctico: empresa de e-learning', intro:'Una empresa de e-learning tiene picos de usuarios en época de exámenes y necesita controlar sus costes cloud. Actualmente usan instancias bajo demanda 24/7, sin optimización.', items:[
+        {k:'4.1', q:'¿Qué modelo de precios recomendarías (bajo demanda, reservadas, spot o combinadas) y por qué?'},
+        {k:'4.2', q:'¿Qué herramientas de monitorización de costes y presupuestos podría usar para evitar sobrecostes?'},
+        {k:'4.3', q:'¿Qué plan de soporte técnico (gratuito, estándar o premium) se ajusta mejor a esta empresa y por qué?'},
+        {k:'4.4', q:'Propón al menos dos estrategias de optimización de costes para reducir su factura mensual sin afectar la disponibilidad.'}
+      ]}
+    ]
+  };
+  const BOX='tarea2-doc', LS='fcn-tarea2', LSH='fcn-tarea2-historial', DBK='fcn-tarea2', PDF='AliciaBarroso_IFC_FCN02_Tarea.pdf';
+  const box=document.getElementById(BOX); if(!box) return;
+  const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  box.append(el('p','td-title',T.title), el('p','td-meta',T.meta));
+
+  // Guardado: cada recuadro guarda su texto y su hora; al juntar versiones gana, recuadro a recuadro, la más nueva
+  let ans={}, times={}; let docRef=null, saving=Promise.resolve(), timer=null, retry=null;
+  const txtOf=v=>String(v||'').replace(/<[^>]+>/g,'').trim();
+  const hasText=o=>Object.values(o||{}).some(v=>txtOf(v));
+  const readLocal=()=>{ try{ const raw=JSON.parse(localStorage.getItem(LS)||'{}')||{};
+    if(raw.answers) return {answers:raw.answers||{},times:raw.times||{}};
+    return {answers:raw,times:{}}; }catch(e){ return {answers:{},times:{}}; } };
+  const merge=(A,B)=>{
+    const out={answers:Object.assign({},A.answers),times:Object.assign({},A.times)};
+    Object.keys(B.answers||{}).forEach(k=>{
+      const ta=out.times[k]||0, tb=(B.times||{})[k]||0, va=out.answers[k], vb=B.answers[k];
+      const take = tb>ta || (tb===ta && txtOf(vb).length>txtOf(va).length) || (!txtOf(va) && txtOf(vb) && !(ta>tb));
+      if(take){ out.answers[k]=vb; out.times[k]=tb; }
+    }); return out; };
+  ({answers:ans,times}=readLocal());
+  // Rescate desde las copias de seguridad si un recuadro sin hora está vacío
+  try{ const h=JSON.parse(localStorage.getItem(LSH)||'[]'); for(let j=h.length-1;j>=0;j--){ const snap=JSON.parse(h[j].s); Object.keys(snap).forEach(k=>{ if(!(times[k]>0) && txtOf(snap[k]).length>txtOf(ans[k]).length){ ans[k]=snap[k]; } }); } }catch(e){}
+  const state=el('span','td-state');
+  const backup=()=>{ try{ if(!hasText(ans)) return; const h=JSON.parse(localStorage.getItem(LSH)||'[]'); const last=h[h.length-1]; const snap=JSON.stringify(ans);
+    if(!last||last.s!==snap){ h.push({t:Date.now(),s:snap}); while(h.length>50) h.shift(); localStorage.setItem(LSH,JSON.stringify(h)); } }catch(e){} };
+  const saveLocal=()=>{ ({answers:ans,times}=merge(merge({answers:ans,times},readLocal()),{answers:ans,times})); try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){} };
+  const pushRemote=(tries=0)=>{
+    if(!docRef){ state.textContent='✅ Guardado en este navegador'; return; }
+    saving=saving.then(async()=>{
+      const snap=await docRef.get(); const r=snap.exists?snap.data():null;
+      const remote=r?{answers:r.answers||{},times:r.times||{}}:{answers:{},times:{}};
+      const m=merge({answers:ans,times},remote); ans=m.answers; times=m.times;
+      await docRef.set({answers:Object.assign({},ans),times:Object.assign({},times)});
+      try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){}
+      fillAll(); state.textContent='✅ Guardado en tu cuenta';
+    }).catch(()=>{
+      state.textContent='⚠️ Reintentando guardar en tu cuenta…';
+      clearTimeout(retry); if(tries<8) retry=setTimeout(()=>pushRemote(tries+1),3000*(tries+1)); else state.textContent='⚠️ No se pudo guardar en tu cuenta (está en este navegador)';
+    });
+  };
+  const persist=k=>{ if(k!=null) times[k]=Date.now(); saveLocal(); state.textContent='Guardando…'; clearTimeout(timer); timer=setTimeout(()=>{ backup(); pushRemote(); },800); };
+  window.addEventListener('storage',ev=>{ if(ev.key!==LS) return; const m=merge({answers:ans,times},readLocal()); ans=m.answers; times=m.times; fillAll(); });
+
+  const grow=ta=>{ if(ta.tagName!=='TEXTAREA') return; ta.style.height='auto'; ta.style.height=(ta.scrollHeight+2)+'px'; };
+  const escH=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const toHtml=v=>!v?'':(/<(b|strong|i|em|br|div|p)\b/i.test(v)?v:escH(v).replace(/\n/g,'<br>'));
+  // Limpieza: solo negrita, cursiva y saltos de línea
+  const clean=root=>{
+    const out=document.createElement('div');
+    const walk=(node,into)=>{
+      node.childNodes.forEach(n=>{
+        if(n.nodeType===3){ into.appendChild(document.createTextNode(n.data)); return; }
+        if(n.nodeType!==1) return;
+        const t=n.tagName;
+        if(t==='BR'){ into.appendChild(document.createElement('br')); return; }
+        if(t==='B'||t==='STRONG'||(n.style&&(n.style.fontWeight==='bold'||+n.style.fontWeight>=600))){ const b=document.createElement('b'); walk(n,b); into.appendChild(b); return; }
+        if(t==='I'||t==='EM'){ const i=document.createElement('i'); walk(n,i); into.appendChild(i); return; }
+        if(t==='DIV'||t==='P'){ if(into.lastChild && !(into.lastChild.nodeName==='BR')) into.appendChild(document.createElement('br')); walk(n,into); return; }
+        walk(n,into);
+      });
+    };
+    walk(root,out);
+    return out.innerHTML.replace(/(<br>)+$/,'');
+  };
+
+  // Recuadros: texto con formato (rich) o celdas de tabla (texto simple)
+  const fields=[]; // {k, f}
+  const rich=k=>{
+    const f=document.createElement('div'); f.className='td-input td-rich'; f.contentEditable='true'; f.spellcheck=true; f.dataset.ph='Escribe aquí tu respuesta… (Cmd + B para negrita)';
+    f.innerHTML=toHtml(ans[k]||'');
+    f.addEventListener('input',()=>{ ans[k]=clean(f); if(!f.textContent.trim()&&!f.querySelector('br,b,i')) f.innerHTML=''; persist(k); });
+    f.addEventListener('keydown',ev=>{
+      if((ev.metaKey||ev.ctrlKey)&&!ev.shiftKey&&!ev.altKey&&['b','i'].includes(ev.key.toLowerCase())){ ev.preventDefault(); document.execCommand(ev.key.toLowerCase()==='b'?'bold':'italic'); ans[k]=clean(f); persist(k); }
+    });
+    f.addEventListener('paste',ev=>{ ev.preventDefault(); document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain')); });
+    fields.push({k,f}); return f;
+  };
+  const cell=(k,ph)=>{
+    const f=document.createElement('textarea'); f.className='td-input'; f.rows=2; f.placeholder=ph;
+    f.value=ans[k]||'';
+    f.addEventListener('input',()=>{ ans[k]=f.value; grow(f); persist(k); });
+    fields.push({k,f}); return f;
+  };
+  T.secs.forEach(s=>{
+    box.append(el('p','td-sec',s.t));
+    if(s.intro){ const p=el('p','td-q'); p.style.fontWeight='400'; p.style.fontStyle='italic'; p.textContent='Escenario: '+s.intro; box.append(p); }
+    s.items.forEach(it=>{
+      box.append(el('p','td-q',it.k+'. '+it.q));
+      if(it.tabla){
+        const wrap=el('div','td-tbl'), tb=document.createElement('table'), hr=document.createElement('tr');
+        it.tabla.cols.forEach(c=>hr.append(el('th',null,c))); const th=document.createElement('thead'); th.append(hr); tb.append(th);
+        const bd=document.createElement('tbody');
+        it.tabla.rows.forEach((r,ri)=>{ const tr=document.createElement('tr'); const h=el('th',null,r); h.scope='row'; tr.append(h);
+          it.tabla.cols.slice(1).forEach((c,ci)=>{ const td=document.createElement('td'); td.append(cell(it.k+'|'+ri+'|'+ci,c+'…')); tr.append(td); });
+          bd.append(tr); });
+        tb.append(bd); wrap.append(tb); box.append(wrap);
+      } else box.append(rich(it.k));
+    });
+  });
+
+  // Guardado a prueba de fallos: cada segundo (y al salir de un recuadro, cambiar de pestaña o cerrar) guarda si algo ha cambiado
+  const valOf=({f})=>f.tagName==='TEXTAREA'?f.value:clean(f);
+  const sweep=()=>{ let changed=false; fields.forEach(x=>{ const v=valOf(x); if((ans[x.k]||'')!==v){ ans[x.k]=v; times[x.k]=Date.now(); changed=true; } }); if(changed) persist(); };
+  setInterval(sweep,1000);
+  fields.forEach(({f})=>{ ['keyup','blur','paste','cut','drop'].forEach(ev=>f.addEventListener(ev,()=>setTimeout(sweep,0))); });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ sweep(); clearTimeout(timer); backup(); pushRemote(); } });
+  window.addEventListener('pagehide',()=>{ sweep(); try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){} });
+  const growAll=()=>fields.forEach(({f})=>grow(f));
+  const fillAll=()=>fields.forEach(({k,f})=>{ if(document.activeElement===f) return; if(f.tagName==='TEXTAREA'){ f.value=ans[k]||''; grow(f); } else f.innerHTML=toHtml(ans[k]||''); });
+  requestAnimationFrame(growAll);
+  document.querySelectorAll('.tema-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(growAll,50)));
+  window.addEventListener('hashchange',()=>setTimeout(growAll,50));
+  window.addEventListener('resize',()=>setTimeout(growAll,50));
+  const useCap=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  Promise.all([useCap('db'),useCap('user')]).then(async([d,u])=>{
+    if(!d||!u) return; const id=await u.id().catch(()=>null); if(!id) return;
+    docRef=d.doc('data/users/'+id+'/'+DBK);
+    backup(); pushRemote();
+  });
+
+  // PDF
+  const art=box.closest('article'), btn=art.querySelector('.tarea-pdf'), msg=art.querySelector('.tarea-pdf-msg');
+  btn.parentElement.appendChild(state);
+  const dlP=((window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null)).then(d=>d||{save:async({filename,data})=>{ const u=URL.createObjectURL(data), a=document.createElement('a'); a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }});
+  const loadPdf=()=>new Promise((ok,ko)=>{ if(window.jspdf) return ok(window.jspdf); const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload=()=>ok(window.jspdf); sc.onerror=ko; document.head.appendChild(sc); });
+  btn.addEventListener('click',async()=>{
+    sweep();
+    const dl=await dlP;
+    msg.textContent='Preparando el PDF…';
+    try{
+      const {jsPDF}=await loadPdf();
+      const doc=new jsPDF({unit:'mm',format:'a4'}); const W=210, M=20, CW=W-2*M; let y=M;
+      const need=h=>{ if(y+h>297-M){ doc.addPage(); y=M; } };
+      let IND=0, BAR=false; const ACOL=[30,60,110], BCOL=[163,32,111], SCOL=[163,32,111];
+      const bar=lh=>{ if(!BAR) return; doc.setFillColor(...BCOL); doc.rect(M+1.5,y,0.9,lh,'F'); };
+      const write=(txt,font,style,size,gap,color)=>{
+        doc.setFont(font,style); doc.setFontSize(size);
+        const lines=doc.splitTextToSize(txt,CW-IND); const lh=size*0.42;
+        lines.forEach(l=>{ need(lh); bar(lh); doc.setTextColor(...(color||[26,26,26])); doc.text(l,M+IND,y+lh*0.8); y+=lh; }); y+=gap;
+      };
+      const richParas=node=>{
+        const paras=[[]]; const walk=(n,b,it)=>{ n.childNodes.forEach(c=>{
+          if(c.nodeType===3){ paras[paras.length-1].push({t:c.data,b,i:it}); return; }
+          if(c.nodeType!==1) return;
+          if(c.tagName==='BR'){ paras.push([]); return; }
+          const isB=b||c.tagName==='B'||c.tagName==='STRONG', isI=it||c.tagName==='I'||c.tagName==='EM';
+          if(c.tagName==='DIV'||c.tagName==='P'){ if(paras[paras.length-1].length) paras.push([]); walk(c,isB,isI); paras.push([]); return; }
+          walk(c,isB,isI); }); };
+        walk(node,false,false); return paras;
+      };
+      const writeRich=(paras,size)=>{
+        const lh=size*0.42; doc.setFontSize(size);
+        const fontOf=r=>r.b&&r.i?'bolditalic':r.b?'bold':r.i?'italic':'normal';
+        paras.forEach(runs=>{
+          const words=[]; runs.forEach(r=>r.t.split(/(\s+)/).forEach(w=>{ if(w) words.push({t:w,st:fontOf(r)}); }));
+          let line=[], lw=0;
+          const flush=()=>{ while(line.length&&/^\s+$/.test(line[line.length-1].t)) line.pop(); need(lh); bar(lh); doc.setTextColor(...ACOL); let x=M+IND; line.forEach(w=>{ doc.setFont('helvetica',w.st); doc.text(w.t,x,y+lh*0.8); x+=doc.getTextWidth(w.t); }); y+=lh; line=[]; lw=0; };
+          if(!words.length){ need(lh); bar(lh); y+=lh; return; }
+          words.forEach(w=>{ doc.setFont('helvetica',w.st); const ww=doc.getTextWidth(w.t);
+            if(/^\s+$/.test(w.t)){ if(line.length){ line.push(w); lw+=ww; } return; }
+            if(lw+ww>CW-IND && line.length) flush();
+            line.push(w); lw+=ww; });
+          if(line.length) flush();
+        });
+      };
+      const writeTable=it=>{
+        const size=9.5, lh=size*0.42, pad=1.8, cols=it.tabla.cols.length;
+        const cw=[CW*0.24].concat(Array(cols-1).fill(CW*0.76/(cols-1)));
+        const row=(cells,head,label)=>{
+          doc.setFontSize(size);
+          const lines=cells.map((c,ci)=>{ doc.setFont('helvetica',(head||ci===0)?'bold':'normal'); return doc.splitTextToSize(c||'',cw[ci]-2*pad); });
+          const h=Math.max(...lines.map(l=>l.length),1)*lh+2*pad;
+          need(h);
+          let x=M;
+          lines.forEach((ls,ci)=>{
+            if(head){ doc.setFillColor(243,227,236); doc.rect(x,y,cw[ci],h,'F'); }
+            else if(ci===0){ doc.setFillColor(250,243,247); doc.rect(x,y,cw[ci],h,'F'); }
+            doc.setDrawColor(200,200,200); doc.setLineWidth(0.2); doc.rect(x,y,cw[ci],h);
+            doc.setFont('helvetica',(head||ci===0)?'bold':'normal');
+            doc.setTextColor(...((head||ci===0)?[26,26,26]:ACOL));
+            ls.forEach((l,li)=>doc.text(l,x+pad,y+pad+lh*(li+0.8)));
+            x+=cw[ci];
+          });
+          y+=h;
+        };
+        row(it.tabla.cols,true);
+        it.tabla.rows.forEach((r,ri)=>row([r].concat(it.tabla.cols.slice(1).map((c,ci)=>(ans[it.k+'|'+ri+'|'+ci]||'').trim())),false));
+        y+=4;
+      };
+      write(T.title,'helvetica','bold',16,2);
+      write(T.meta,'helvetica','normal',10,3,[85,85,85]);
+      doc.setDrawColor(26,26,26); doc.setLineWidth(0.5); doc.line(M,y,W-M,y); y+=6;
+      const byK={}; fields.forEach(x=>{ byK[x.k]=x.f; });
+      T.secs.forEach(s=>{
+        need(20); y+=4; write(s.t,'helvetica','bold',13,2,SCOL);
+        if(s.intro) write('Escenario: '+s.intro,'helvetica','italic',10.5,2,[70,70,70]);
+        s.items.forEach(it=>{
+          need(14); y+=2; write(it.k+'. '+it.q,'helvetica','bold',11,2.5);
+          if(it.tabla){ writeTable(it); return; }
+          IND=6; BAR=true; y+=1;
+          const paras=richParas(byK[it.k]);
+          if(!paras.some(p=>p.some(r=>r.t.trim()))) write('Respuesta pendiente.','helvetica','italic',10.5,3,[150,150,150]);
+          else { writeRich(paras,10.5); y+=3; }
+          IND=0; BAR=false;
+        });
+      });
+      const pages=doc.getNumberOfPages();
+      if(pages>1){ for(let n=1;n<=pages;n++){ doc.setPage(n); doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(120,120,120); doc.text('Página '+n+' de '+pages,W/2,297-10,{align:'center'}); } }
+      await dl.save({filename:PDF,data:doc.output('blob')});
+      msg.textContent='✅ PDF descargado';
+    }catch(e){
+      if(e&&e.code==='declined'){ msg.textContent=''; return; }
+      msg.textContent='No se pudo generar el PDF'+(e&&e.code?' ('+e.code+')':'')+'. Recarga e inténtalo de nuevo.';
     }
   });
 })();
