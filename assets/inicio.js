@@ -121,8 +121,9 @@
   // El calendario es solo para organizarse; los plazos de verdad son los del temario.
   const finReal = t => (t.fin && /^\d{4}-/.test(t.fin)) ? parseISO(t.fin) : null;
   const tareaHecha = t => t.estado === 'Terminado' || !!t.tarea;
+  const conTarea = t => !t.sinTarea;   // sinTarea: true en datos.js → esa unidad no tiene tarea
   function pendientesTem() {
-    return D.temario.filter(t => finReal(t) && !tareaHecha(t))
+    return D.temario.filter(t => conTarea(t) && finReal(t) && !tareaHecha(t))
       .map(t => ({ t, a: asig(t.asig), d: finReal(t) })).sort((p, q) => p.d - q.d);
   }
   function pintarHoySub() {
@@ -131,7 +132,7 @@
     const tarde = lTarde.length, semana = lSemana.length;
     // Al pasar el ratón por el contador se ve qué entregas son
     const quien = l => l.map(p => `${nomCorto(p.a)} · Tema ${p.t.tema} · ${fmtCorta(p.d)}`).join('\n');
-    const temas = D.temario.filter(t => /^\d+$/.test(t.tema));
+    const temas = D.temario.filter(t => /^\d+$/.test(t.tema) && conTarea(t));
     const hechos = temas.filter(tareaHecha).length;
     const chip = (cls, ico, html, tit) => `<span class="stat ${cls}"${tit ? ` title="${esc(tit)}"` : ''}><span class="stat-ico" aria-hidden="true">${ico}</span>${html}</span>`;
     $('#hoySub').innerHTML = [
@@ -456,7 +457,7 @@
       dias.forEach((d, i) => {
         if (!enMes[i]) { html += `<span class="mini-fuera" style="grid-column:${i + 1}"></span>`; return; }
         const s = iso(d), n = diffDays(d, HOY);
-        const plazo = D.temario.some(t => (t.fin || '').slice(0, 10) === s && !tareaHecha(t));
+        const plazo = D.temario.some(t => conTarea(t) && (t.fin || '').slice(0, 10) === s && !tareaHecha(t));
         const cls = ['mini-d', n < 0 ? 'pasado' : '', n === 0 ? 'es-hoy' : '', i >= 5 ? 'finde' : ''].filter(Boolean).join(' ');
         html += `<span class="${cls}" data-d="${s}" style="grid-column:${i + 1}"></span>` +
           `<b class="mini-num${i >= 5 ? ' finde' : ''}${n < 0 ? ' pasado' : ''}${plazo ? ' plazo' : ''}" style="grid-column:${i + 1}">${d.getDate()}</b>`;
@@ -493,7 +494,7 @@
   const pop = $('#miniPop');
   function infoDia(s) {
     const evs = entregas.filter(e => s >= e.desde.slice(0, 10) && s <= (e.hasta || e.desde).slice(0, 10));
-    const plazos = D.temario.filter(t => (t.fin || '').slice(0, 10) === s);
+    const plazos = D.temario.filter(t => conTarea(t) && (t.fin || '').slice(0, 10) === s);
     const d = parseISO(s);
     let h = `<p class="pop-t">${cap(d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>`;
     if (plazos.length) h += '<p class="pop-sec">Plazo de entrega (temario)</p><ul>' + plazos.map(t => {
@@ -763,6 +764,7 @@
   // Color de la fila: verde si está hecho; rojo si se ha pasado el plazo; amarillo si caduca en 5 días o menos
   function claseFila(t) {
     if (t.estado === 'Terminado' || t.tarea) return 'fila-terminado';
+    if (t.sinTarea) return '';
     const fin = t.fin && /^\d{4}-/.test(t.fin) ? parseISO(t.fin) : null;
     if (!fin) return '';
     const n = diffDays(fin, HOY);
@@ -784,7 +786,7 @@
       const k = esc(keyTem(t));
       // Nota y estado se editan siempre; título y fechas, solo con "Editar"
       const inp = (campo, cls, ph) => `<input class="tem-in ${cls}" data-k="${k}" data-campo="${campo}" value="${esc(t[campo])}" placeholder="${ph}" aria-label="${campo} del tema ${esc(t.tema)}">`;
-      const chkTarea = `<input type="checkbox" class="check tem-tarea" data-k="${k}" ${t.tarea ? 'checked' : ''} aria-label="Tarea del tema ${esc(t.tema)} hecha">`;
+      const chkTarea = t.sinTarea ? '<span class="sin-tarea" title="Esta unidad no tiene tarea">Sin tarea</span>' : `<input type="checkbox" class="check tem-tarea" data-k="${k}" ${t.tarea ? 'checked' : ''} aria-label="Tarea del tema ${esc(t.tema)} hecha">`;
       const ICONO = { 'Pendiente': '○', 'En curso': '◐', 'Terminado': '✓' };
       const sel = `<span class="pill-estado ${estCls || 'pendiente'}"><select class="tem-in" data-k="${k}" data-campo="estado" aria-label="estado del tema ${esc(t.tema)}">${
         [...new Set([...ESTADOS, t.estado].filter(Boolean))].map(e => `<option value="${esc(e)}"${e === t.estado ? ' selected' : ''}>${ICONO[e] || '•'} ${esc(e)}</option>`).join('')}</select></span>`;
