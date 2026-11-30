@@ -157,6 +157,7 @@ window.DAW = {
     {"asig": "python", "texto": "UT2 23:59", "desde": "2026-11-25", "hasta": "2026-11-26"},
     {"asig": "dwec", "texto": "UT3 fin de plazo", "desde": "2026-11-26"},
     {"asig": "fcn", "texto": "fin UT3", "desde": "2026-12-01"},
+    {"asig": "otro", "texto": "🤖 Activar Copilot (GitHub estudiante): github.com/settings/copilot", "desde": "2026-12-03"},
     {"asig": "dasp", "texto": "UT2", "desde": "2026-12-04"},
     {"asig": "dwes", "texto": "UT2 (cierra 27/11 00:00)", "desde": "2026-11-26"},
     {"asig": "dwec", "texto": "UT4 fin de plazo", "desde": "2026-12-18"},
