@@ -126,6 +126,12 @@
     return D.temario.filter(t => conTarea(t) && finReal(t) && !tareaHecha(t))
       .map(t => ({ t, a: asig(t.asig), d: finReal(t) })).sort((p, q) => p.d - q.d);
   }
+  // Unidades sin tarea que aún no han terminado: salen en "Próximas entregas" con la etiqueta «Sin tarea»
+  // (no cuentan en los contadores de arriba ni en el temario)
+  function sinTareaProximas() {
+    return D.temario.filter(t => t.sinTarea && finReal(t) && t.estado !== 'Terminado' && startOfDay(finReal(t)) >= HOY)
+      .map(t => ({ t, a: asig(t.asig), d: finReal(t), sin: true }));
+  }
   function pintarHoySub() {
     const pend = pendientesTem();
     const lTarde = pend.filter(p => p.d < HOY), lSemana = pend.filter(p => p.d >= HOY && diffDays(p.d, HOY) <= 7);
@@ -169,10 +175,10 @@
     pintarHoySub();
     const ul = $('#proxEntregas'), mas = $('#proxMas');
     const todas = pendientesTem();   // primero las atrasadas, luego las próximas
-    const lista = todas;
+    const lista = todas.concat(sinTareaProximas()).sort((p, q) => p.d - q.d);
     if (!lista.length) { ul.innerHTML = '<li class="vacio">No hay tareas pendientes. 🎉</li>'; mas.hidden = true; return; }
     ul.innerHTML = '';
-    lista.forEach(({ t, a, d }) => {
+    lista.forEach(({ t, a, d, sin }) => {
       const c = cuando(d);
       const hora = (t.fin || '').slice(11);
       const ICO_RES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>';
@@ -182,14 +188,17 @@
       const li = document.createElement('li');
       li.className = 'prox-item';
       const fila = claseFila(t); if (fila) li.classList.add(fila);   // mismos colores que el temario
-      li.innerHTML = `<input type="checkbox" class="check" aria-label="Marcar la tarea del tema ${esc(t.tema)} como hecha">
+      if (sin) li.classList.add('prox-sin');
+      li.innerHTML = `<input type="checkbox" class="check" aria-label="${sin ? `Completar el tema ${esc(t.tema)} (sin tarea): poner la nota de la evaluación` : `Marcar la tarea del tema ${esc(t.tema)} como hecha`}">`
+        + `
         <span class="li-t">
           <span class="li-cab">${tag(a)}<span class="li-tit" title="${esc(t.titulo)}">${esc(t.titulo) || 'Tema ' + esc(t.tema)}</span></span>
-          <small class="li-pie">Tema ${esc(t.tema)} · ${fmtCorta(d)}${hora ? ' · ' + hora : ''}</small>
+          <small class="li-pie">${sin ? '<span class="sin-tarea">Sin tarea</span> ' : ''}Tema ${esc(t.tema)} · ${sin ? 'fin de unidad ' : ''}${fmtCorta(d)}${hora ? ' · ' + hora : ''}</small>
         </span>
         <span class="li-acc">${res}<a class="li-ico ir-tem" href="#temario" data-asig="${esc(t.asig)}" data-k="${esc(keyTem(t))}" title="Ver en el temario" aria-label="Ver el tema ${esc(t.tema)} en el temario">${ICO_TEM}</a></span>
         <span class="cuando ${c.cls}">${esc(c.txt)}</span>`;
-      li.querySelector('input').addEventListener('change', ev => {
+      const chk = li.querySelector('input');
+      if (chk) chk.addEventListener('change', ev => {
         if (ev.target.checked) abrirCompletar(t, ev.target);
       });
       ul.appendChild(li);
@@ -216,7 +225,10 @@
     tarTema = t; tarCheck = chk;
     const a = asig(t.asig);
     $('#tarSub').innerHTML = `${tag(a)} Tema ${esc(t.tema)} · ${esc(t.titulo)}`;
-    tfrm.tarea.value = 'hecha';   // por defecto: hecha y entregada
+    // Unidad sin tarea: se completa igual, con la nota de la evaluación (autoevaluación/examen)
+    $('#tarDlgT').textContent = t.sinTarea ? 'Completar unidad (sin tarea)' : 'Completar tarea';
+    tfrm.nota.placeholder = t.sinTarea ? 'nota de la evaluación, p. ej. 8,5' : 'p. ej. 8,5';
+    tfrm.tarea.value = t.sinTarea ? 'sin' : 'hecha';   // por defecto: hecha y entregada
     tfrm.nota.value = t.nota || '';
     tfrm.terminado.checked = true;
     if (tdlg.showModal) tdlg.showModal(); else tdlg.setAttribute('open', '');
@@ -317,7 +329,12 @@
   }
 
   /* ---------- Calendario ---------- */
-  let mesVista = new Date(HOY.getFullYear(), HOY.getMonth(), 1);
+  // Mes con el que se abre: el actual, salvo en los 3 últimos días del mes, que ya se abre el siguiente
+  const MES_INICIAL = (() => {
+    const ultimo = new Date(HOY.getFullYear(), HOY.getMonth() + 1, 0).getDate();
+    return new Date(HOY.getFullYear(), HOY.getMonth() + (HOY.getDate() > ultimo - 3 ? 1 : 0), 1);
+  })();
+  let mesVista = new Date(MES_INICIAL);
   const filtro = { entregas: true, tutorias: false };
   const movil = () => window.matchMedia('(max-width:640px)').matches;
   const calA = a => ({ nombre: a.corto, texto: a.tinta, ...(a.cal || {}), fondo: a.color });
@@ -429,7 +446,7 @@
   }
 
   /* ---------- Calendario pequeño (cabecera): mes actual ---------- */
-  let miniMes = new Date(HOY.getFullYear(), HOY.getMonth(), 1);
+  let miniMes = new Date(MES_INICIAL);
   // Réplica en pequeño del calendario grande: semanas con barras (entregas), fondos (eventos personales)
   // y, subrayado en rojo, el día en que acaba el plazo real de un tema del temario.
   function pintarMiniCal() {
@@ -699,6 +716,13 @@
   const CAMPOS_TEM = ['titulo', 'inicio', 'fin', 'nota', 'estado'];
   const ESTADOS = ['Pendiente', 'En curso', 'Terminado'];
   const keyTem = t => t.asig + '|' + t.tema;
+  // Aula virtual: sección del tema (course/section.php?id=…); si aún no está, la sección «general» o la portada del curso
+  function enlaceAula(a, t) {
+    const AULA = 'https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas';
+    const au = a && a.aula; if (!au) return '';
+    const sid = (au.temas || {})[t.tema] || au.general;
+    return sid ? `${AULA}/course/section.php?id=${sid}` : `${AULA}/course/view.php?id=${au.curso}`;
+  }
   // Estado de la tarea: 'hecha' (tarea: true), 'sin' (sinTarea: true), 'caducada' (caducada: true) o '' (pendiente)
   const estadoTarea = t => t.tarea ? 'hecha' : t.sinTarea ? 'sin' : t.caducada ? 'caducada' : '';
   function setEstadoTarea(t, v) {
@@ -791,6 +815,11 @@
       const estCls = t.estado === 'Terminado' ? 'terminado' : t.estado === 'En curso' ? 'en-curso' : '';
       const tieneRes = a.archivo && (a.resumidos || []).includes(Number(t.tema));
       const k = esc(keyTem(t));
+      // Enlace a la unidad en el aula virtual (Moodle)
+      const urlAula = enlaceAula(a, t);
+      const aula = urlAula
+        ? `<a class="aula-btn" href="${esc(urlAula)}" target="_blank" rel="noopener" style="--c:${a.color};--t:${a.tinta}" title="Abrir el tema ${esc(t.tema)} en el aula virtual${a.aula && a.aula.temas && a.aula.temas[t.tema] ? '' : ' (aún no publicado: abre el curso)'}">Aula<span aria-hidden="true"> ↗</span></a>`
+        : '';
       // El título lleva al resumen del tema (si lo hay)
       const titulo = tieneRes
         ? `<a class="tit-res" href="${esc(a.archivo)}#tema-${t.tema}" title="Abrir el resumen del tema ${esc(t.tema)}">${esc(t.titulo)}<span aria-hidden="true"> →</span></a>`
@@ -804,12 +833,12 @@
         [...new Set([...ESTADOS, t.estado].filter(Boolean))].map(e => `<option value="${esc(e)}"${e === t.estado ? ' selected' : ''}>${ICONO[e] || '•'} ${esc(e)}</option>`).join('')}</select></span>`;
       if (editandoTem) {
         return `<tr class="${claseFila(t)}">
-          <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td>${inp('titulo', 'tem-tit', 'Título')}</td>
+          <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td class="td-aula">${aula}</td><td>${inp('titulo', 'tem-tit', 'Título')}</td>
           <td>${inp('inicio', 'mono', 'AAAA-MM-DD')}</td><td>${inp('fin', 'mono', 'AAAA-MM-DD hh:mm')}</td>
           <td>${inp('nota', 'mono tem-nota', '—')}</td><td class="td-tarea">${chkTarea}</td><td>${sel}</td></tr>`;
       }
       return `<tr class="${claseFila(t)}">
-        <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td>${titulo}</td>
+        <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td class="td-aula">${aula}</td><td>${titulo}</td>
         <td class="mono">${esc(fmtNum(t.inicio))}</td><td class="mono">${esc(fmtNum((t.fin || '').slice(0, 10)))}</td>
         <td>${inp('nota', 'mono tem-nota', '—')}</td><td class="td-tarea">${chkTarea}</td><td>${sel}</td></tr>`;
     }).join('');

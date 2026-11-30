@@ -331,6 +331,13 @@ th[aria-sort="ascending"] .sort-ic,th[aria-sort="descending"] .sort-ic{opacity:1
 
 /* Columna Tarea */
 #temTabla td.td-tarea,#temTabla th[data-col="tarea"]{text-align:center}
+/* Columna "Aula": enlace al tema en el aula virtual */
+#temTabla td.td-aula,#temTabla th.th-aula{text-align:center;white-space:nowrap}
+.aula-btn{display:inline-flex;align-items:center;padding:.18rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;
+  background:color-mix(in srgb,var(--c,#ddd) 55%,transparent);color:var(--t,inherit);border:1px solid color-mix(in srgb,var(--c,#ddd) 90%,#000 8%);transition:transform .12s,background .12s}
+.aula-btn:hover{background:var(--c,#ddd);transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .aula-btn{color:var(--ink);background:color-mix(in srgb,var(--c,#ddd) 22%,transparent)}}
+.aula-ej{--c:#dedede;font-size:.72rem;padding:.05rem .45rem}
 .td-tarea .check{margin:0 auto}
 /* Tarea: etiqueta de texto con borde fino (distinta de la píldora rellena del estado del tema) */
 .pill-tarea{--tf:var(--muted);--tl:transparent;position:relative;display:inline-flex;align-items:center;border-radius:6px;color:var(--tf);border:1px dashed var(--tl)}
@@ -469,6 +476,10 @@ a.mini-asig-it[href]:hover{background:var(--chip)}
 .li-acc{display:grid;grid-template-columns:repeat(2,1.85rem);gap:.3rem}
 .li-ico-vacio{visibility:hidden}
 .prox-item .cuando{min-width:8.6rem;text-align:center;box-sizing:border-box}
+/* Unidad sin tarea en "Próximas entregas": más apagada; se completa con la nota de la evaluación */
+.lista li.prox-sin .li-t,.lista li.prox-sin .cuando{opacity:.72}
+.sin-tarea{display:inline-block;margin-right:.3rem;padding:.05rem .45rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.02em;
+  color:var(--muted);border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
 .li-ico{display:grid;place-items:center;width:1.85rem;height:1.85rem;border-radius:8px;color:var(--muted);background:transparent;border:1px solid transparent;
   transition:background .15s,color .15s,border-color .15s}
 .li-ico svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

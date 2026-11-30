@@ -34,6 +34,7 @@ Solo se edita `data/datos.js`:
 - Nuevo tema resumido → añadir su número a `resumidos` de la asignatura (activa el enlace "Resumen →" del temario).
 - Tarea hecha → copiar sus archivos a `tareas/<id>/<ID0N>/`; en el artículo de la tarea del resumen, añadir al final `h2` «2.- Mi entrega» (id `tarea-N-2-mi-entrega`) con botones (▶ Ejecutar, PDF/zip) y el código en `<pre class="vsc"><code>` coloreado con `herramientas/colorea.py` (`colorea.js()` / `colorea.htm()`; el CSS `.vsc` está en dwec.html); en `datos.js`, `tareas: {"N": "asignaturas/<id>.html#tarea-N-2-mi-entrega"}`; botón «📂» en la fila `.tema-extra` del principio del tema; archivos a `sw.js`.
 - Nuevo vídeo de canción → añadir a `videos` de la asignatura (`{"N": "canciones/<id>-tema-N.html"}`). Añadir también el archivo a `sw.js`.
+- Enlace al aula virtual (columna «Aula» del temario) → `aula: {curso, general?, temas: {"N": idSección}}` en la asignatura; la sección se abre con `course/section.php?id=…`. PHP: solo secciones del grupo V1. Si un tema aún no tiene sección, se abre `general` o la portada del curso.
 - Nueva asignatura con resumen → crear `asignaturas/<id>.html` y poner `archivo: 'asignaturas/<id>.html'`.
 
 ### Añadir un tema a un resumen (`asignaturas/<id>.html`)

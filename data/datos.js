@@ -9,6 +9,7 @@ window.DAW = {
   grupo: 'V1',
 
   // archivo: ruta del resumen (null = aún no hay resumen). resumidos: números de tema que ya están en el resumen.
+  // aula: curso del aula virtual y, por tema, el id de su sección (course/section.php?id=…). Si un tema aún no tiene sección, se abre «general» o la portada del curso. PHP: secciones del grupo V1.
   // videos: { número de tema: ruta del vídeo con la canción } (se enlaza desde el resumen).
   // tareas: { número de tema: apartado «Mi entrega» de la tarea en el resumen } 
   // enlaces (opcional): botones extra en la tarjeta, p. ej. [{"texto": "Editor de código", "url": "https://…"}].
@@ -16,13 +17,13 @@ window.DAW = {
   // color: color de la asignatura (portada, calendario, temario…). tinta: texto oscuro sobre ese color.
   // cal.nombre: nombre corto que se ve en la leyenda, el calendario y el temario. cal.texto: color de acento (negrita) del calendario.
   asignaturas: [
-    {"id": "dwec", "siglas": "DWEC", "nombre": "Desarrollo Web en Entorno Cliente", "corto": "JavaScript", "color": "#cdebc8", "tinta": "#1f3d1a", "archivo": "asignaturas/dwec.html", "resumidos": [1, 2, 3, 4], "videos": {"3": "canciones/dwec-tema-3.html"}, "tareas": {"2": "asignaturas/dwec.html#tarea-2-2-mi-entrega", "3": "asignaturas/dwec.html#tarea-3-2-mi-entrega"}, "claude": "https://claude.ai/chat/38ae474c-08a2-4be5-98c2-cb6b34a62fbc", "claudeNombre": "chat de JavaScript", "cal": {"nombre": "JS", "texto": "#2d8a3c"}, "emoji": "💚"},
-    {"id": "dwes", "siglas": "DWES", "nombre": "Desarrollo Web en Entorno Servidor", "corto": "PHP", "color": "#fac3c3", "tinta": "#4a1414", "archivo": "asignaturas/dwes.html", "resumidos": [1, 2], "enlaces": [{"texto": "Editor de código", "url": "https://fictional-space-doodle-v9gv9rp7phpvvr.github.dev/"}], "cal": {"nombre": "PHP", "texto": "#b3272d"}, "claude": "https://claude.ai/chat/9de5b60a-d12a-4961-a187-84e0fde3a254", "claudeNombre": "chat de PHP", "emoji": "🐘"},
-    {"id": "python", "siglas": "PY", "nombre": "Python", "corto": "Python", "color": "#c9ecfa", "tinta": "#0f3550", "archivo": "asignaturas/python.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Python", "texto": "#1683b9"}, "claude": "https://claude.ai/chat/03234ef7-32d1-40cf-a4cc-03f96fed9923", "claudeNombre": "chat de Python", "emoji": "🐍"},
-    {"id": "fcn", "siglas": "FCN", "aviso": "Tarea solo en UT2", "nombre": "Fundamentos de Computación en la Nube", "corto": "Nube", "color": "#fbcfe8", "tinta": "#4d1238", "archivo": "asignaturas/fcn.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Nube", "texto": "#c3268a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Fundamentos de la nube", "emoji": "☁️"},
-    {"id": "dasp", "siglas": "DASP", "nombre": "Digitalización aplicada a los sectores productivos", "corto": "Digitalización", "color": "#dedede", "tinta": "#2a2a2a", "archivo": "asignaturas/dasp.html", "resumidos": [1, 2], "cal": {"nombre": "Digitalización", "texto": "#5a5a5a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Digitalización", "emoji": "💾"},
-    {"id": "sasp", "siglas": "SASP", "nombre": "Sostenibilidad aplicada al sistema productivo", "corto": "Sostenibilidad", "color": "#fbe98c", "tinta": "#3d3200", "archivo": "asignaturas/sasp.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Sostenibilidad", "texto": "#9a7b00"}, "claude": "https://claude.ai/chat/878eee28-32bc-4291-9077-82a4b1d0dc1e", "claudeNombre": "chat de Sostenibilidad", "emoji": "🌱"},
-    {"id": "despliegue", "siglas": "DESP", "nombre": "Despliegue de Aplicaciones Web", "corto": "Despliegue", "color": "#e3d2fb", "tinta": "#33175c", "archivo": "asignaturas/despliegue.html", "resumidos": [1, 2], "cal": {"nombre": "Despliegue", "texto": "#7f45cf"}, "emoji": "🚀"}
+    {"id": "dwec", "aula": {"curso": 1631, "temas": {"1": 21793, "2": 21794, "3": 21795, "4": 21796, "5": 21797, "6": 21798, "7": 21799, "8": 22159}}, "siglas": "DWEC", "nombre": "Desarrollo Web en Entorno Cliente", "corto": "JavaScript", "color": "#cdebc8", "tinta": "#1f3d1a", "archivo": "asignaturas/dwec.html", "resumidos": [1, 2, 3, 4], "videos": {"3": "canciones/dwec-tema-3.html"}, "tareas": {"2": "asignaturas/dwec.html#tarea-2-2-mi-entrega", "3": "asignaturas/dwec.html#tarea-3-2-mi-entrega"}, "claude": "https://claude.ai/chat/38ae474c-08a2-4be5-98c2-cb6b34a62fbc", "claudeNombre": "chat de JavaScript", "cal": {"nombre": "JS", "texto": "#2d8a3c"}, "emoji": "💚"},
+    {"id": "dwes", "aula": {"curso": 796, "general": 34808, "temas": {"1": 34809, "2": 35044}}, "siglas": "DWES", "nombre": "Desarrollo Web en Entorno Servidor", "corto": "PHP", "color": "#fac3c3", "tinta": "#4a1414", "archivo": "asignaturas/dwes.html", "resumidos": [1, 2], "enlaces": [{"texto": "Editor de código", "url": "https://fictional-space-doodle-v9gv9rp7phpvvr.github.dev/"}], "cal": {"nombre": "PHP", "texto": "#b3272d"}, "claude": "https://claude.ai/chat/9de5b60a-d12a-4961-a187-84e0fde3a254", "claudeNombre": "chat de PHP", "emoji": "🐘"},
+    {"id": "python", "aula": {"curso": 2023, "temas": {"1": 27333, "2": 27334, "3": 27335}}, "siglas": "PY", "nombre": "Python", "corto": "Python", "color": "#c9ecfa", "tinta": "#0f3550", "archivo": "asignaturas/python.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Python", "texto": "#1683b9"}, "claude": "https://claude.ai/chat/03234ef7-32d1-40cf-a4cc-03f96fed9923", "claudeNombre": "chat de Python", "emoji": "🐍"},
+    {"id": "fcn", "aula": {"curso": 2022, "temas": {"1": 27307, "2": 27764, "3": 27771, "4": 27770, "5": 27769, "6": 27768, "7": 27766, "8": 27765, "9": 27772}}, "siglas": "FCN", "aviso": "Tarea solo en UT2", "nombre": "Fundamentos de Computación en la Nube", "corto": "Nube", "color": "#fbcfe8", "tinta": "#4d1238", "archivo": "asignaturas/fcn.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Nube", "texto": "#c3268a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Fundamentos de la nube", "emoji": "☁️"},
+    {"id": "dasp", "aula": {"curso": 1702, "temas": {"1": 23318, "2": 23340, "3": 23341, "4": 23337, "5": 23336, "6": 28130}}, "siglas": "DASP", "nombre": "Digitalización aplicada a los sectores productivos", "corto": "Digitalización", "color": "#dedede", "tinta": "#2a2a2a", "archivo": "asignaturas/dasp.html", "resumidos": [1, 2], "cal": {"nombre": "Digitalización", "texto": "#5a5a5a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Digitalización", "emoji": "💾"},
+    {"id": "sasp", "aula": {"curso": 1701, "temas": {"1": 23329, "2": 23330, "3": 23331}}, "siglas": "SASP", "nombre": "Sostenibilidad aplicada al sistema productivo", "corto": "Sostenibilidad", "color": "#fbe98c", "tinta": "#3d3200", "archivo": "asignaturas/sasp.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Sostenibilidad", "texto": "#9a7b00"}, "claude": "https://claude.ai/chat/878eee28-32bc-4291-9077-82a4b1d0dc1e", "claudeNombre": "chat de Sostenibilidad", "emoji": "🌱"},
+    {"id": "despliegue", "aula": {"curso": 797, "temas": {"1": 9789, "2": 9790, "3": 9791, "4": 9792, "5": 9793, "6": 9794}}, "siglas": "DESP", "nombre": "Despliegue de Aplicaciones Web", "corto": "Despliegue", "color": "#e3d2fb", "tinta": "#33175c", "archivo": "asignaturas/despliegue.html", "resumidos": [1, 2], "cal": {"nombre": "Despliegue", "texto": "#7f45cf"}, "emoji": "🚀"}
   ],
 
   // Orden de las asignaturas en toda la app (portadas, leyenda del calendario, temario).
@@ -246,24 +247,25 @@ window.DAW = {
     {"asig": "dwec", "fecha": "2027-03-17", "inicio": "17:50", "fin": "18:40"},
     {"asig": "python", "semana": "2027-03-15", "noLectivo": true},
     {"asig": "despliegue", "semana": "2027-03-15", "noLectivo": true},
+    {"asig": "dwes", "fecha": "2027-03-30", "inicio": "20:05", "fin": "21:50"},
     {"asig": "fcn", "fecha": "2027-04-05", "inicio": "16:00", "fin": "16:50"},
-    {"asig": "dwes", "fecha": "2027-04-06", "inicio": "20:05", "fin": "21:50"},
     {"asig": "dwec", "fecha": "2027-04-07", "inicio": "17:50", "fin": "18:40"},
     {"asig": "python", "fecha": "2027-04-09", "inicio": "16:00", "fin": "16:50"},
     {"asig": "despliegue", "fecha": "2027-04-09", "inicio": "19:10", "fin": "20:00"},
     {"asig": "dasp", "fecha": "2027-04-12", "inicio": "21:00", "fin": "21:50"},
+    {"asig": "dwes", "fecha": "2027-04-13", "inicio": "20:05", "fin": "21:50"},
     {"asig": "sasp", "fecha": "2027-04-14", "inicio": "19:10", "fin": "20:00"},
     {"asig": "fcn", "fecha": "2027-04-19", "inicio": "16:00", "fin": "16:50"},
-    {"asig": "dwes", "fecha": "2027-04-20", "inicio": "20:05", "fin": "21:50"},
     {"asig": "dwec", "fecha": "2027-04-21", "inicio": "17:50", "fin": "18:40"},
     {"asig": "python", "fecha": "2027-04-23", "inicio": "16:00", "fin": "16:50"},
     {"asig": "despliegue", "fecha": "2027-04-23", "inicio": "19:10", "fin": "20:00"},
+    {"asig": "dwes", "fecha": "2027-04-27", "inicio": "20:05", "fin": "21:50"},
     {"asig": "fcn", "fecha": "2027-05-03", "inicio": "16:00", "fin": "16:50"},
     {"asig": "dasp", "fecha": "2027-05-03", "inicio": "21:00", "fin": "21:50"},
-    {"asig": "dwes", "fecha": "2027-05-04", "inicio": "20:05", "fin": "21:50"},
     {"asig": "dwec", "fecha": "2027-05-05", "inicio": "17:50", "fin": "18:40"},
     {"asig": "sasp", "fecha": "2027-05-05", "inicio": "19:10", "fin": "20:00"},
     {"asig": "python", "fecha": "2027-05-07", "inicio": "16:00", "fin": "16:50"},
-    {"asig": "despliegue", "fecha": "2027-05-07", "inicio": "19:10", "fin": "20:00"}
+    {"asig": "despliegue", "fecha": "2027-05-07", "inicio": "19:10", "fin": "20:00"},
+    {"asig": "dwes", "fecha": "2027-05-11", "inicio": "20:05", "fin": "21:50"}
   ]
 };
