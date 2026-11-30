@@ -9,16 +9,18 @@ window.DAW = {
   grupo: 'V1',
 
   // archivo: ruta del resumen (null = aún no hay resumen). resumidos: números de tema que ya están en el resumen.
+  // videos: { número de tema: ruta del vídeo con la canción } (se enlaza desde el resumen).
+  // tareas: { número de tema: apartado «Mi entrega» de la tarea en el resumen } 
   // enlaces (opcional): botones extra en la tarjeta, p. ej. [{"texto": "Editor de código", "url": "https://…"}].
   // claude (opcional): enlace a tu proyecto de claude.ai para "Preguntar a Claude" (https://claude.ai/project/…); claudeNombre: cómo se llama. Vale un proyecto (claude.ai/project/…) o un chat concreto (claude.ai/chat/…).
   // color: color de la asignatura (portada, calendario, temario…). tinta: texto oscuro sobre ese color.
   // cal.nombre: nombre corto que se ve en la leyenda, el calendario y el temario. cal.texto: color de acento (negrita) del calendario.
   asignaturas: [
-    {"id": "dwec", "siglas": "DWEC", "nombre": "Desarrollo Web en Entorno Cliente", "corto": "JavaScript", "color": "#cdebc8", "tinta": "#1f3d1a", "archivo": "asignaturas/dwec.html", "resumidos": [1, 2, 3], "claude": "https://claude.ai/chat/38ae474c-08a2-4be5-98c2-cb6b34a62fbc", "claudeNombre": "chat de JavaScript", "cal": {"nombre": "JS", "texto": "#2d8a3c"}, "emoji": "💚"},
+    {"id": "dwec", "siglas": "DWEC", "nombre": "Desarrollo Web en Entorno Cliente", "corto": "JavaScript", "color": "#cdebc8", "tinta": "#1f3d1a", "archivo": "asignaturas/dwec.html", "resumidos": [1, 2, 3], "videos": {"3": "canciones/dwec-tema-3.html"}, "tareas": {"2": "asignaturas/dwec.html#tarea-2-2-mi-entrega", "3": "asignaturas/dwec.html#tarea-3-2-mi-entrega"}, "claude": "https://claude.ai/chat/38ae474c-08a2-4be5-98c2-cb6b34a62fbc", "claudeNombre": "chat de JavaScript", "cal": {"nombre": "JS", "texto": "#2d8a3c"}, "emoji": "💚"},
     {"id": "dwes", "siglas": "DWES", "nombre": "Desarrollo Web en Entorno Servidor", "corto": "PHP", "color": "#fac3c3", "tinta": "#4a1414", "archivo": "asignaturas/dwes.html", "resumidos": [1, 2, 3], "enlaces": [{"texto": "Editor de código", "url": "https://fictional-space-doodle-v9gv9rp7phpvvr.github.dev/"}], "cal": {"nombre": "PHP", "texto": "#b3272d"}, "claude": "https://claude.ai/chat/9de5b60a-d12a-4961-a187-84e0fde3a254", "claudeNombre": "chat de PHP", "emoji": "🐘"},
-    {"id": "python", "siglas": "PY", "nombre": "Python", "corto": "Python", "color": "#c9ecfa", "tinta": "#0f3550", "archivo": "asignaturas/python.html", "resumidos": [1], "cal": {"nombre": "Python", "texto": "#1683b9"}, "claude": "https://claude.ai/chat/03234ef7-32d1-40cf-a4cc-03f96fed9923", "claudeNombre": "chat de Python", "emoji": "🐍"},
+    {"id": "python", "siglas": "PY", "nombre": "Python", "corto": "Python", "color": "#c9ecfa", "tinta": "#0f3550", "archivo": "asignaturas/python.html", "resumidos": [1, 2], "cal": {"nombre": "Python", "texto": "#1683b9"}, "claude": "https://claude.ai/chat/03234ef7-32d1-40cf-a4cc-03f96fed9923", "claudeNombre": "chat de Python", "emoji": "🐍"},
     {"id": "fcn", "siglas": "FCN", "aviso": "Tarea solo en UT2", "nombre": "Fundamentos de Computación en la Nube", "corto": "Nube", "color": "#fbcfe8", "tinta": "#4d1238", "archivo": "asignaturas/fcn.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Nube", "texto": "#c3268a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Fundamentos de la nube", "emoji": "☁️"},
-    {"id": "dasp", "siglas": "DASP", "nombre": "Digitalización aplicada a los sectores productivos", "corto": "Digitalización", "color": "#dedede", "tinta": "#2a2a2a", "archivo": "asignaturas/dasp.html", "resumidos": [1], "cal": {"nombre": "Digitalización", "texto": "#5a5a5a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Digitalización", "emoji": "💾"},
+    {"id": "dasp", "siglas": "DASP", "nombre": "Digitalización aplicada a los sectores productivos", "corto": "Digitalización", "color": "#dedede", "tinta": "#2a2a2a", "archivo": "asignaturas/dasp.html", "resumidos": [1, 2], "cal": {"nombre": "Digitalización", "texto": "#5a5a5a"}, "claude": "https://claude.ai/chat/1a7010ae-2fa0-4e24-a969-f87b713153b4", "claudeNombre": "chat de Digitalización", "emoji": "💾"},
     {"id": "sasp", "siglas": "SASP", "nombre": "Sostenibilidad aplicada al sistema productivo", "corto": "Sostenibilidad", "color": "#fbe98c", "tinta": "#3d3200", "archivo": "asignaturas/sasp.html", "resumidos": [1, 2, 3], "cal": {"nombre": "Sostenibilidad", "texto": "#9a7b00"}, "claude": "https://claude.ai/chat/878eee28-32bc-4291-9077-82a4b1d0dc1e", "claudeNombre": "chat de Sostenibilidad", "emoji": "🌱"},
     {"id": "despliegue", "siglas": "DESP", "nombre": "Despliegue de Aplicaciones Web", "corto": "Despliegue", "color": "#e3d2fb", "tinta": "#33175c", "archivo": "asignaturas/despliegue.html", "resumidos": [1], "cal": {"nombre": "Despliegue", "texto": "#7f45cf"}, "emoji": "🚀"}
   ],
@@ -85,15 +87,15 @@ window.DAW = {
 
   // estado: 'Pendiente' | 'En curso' | 'Terminado'. fin puede llevar hora ('2026-11-10 23:59').
   temario: [
-    {"asig": "python", "tema": "1", "titulo": "Elementos de un programa", "inicio": "2026-10-01", "fin": "2026-10-27 23:59", "nota": "", "estado": "Pendiente"},
-    {"asig": "python", "tema": "2", "titulo": "Estructuras de control", "inicio": "2026-10-28", "fin": "2026-11-26 23:59", "nota": "", "estado": "Pendiente"},
+    {"asig": "python", "tema": "1", "titulo": "Elementos de un programa", "inicio": "2026-10-01", "fin": "2026-10-27 23:59", "nota": "", "estado": "Pendiente", "caducada": true},
+    {"asig": "python", "tema": "2", "titulo": "Estructuras de control", "inicio": "2026-10-28", "fin": "2026-11-26 23:59", "nota": "", "estado": "Pendiente", "caducada": true},
     {"asig": "python", "tema": "3", "titulo": "Funciones y recursividad", "inicio": "2026-11-27", "fin": "2027-01-14 23:59", "nota": "", "estado": "Pendiente"},
     {"asig": "python", "tema": "4", "titulo": "Cadenas, listas, tuplas y diccionarios", "inicio": "2027-01-15", "fin": "2027-02-18 23:59", "nota": "", "estado": "Pendiente"},
     {"asig": "python", "tema": "5", "titulo": "Lectura y escritura de información", "inicio": "2027-02-19", "fin": "2027-03-31 23:59", "nota": "", "estado": "Pendiente"},
     {"asig": "python", "tema": "6", "titulo": "Programación orientada a objetos", "inicio": "2027-04-01", "fin": "2027-04-30 23:59", "nota": "", "estado": "Pendiente"},
     {"asig": "dwec", "tema": "1", "titulo": "Arquitecturas y lenguajes de programación en clientes web", "inicio": "2026-10-05", "fin": "2026-10-28 23:59", "nota": "7 · 9,67", "estado": "Terminado"},
     {"asig": "dwec", "tema": "2", "titulo": "Estructura del lenguaje JavaScript", "inicio": "2026-10-29", "fin": "2026-11-10 23:59", "nota": "", "estado": "Pendiente"},
-    {"asig": "dwec", "tema": "3", "titulo": "Modelo de objetos predefinidos en JavaScript", "inicio": "2026-11-11", "fin": "2026-11-26", "nota": "", "estado": "Pendiente"},
+    {"asig": "dwec", "tema": "3", "titulo": "Modelo de objetos predefinidos en JavaScript", "inicio": "2026-11-11", "fin": "2026-11-26", "nota": "", "estado": "Pendiente", "caducada": true},
     {"asig": "dwec", "tema": "4", "titulo": "Estructuras definidas por el usuario en JavaScript", "inicio": "2026-11-27", "fin": "2026-12-18", "nota": "", "estado": "Pendiente"},
     {"asig": "dwec", "tema": "5", "titulo": "Gestión de eventos y formularios en JavaScript", "inicio": "2026-12-21", "fin": "2027-01-29", "nota": "", "estado": "Pendiente"},
     {"asig": "dwec", "tema": "6", "titulo": "Modelo de objetos del documento en JavaScript", "inicio": "2027-02-01", "fin": "2027-02-25", "nota": "", "estado": "Pendiente"},
@@ -101,19 +103,19 @@ window.DAW = {
     {"asig": "dwec", "tema": "8", "titulo": "Almacenamiento de datos en el lado cliente e integración de componentes", "inicio": "2027-04-02", "fin": "2027-04-23", "nota": "", "estado": "Pendiente"},
     {"asig": "dwes", "tema": "1", "titulo": "Plataformas de programación web en entorno servidor. Aplicaciones AMP", "inicio": "", "fin": "2026-11-08 23:59", "nota": "6,33", "estado": "Terminado"},
     {"asig": "dwes", "tema": "2", "titulo": "Características del lenguaje PHP", "inicio": "", "fin": "2026-12-13", "nota": "", "estado": "Pendiente"},
-    {"asig": "dwes", "tema": "3", "titulo": "Trabajar con bases de datos en PHP", "inicio": "2026-10-30", "fin": "2027-01-10", "nota": "", "estado": "Pendiente"},
+    {"asig": "dwes", "tema": "3", "titulo": "Trabajar con bases de datos en PHP", "inicio": "2026-11-30", "fin": "2027-01-10", "nota": "", "estado": "Pendiente"},
     {"asig": "dwes", "tema": "4", "titulo": "Desarrollo de aplicaciones web con PHP", "inicio": "2026-12-21", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "dwes", "tema": "5", "titulo": "Programación orientada a objetos en PHP", "inicio": "", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "dwes", "tema": "6", "titulo": "Servicios web", "inicio": "2027-02-22", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "dwes", "tema": "7", "titulo": "Aplicaciones web dinámicas: PHP y JavaScript", "inicio": "2027-03-15", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "dwes", "tema": "8", "titulo": "Aplicaciones web híbridas", "inicio": "2027-04-05", "fin": "", "nota": "", "estado": "Pendiente"},
-    {"asig": "despliegue", "tema": "1", "titulo": "Implantación de arquitecturas web", "inicio": "", "fin": "2026-11-20 23:59", "nota": "", "estado": "Pendiente"},
+    {"asig": "despliegue", "tema": "1", "titulo": "Implantación de arquitecturas web", "inicio": "", "fin": "2026-11-20 23:59", "nota": "", "estado": "Pendiente", "caducada": true},
     {"asig": "despliegue", "tema": "2", "titulo": "Configuración y administración de servidores web", "inicio": "", "fin": "2027-01-07", "nota": "", "estado": "Pendiente"},
     {"asig": "despliegue", "tema": "3", "titulo": "Configuración y administración de servidores de aplicaciones", "inicio": "", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "despliegue", "tema": "4", "titulo": "Instalación y administración de servidores FTP", "inicio": "", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "despliegue", "tema": "5", "titulo": "Servicios de red implicados en el despliegue de una aplicación web", "inicio": "", "fin": "", "nota": "", "estado": "Pendiente"},
     {"asig": "despliegue", "tema": "6", "titulo": "Documentación y control de versiones", "inicio": "", "fin": "", "nota": "", "estado": "Pendiente"},
-    {"asig": "dasp", "tema": "1", "titulo": "Digitalización en los sectores productivos", "inicio": "Inicio de clases", "fin": "2026-10-30", "nota": "", "estado": "Pendiente"},
+    {"asig": "dasp", "tema": "1", "titulo": "Digitalización en los sectores productivos", "inicio": "Inicio de clases", "fin": "2026-10-30", "nota": "", "estado": "Pendiente", "caducada": true},
     {"asig": "dasp", "tema": "2", "titulo": "Tecnologías habilitadoras", "inicio": "2026-11-02", "fin": "2026-12-04", "nota": "", "estado": "Pendiente"},
     {"asig": "dasp", "tema": "3", "titulo": "Cloud y sistemas conectados", "inicio": "2026-12-07", "fin": "2027-01-29", "nota": "", "estado": "Pendiente"},
     {"asig": "dasp", "tema": "4", "titulo": "Aplicación de la Inteligencia Artificial (IA)", "inicio": "2027-02-01", "fin": "2027-03-05", "nota": "", "estado": "Pendiente"},
@@ -139,7 +141,7 @@ window.DAW = {
   // tipo: 'inicio' para comienzos de unidad; hecho: true cuando esté entregado. asig 'otro' = eventos personales (se pintan de fondo; fondo: 'uk' pone la bandera británica).
   entregas: [
     {"asig": "python", "texto": "UT1 23:59", "desde": "2026-10-27"},
-    {"asig": "dwes", "texto": "inicio UT3", "desde": "2026-10-30", "tipo": "inicio"},
+    {"asig": "dwes", "texto": "inicio UT3", "desde": "2026-11-30", "tipo": "inicio"},
     {"asig": "dwes", "texto": "UT1 23:59", "desde": "2026-11-03", "hasta": "2026-11-08", "hecho": true},
     {"asig": "sasp", "texto": "UT1 23:59", "desde": "2026-11-08", "hecho": true},
     {"asig": "dwec", "texto": "UT1 23:59", "desde": "2026-11-08", "hecho": true},

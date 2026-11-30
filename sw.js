@@ -1,12 +1,15 @@
 /* Service worker: guarda la app para usarla sin conexión.
    Si añades archivos nuevos, añádelos a ARCHIVOS y sube el número de VERSION. */
-const VERSION = 'daw-v69';
+const VERSION = 'daw-v99';
 const ARCHIVOS = [
   './', './index.html', './tutorias.html', './manifest.webmanifest',
   './assets/inicio.css', './assets/inicio.js', './assets/tutorias.js', './assets/icono.svg',
   './data/datos.js', './data/guardado.js',
   './asignaturas/dwec.html', './asignaturas/dwes.html', './asignaturas/python.html',
-  './asignaturas/fcn.html', './asignaturas/dasp.html', './asignaturas/sasp.html', './asignaturas/despliegue.html'
+  './asignaturas/fcn.html', './asignaturas/dasp.html', './asignaturas/sasp.html', './asignaturas/despliegue.html',
+  './canciones/dwec-tema-3.html',
+  './tareas/dwec/DWEC02/index.html', './tareas/dwec/DWEC02/Barroso_Alvarez_Alicia_DWEC02_Tarea.pdf',
+  './tareas/dwec/DWEC03/index.html', './tareas/dwec/DWEC03/tarea.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo DWEC Tema 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1411; --stage: #151c17; --card: #1d2620; --line: #2c3a30;
+    --text: #e8efe9; --muted: #8fa394; --accent: #cdebc8; --accent-strong: #7fd36f;
+    --warn: #f2b8a0; --bad: #f08a7a; --ok: #9fe0a0; --blue: #9ecbff; --gold: #f5c78e;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --w: min(100%, calc((100vh - 290px) * 16 / 9));
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 12px; }
+
+  .stage { position: relative; width: var(--w); aspect-ratio: 16 / 9; background: var(--stage); border: 1px solid var(--line);
+           border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; container-type: inline-size; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 2cqw 3cqw 0; font-size: 1.5cqw; color: var(--muted); }
+  .top .sec { font-family: var(--mono); color: var(--accent); letter-spacing: .05em; text-transform: uppercase; }
+  .visual { position: relative; }
+  .scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1cqw 3cqw;
+           opacity: 0; transform: translateY(1.5cqw); transition: opacity .5s, transform .5s; pointer-events: none; }
+  .scene.on { opacity: 1; transform: none; }
+  .col { display: flex; flex-direction: column; gap: 1.6cqw; width: 100%; }
+
+  .lyric { padding: 1.4cqw 3cqw 2.4cqw; text-align: center; font-size: 2.8cqw; font-weight: 600; min-height: 7.6cqw; line-height: 1.25; }
+  .lyric .w { color: #55665a; transition: color .15s; }
+  .lyric .w.sung { color: var(--text); }
+  .lyric .w.code { font-family: var(--mono); }
+  .lyric .w.code.sung { color: var(--accent-strong); }
+
+  /* Elementos que se iluminan */
+  .hl { transition: background .3s, border-color .3s, color .3s, transform .3s, box-shadow .3s; }
+  .hl.lit { border-color: var(--accent-strong) !important; background: #24402a !important; color: #fff; transform: scale(1.05);
+            box-shadow: 0 0 2.2cqw rgba(127, 211, 111, .35); }
+  .card, .node, .prop, .chip, .m { background: var(--card); border: 2px solid var(--line); border-radius: 1cqw; }
+  .card code, .prop code, .m code, .chip code { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+  .prop { padding: .9cqw 1.2cqw; }
+  .prop code { font-size: 1.9cqw; }
+  .prop span, .m span { display: block; font-size: 1.35cqw; color: var(--muted); margin-top: .25cqw; }
+  .prop.lit span, .m.lit span { color: #dfe; }
+  .tag { display: inline-block; font-size: 1.05cqw; background: #4a2a20; color: var(--warn); padding: .1cqw .6cqw; border-radius: .4cqw; vertical-align: middle; }
+  .grid { display: grid; gap: 1.1cqw; width: 100%; }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); }
+  .m { padding: .8cqw 1cqw; }
+  .m code { font-size: 1.6cqw; }
+  .m .ex { font-family: var(--mono); font-size: 1.25cqw; color: var(--gold); margin-top: .3cqw; display: block; }
+  .h { font-family: var(--mono); font-size: 1.4cqw; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .6cqw; }
+  .note { font-size: 1.7cqw; color: var(--muted); line-height: 1.4; margin: 0; }
+  .note b { color: var(--accent); }
+
+  /* Portada */
+  .title { text-align: center; }
+  .title .kicker { font-family: var(--mono); color: var(--accent); font-size: 1.8cqw; letter-spacing: .1em; }
+  .title h1 { font-size: 5.4cqw; margin: 1cqw 0; line-height: 1.1; }
+  .title p { color: var(--muted); font-size: 2cqw; margin: 0; }
+
+  /* Árbol */
+  .tree { display: grid; justify-items: center; gap: 3.4cqw; width: 100%; }
+  .node { font-family: var(--mono); font-weight: 600; font-size: 2.2cqw; padding: 1cqw 1.8cqw; text-align: center; }
+  .node small { display: block; font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 1.35cqw; margin-top: .3cqw; }
+  .node.root { font-size: 3cqw; }
+  .kids { display: flex; gap: 1.5cqw; position: relative; }
+  .kids::before { content: ''; position: absolute; top: -1.7cqw; left: 8%; right: 8%; border-top: 2px solid var(--line); }
+  .kids .node { position: relative; }
+  .kids .node::before { content: ''; position: absolute; top: -1.7cqw; left: 50%; height: 1.7cqw; border-left: 2px solid var(--line); }
+  .natives { display: flex; gap: 1.2cqw; justify-content: center; }
+  .natives .node { font-size: 2cqw; }
+
+  /* Código */
+  .codebox { background: #0b0f0c; border: 1px solid var(--line); border-radius: 1cqw; padding: 1.6cqw 2cqw; font-family: var(--mono);
+             font-size: 1.9cqw; line-height: 1.65; }
+  .codebox .ln { display: block; padding: 0 .8cqw; border-radius: .5cqw; border: 2px solid transparent; }
+  .c { color: var(--muted); } .k { color: var(--blue); } .s { color: var(--gold); } .bad { color: var(--bad); } .good { color: var(--ok); }
+  .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.6cqw; width: 100%; align-items: center; }
+
+  /* Diálogos */
+  .dlg { background: #f4f4f1; color: #222; border: 2px solid transparent; border-radius: 1cqw; padding: 1.4cqw; font-size: 1.5cqw; }
+  .dlg h4 { margin: 0 0 .8cqw; font-family: var(--mono); font-size: 1.9cqw; color: #2a6b22; }
+  .dlg .btns { display: flex; justify-content: flex-end; gap: .8cqw; margin-top: 1cqw; }
+  .dlg .btn { background: #2a6b22; color: #fff; border-radius: .6cqw; padding: .3cqw 1cqw; font-size: 1.3cqw; }
+  .dlg .btn.alt { background: #ccc; color: #222; }
+  .dlg .input { border: 1px solid #999; border-radius: .4cqw; padding: .3cqw .8cqw; margin-top: .6cqw; font-size: 1.3cqw; color: #777; }
+  .dlg .ret { margin-top: .8cqw; font-family: var(--mono); font-size: 1.4cqw; color: #555; }
+  .prop span.tag, .m span.tag { display: inline-block; margin-top: 0; color: var(--warn); }
+  .dlg.hl.lit { background: #f4f4f1 !important; color: #222; }
+  .dlg.lit { transform: scale(1.05); box-shadow: 0 0 2.6cqw rgba(127, 211, 111, .55); border-color: var(--accent-strong); }
+  .mini { padding: 1.1cqw 1.5cqw; font-size: 1.5cqw; display: flex; align-items: center; gap: 1.2cqw; }
+  .mini code { font-size: 1.8cqw; }
+  .big { font-family: var(--mono); font-size: 2.6cqw; color: var(--accent-strong); min-width: 3ch; text-align: right; }
+
+  /* URL */
+  .url { font-family: var(--mono); font-size: 2.3cqw; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; }
+  .url span { border: 2px solid transparent; border-radius: .6cqw; padding: .4cqw .2cqw; }
+  .url .p1 { color: var(--blue); } .url .p2 { color: var(--accent); } .url .p3 { color: var(--gold); } .url .p4 { color: #e3b8f5; }
+  .url .p5 { color: var(--warn); } .url .p6 { color: var(--ok); }
+  .url .sep { color: var(--muted); }
+  .hist { display: flex; align-items: center; gap: .8cqw; font-family: var(--mono); font-size: 1.4cqw; margin-top: .4cqw; }
+  .pg { padding: .2cqw .7cqw; border-radius: .4cqw; background: #2c3a30; color: var(--muted); }
+  .pg.x { text-decoration: line-through; color: var(--bad); }
+
+  /* Cadenas */
+  .chars { display: flex; justify-content: center; gap: .5cqw; }
+  .ch { width: 4.2cqw; text-align: center; }
+  .ch b { display: block; font-family: var(--mono); font-size: 2.4cqw; padding: .6cqw 0; background: var(--card); border: 2px solid var(--line); border-radius: .6cqw; }
+  .ch i { display: block; font-style: normal; font-family: var(--mono); font-size: 1.3cqw; color: var(--muted); margin-top: .3cqw; border-radius: .3cqw; border: 2px solid transparent; }
+  .ch.lit b { border-color: var(--accent-strong); background: #24402a; }
+  .lenbadge { align-self: center; margin-left: 1.4cqw; padding: .6cqw 1.2cqw; font-family: var(--mono); font-size: 1.8cqw; }
+
+  /* Dado */
+  .dice { font-size: 5cqw; line-height: 1; }
+
+  /* Calendario */
+  .strip { display: grid; gap: .5cqw; }
+  .strip.m12 { grid-template-columns: repeat(12, 1fr); } .strip.d7 { grid-template-columns: repeat(7, 1fr); }
+  .strip div { text-align: center; padding: .6cqw .2cqw; font-size: 1.3cqw; color: var(--muted); }
+  .strip div b { display: block; font-family: var(--mono); font-size: 2cqw; color: var(--text); }
+
+  /* Verdadero / falso */
+  .chips { display: flex; flex-wrap: wrap; gap: .8cqw; }
+  .chip { padding: .5cqw 1.1cqw; font-size: 1.7cqw; }
+  .chip code { color: inherit; }
+  .falsy .chip { color: var(--bad); } .truthy .chip { color: var(--ok); }
+
+  /* Errores */
+  .errs { width: 100%; border-collapse: separate; border-spacing: 0 .5cqw; font-family: var(--mono); font-size: 1.55cqw; }
+  .errs td { padding: .6cqw 1.2cqw; background: var(--card); border: 2px solid var(--line); border-width: 2px 0; }
+  .errs td:first-child { border-left-width: 2px; border-radius: .8cqw 0 0 .8cqw; color: var(--bad); }
+  .errs td:last-child { border-right-width: 2px; border-radius: 0 .8cqw .8cqw 0; color: var(--ok); }
+  .errs tr.lit td { background: #24402a; border-color: var(--accent-strong); }
+  .errs tr { transition: opacity .3s; }
+
+  /* Controles */
+  .bar { width: var(--w); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .bar button { font: 600 15px var(--sans); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+                padding: 10px 14px; min-width: 44px; min-height: 44px; cursor: pointer; }
+  .bar button.on { background: #4a2a20; border-color: var(--warn); color: var(--warn); }
+  .prog { flex: 1; min-width: 120px; height: 32px; margin: 0; accent-color: var(--accent-strong); cursor: pointer; }
+  .prog div { height: 100%; width: 0; background: var(--accent-strong); }
+  .time { font: 13px var(--mono); color: var(--muted); min-width: 90px; text-align: right; }
+  .time b { color: var(--text); font-size: 15px; }
+  .back { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .bar .sep { flex: 1; }
+  .bar.tools { font-size: 13px; color: var(--muted); }
+  .estado { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .estado i { width: 10px; height: 10px; border-radius: 50%; background: #55665a; }
+  .estado.vivo i { background: var(--accent-strong); box-shadow: 0 0 8px var(--accent-strong); }
+  .tap { position: absolute; inset: auto 3cqw 2cqw; display: none; background: var(--warn); color: #3a160b; border: 0; border-radius: 1.2cqw;
+         font: 700 2.4cqw var(--sans); padding: 1.4cqw; cursor: pointer; z-index: 5; }
+  .tap small { display: block; font-weight: 400; font-size: 1.7cqw; margin-top: .3cqw; }
+  .marcando .tap { display: block; }
+  .aviso { font-size: 13px; color: var(--muted); width: var(--w); margin: 0; line-height: 1.5; }
+  .bar select { font: 14px var(--sans); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0 10px; max-width: 260px; }
+  .bar button:disabled { opacity: .4; }
+  /* Vista normal: solo vídeo + Suno; las herramientas de tiempos, con ✏️ */
+  .pantalla { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  body:not(.ver-tools) .solo-tools { display: none !important; }
+  .pantalla:fullscreen { background: var(--bg); justify-content: center; padding: 12px 16px; gap: 10px; --w: min(100%, calc((100vh - 240px) * 16 / 9)); }
+  .pantalla:-webkit-full-screen { background: var(--bg); justify-content: center; padding: 12px 16px; gap: 10px; --w: min(100%, calc((100vh - 240px) * 16 / 9)); }
+  /* Del reproductor de Suno solo se ve el botón ▶/⏸ (su barra queda oculta: no se puede saltar) */
+  .suno { width: var(--w); height: 150px; border: 0; border-radius: 12px; background: #111; flex: none; }
+  .pantalla:fullscreen .suno, .pantalla:-webkit-full-screen .suno { height: 130px; }
+  .ayuda { width: var(--w); margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .salto { position: absolute; inset: 0; display: none; place-items: center; z-index: 6; background: rgba(0, 0, 0, .5);
+           font: 700 9cqw var(--mono); color: #fff; }
+  .salto small { display: block; font: 600 2cqw var(--sans); color: var(--accent); text-align: center; margin-top: 1cqw; }
+  .salto.on { display: grid; }
+  .bar button.chico { padding: 8px 12px; font-size: 14px; }
+  /* Dentro del resumen (iframe): el vídeo ocupa todo el ancho y la página avisa de su altura */
+  html.incrustado { --w: 100%; }
+  html.incrustado, html.incrustado body { min-height: 0; }
+  html.incrustado body { padding: 0 0 4px; justify-content: flex-start; }
+  .foco { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+
+<div class="pantalla" id="pantalla">
+<div class="stage" id="stage">
+  <div class="top"><span class="sec" id="sec">Intro</span><span>DWEC · Tema 3 · «Window»</span></div>
+  <div class="visual">
+
+    <!-- PORTADA -->
+    <section class="scene" data-scene="intro">
+      <div class="title">
+        <div class="kicker">DWEC · TEMA 3</div>
+        <h1>Modelo de objetos<br>predefinidos</h1>
+        <p>window, location, navigator, document… y los objetos nativos</p>
+      </div>
+    </section>
+
+    <!-- ÁRBOL -->
+    <section class="scene" data-scene="arbol">
+      <div class="tree">
+        <div class="node root hl" data-id="window">window<small>la ventana (o pestaña)</small></div>
+        <div class="kids">
+          <div class="node hl" data-id="navigator">navigator<small>el navegador</small></div>
+          <div class="node hl" data-id="screen">screen<small>la pantalla</small></div>
+          <div class="node hl" data-id="document">document<small>la página HTML</small></div>
+          <div class="node hl" data-id="location">location<small>la URL</small></div>
+          <div class="node hl" data-id="history">history<small>el historial</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW: formas y ventanas -->
+    <section class="scene" data-scene="ventana">
+      <div class="split">
+        <div class="codebox">
+          <span class="ln hl" data-id="tres"><span class="k">window</span>.alert(<span class="s">'Hola'</span>);</span>
+          <span class="ln hl" data-id="tres"><span class="k">self</span>.alert(<span class="s">'Hola'</span>);</span>
+          <span class="ln hl" data-id="tres">alert(<span class="s">'Hola'</span>); <span class="c">// sin nada</span></span>
+          <span class="ln">&nbsp;</span>
+          <span class="ln hl" data-id="open"><span class="k">let</span> v = window.open(<span class="s">"nueva.html"</span>);</span>
+          <span class="ln hl" data-id="close">v.close(); <span class="good">// ✅ la que abrí</span></span>
+          <span class="ln hl" data-id="close"><span class="bad">window.close(); // ❌ me cierro yo</span></span>
+        </div>
+        <div class="col">
+          <p class="note"><b>Pestaña o ventana</b>: para JavaScript las dos son un objeto <b>window</b>.</p>
+          <p class="note">Como siempre está, se puede omitir: <b>alert()</b> es <b>window.alert()</b>.</p>
+          <p class="note">Guarda la ventana que abres en una <b>variable</b> para poder cerrarla.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW: propiedades -->
+    <section class="scene" data-scene="props">
+      <div class="grid g4">
+        <div class="prop hl" data-id="closed"><code>closed</code><span>true / false: ¿se cerró?</span></div>
+        <div class="prop hl" data-id="name"><code>name</code><span>nombre de la ventana</span></div>
+        <div class="prop hl" data-id="self"><code>self</code><span>la ventana actual</span></div>
+        <div class="prop hl" data-id="opener"><code>opener</code><span>la que me abrió</span></div>
+        <div class="prop hl" data-id="parent"><code>parent</code><span>la ventana padre</span></div>
+        <div class="prop hl" data-id="frames"><code>frames</code><span>array de marcos</span></div>
+        <div class="prop hl" data-id="length"><code>length</code><span>cuántos marcos hay</span></div>
+        <div class="prop hl" data-id="status"><code>status</code><span>barra de estado <span class="tag">obsoleta</span></span></div>
+        <div class="prop hl" data-id="status"><code>defaultStatus</code><span>texto por defecto <span class="tag">obsoleta</span></span></div>
+        <div class="prop hl" data-id="hijos"><code>document</code><span>objeto document</span></div>
+        <div class="prop hl" data-id="hijos"><code>location</code><span>objeto location</span></div>
+        <div class="prop hl" data-id="hijos"><code>history</code><span>objeto history</span></div>
+        <div class="prop hl" data-id="hijos"><code>navigator</code><span>objeto navigator</span></div>
+      </div>
+    </section>
+
+    <!-- WINDOW: métodos -->
+    <section class="scene" data-scene="metodos">
+      <div class="col">
+        <div class="grid g3">
+          <div class="dlg hl" data-id="alert"><h4>alert()</h4>Has aprobado 🎉<div class="btns"><span class="btn">Aceptar</span></div><div class="ret">→ no devuelve nada</div></div>
+          <div class="dlg hl" data-id="confirm"><h4>confirm()</h4>¿Seguro que quieres salir?<div class="btns"><span class="btn alt">Cancelar</span><span class="btn">Aceptar</span></div><div class="ret">→ true / false</div></div>
+          <div class="dlg hl" data-id="prompt"><h4>prompt()</h4>¿Cómo te llamas?<div class="input">Alicia</div><div class="btns"><span class="btn alt">Cancelar</span><span class="btn">Aceptar</span></div><div class="ret">→ "Alicia" / null</div></div>
+        </div>
+        <div class="grid g2">
+          <div class="card mini hl" data-id="focus"><code>focus()</code> da el foco · <code>blur()</code> lo quita</div>
+          <div class="card mini hl" data-id="interval"><code>setInterval()</code> / <code>clearInterval()</code><span class="big" id="ticker">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPIEDAD vs MÉTODO -->
+    <section class="scene" data-scene="vs">
+      <div class="grid g2" style="gap:3cqw">
+        <div class="card hl" data-id="prop" style="padding:2.4cqw;text-align:center"><p class="h">Propiedad</p><div class="big" style="text-align:center;font-size:3.4cqw">v.closed</div><p class="note">un dato · <b>sin</b> paréntesis</p></div>
+        <div class="card hl" data-id="met" style="padding:2.4cqw;text-align:center"><p class="h">Método</p><div class="big" style="text-align:center;font-size:3.4cqw">v.close()</div><p class="note">una función · <b>con</b> paréntesis, aunque vayan vacíos</p></div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="scene" data-scene="loc">
+      <div class="col">
+        <div class="url">
+          <span class="p1 hl" data-id="href proto">https:</span><span class="sep hl" data-id="href">//</span><span class="p2 hl" data-id="href hostname host">www.ejemplo.com</span><span class="sep hl" data-id="href host">:</span><span class="p3 hl" data-id="href port host">8080</span><span class="p4 hl" data-id="href path">/cursos/dwec.html</span><span class="p5 hl" data-id="href search">?tema=3</span><span class="p6 hl" data-id="href hash">#objetos</span>
+        </div>
+        <div class="grid g4">
+          <div class="prop hl" data-id="href"><code>href</code><span>la URL entera</span></div>
+          <div class="prop hl" data-id="proto"><code>protocol</code><span>"https:" con los dos puntos</span></div>
+          <div class="prop hl" data-id="hostname"><code>hostname</code><span>el dominio (o IP)</span></div>
+          <div class="prop hl" data-id="port"><code>port</code><span>el puerto: "8080"</span></div>
+          <div class="prop hl" data-id="host"><code>host</code><span>hostname + : + port</span></div>
+          <div class="prop hl" data-id="path"><code>pathname</code><span>la ruta al archivo</span></div>
+          <div class="prop hl" data-id="search"><code>search</code><span>desde el ? (parámetros)</span></div>
+          <div class="prop hl" data-id="hash"><code>hash</code><span>desde el # (ancla)</span></div>
+        </div>
+        <div class="grid g3">
+          <div class="m hl" data-id="assign"><code>assign(url)</code><span>carga otra y se puede volver</span><div class="hist"><span class="pg">A</span>→<span class="pg">B</span> ← ✅</div></div>
+          <div class="m hl" data-id="replace"><code>replace(url)</code><span>sustituye en el historial</span><div class="hist"><span class="pg x">A</span>→<span class="pg">B</span> ← ❌</div></div>
+          <div class="m hl" data-id="reload"><code>reload()</code><span>recarga la página</span><div class="hist"><span class="pg">A</span> ⟳</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATOR -->
+    <section class="scene" data-scene="nav">
+      <div class="col">
+        <div class="grid g3">
+          <div class="m hl" data-id="appName"><code>appName</code><span>nombre del navegador</span><span class="ex">"Netscape"</span></div>
+          <div class="m hl" data-id="appCodeName"><code>appCodeName</code><span>nombre en código</span><span class="ex">"Mozilla"</span></div>
+          <div class="m hl" data-id="appVersion"><code>appVersion</code><span>la versión</span><span class="ex">"5.0 (Macintosh…)"</span></div>
+          <div class="m hl" data-id="cookie"><code>cookieEnabled</code><span>¿cookies activadas?</span><span class="ex">true</span></div>
+          <div class="m hl" data-id="platform"><code>platform</code><span>el sistema</span><span class="ex">"MacIntel"</span></div>
+          <div class="m hl" data-id="java"><code>javaEnabled()</code><span>método: ¿permite Java?</span><span class="ex">false</span></div>
+        </div>
+        <div class="m hl" data-id="ua"><code>userAgent</code><span>la cabecera completa que manda en cada petición HTTP: aquí se ve qué navegador es de verdad</span><span class="ex">"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 … Safari/605.1.15"</span></div>
+        <p class="note">Por compatibilidad, <b>appName</b> siempre dice "Netscape" y <b>appCodeName</b> "Mozilla", en todos los navegadores.</p>
+      </div>
+    </section>
+
+    <!-- DOCUMENT -->
+    <section class="scene" data-scene="doc">
+      <div class="grid g3" style="align-items:start">
+        <div class="col" style="gap:.8cqw">
+          <p class="h hl" data-id="arrays" style="border:2px solid transparent;border-radius:.5cqw;padding:0 .4cqw">Colecciones [ ]</p>
+          <div class="m hl" data-id="anchors"><code>anchors[]</code><span>las anclas &lt;a name&gt;</span></div>
+          <div class="m hl" data-id="links"><code>links[]</code><span>los enlaces &lt;a href&gt;</span></div>
+          <div class="m hl" data-id="forms"><code>forms[]</code><span>los formularios</span></div>
+          <div class="m hl" data-id="images"><code>images[]</code><span>las imágenes</span></div>
+        </div>
+        <div class="col" style="gap:.8cqw">
+          <p class="h">Propiedades</p>
+          <div class="m hl" data-id="dcookie"><code>cookie</code><span>las cookies nombre=valor</span></div>
+          <div class="m hl" data-id="domain"><code>domain</code><span>dominio del servidor</span></div>
+          <div class="m hl" data-id="referrer"><code>referrer</code><span>de qué página vengo</span></div>
+          <div class="m hl" data-id="dtitle"><code>title</code><span>el título (se puede cambiar)</span></div>
+          <div class="m hl" data-id="durl"><code>URL</code><span>la URL completa</span></div>
+        </div>
+        <div class="col" style="gap:.8cqw">
+          <p class="h">Métodos</p>
+          <div class="m hl" data-id="byid"><code>getElementById()</code><span>☝️ uno, por su id</span></div>
+          <div class="m hl" data-id="byname"><code>getElement<u>s</u>ByName()</code><span>🖐 varios, por name</span></div>
+          <div class="m hl" data-id="bytag"><code>getElement<u>s</u>ByTagName()</code><span>🖐 varios, por etiqueta</span></div>
+          <div class="m hl" data-id="flujo"><code>open() write() writeln() close()</code><span>escribir en el documento</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIVOS -->
+    <section class="scene" data-scene="nativos">
+      <div class="col" style="align-items:center;gap:2.4cqw">
+        <p class="h" style="font-size:1.8cqw">Objetos nativos: ya vienen hechos</p>
+        <div class="grid g5">
+          <div class="card hl" data-id="nat" style="padding:1.6cqw;text-align:center"><code style="font-size:2.4cqw">String</code><p class="note">textos</p></div>
+          <div class="card hl" data-id="nat" style="padding:1.6cqw;text-align:center"><code style="font-size:2.4cqw">Math</code><p class="note">cálculos</p></div>
+          <div class="card hl" data-id="nat" style="padding:1.6cqw;text-align:center"><code style="font-size:2.4cqw">Number</code><p class="note">números</p></div>
+          <div class="card hl" data-id="nat" style="padding:1.6cqw;text-align:center"><code style="font-size:2.4cqw">Boolean</code><p class="note">true / false</p></div>
+          <div class="card hl" data-id="nat" style="padding:1.6cqw;text-align:center"><code style="font-size:2.4cqw">Date</code><p class="note">fechas y horas</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRING 1: comillas y escapes -->
+    <section class="scene" data-scene="str1">
+      <div class="split">
+        <div class="codebox">
+          <span class="ln hl" data-id="comillas"><span class="s">'texto'</span> <span class="c">// simples</span></span>
+          <span class="ln hl" data-id="comillas"><span class="s">"texto"</span> <span class="c">// dobles: igual da</span></span>
+          <span class="ln hl" data-id="plantilla"><span class="s">`Hola ${nombre}`</span> <span class="c">// plantilla</span></span>
+          <span class="ln">&nbsp;</span>
+          <span class="ln hl" data-id="bs"><span class="s">"C:\\Usuarios"</span> <span class="c">// \ se escribe \\</span></span>
+          <span class="ln hl" data-id="q"><span class="s">'It\'s ok'</span></span>
+        </div>
+        <div class="grid g2">
+          <div class="m hl" data-id="n"><code>\n</code><span>nueva línea</span></div>
+          <div class="m hl" data-id="t"><code>\t</code><span>tabulador</span></div>
+          <div class="m hl" data-id="bs"><code>\\</code><span>barra invertida</span></div>
+          <div class="m hl" data-id="q"><code>\' \"</code><span>comillas</span></div>
+          <div class="m"><code>\r</code><span>retorno de carro</span></div>
+          <div class="m"><code>\b \f</code><span>retroceso · avance pág.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRING 2: métodos -->
+    <section class="scene" data-scene="str2">
+      <div class="col" style="gap:1.4cqw">
+        <div class="chars">
+          <div class="ch hl" data-id="len charAt"><b>H</b><i class="hl" data-id="idx">0</i></div>
+          <div class="ch hl" data-id="len indexOf"><b>o</b><i class="hl" data-id="idx">1</i></div>
+          <div class="ch hl" data-id="len"><b>l</b><i class="hl" data-id="idx">2</i></div>
+          <div class="ch hl" data-id="len"><b>a</b><i class="hl" data-id="idx">3</i></div>
+          <div class="ch hl" data-id="len"><b>&nbsp;</b><i class="hl" data-id="idx">4</i></div>
+          <div class="ch hl" data-id="len"><b>m</b><i class="hl" data-id="idx">5</i></div>
+          <div class="ch hl" data-id="len"><b>u</b><i class="hl" data-id="idx">6</i></div>
+          <div class="ch hl" data-id="len"><b>n</b><i class="hl" data-id="idx">7</i></div>
+          <div class="ch hl" data-id="len"><b>d</b><i class="hl" data-id="idx">8</i></div>
+          <div class="ch hl" data-id="len lastIndexOf"><b>o</b><i class="hl" data-id="idx">9</i></div>
+          <div class="card lenbadge hl" data-id="len"><code>s.length</code> → 10</div>
+        </div>
+        <div class="grid g5">
+          <div class="m hl" data-id="charAt"><code>charAt(0)</code><span class="ex">"H"</span></div>
+          <div class="m hl" data-id="charCodeAt"><code>charCodeAt(0)</code><span class="ex">72</span></div>
+          <div class="m hl" data-id="fromCharCode"><code>String.fromCharCode(72)</code><span class="ex">"H"</span></div>
+          <div class="m hl" data-id="indexOf"><code>indexOf("o")</code><span class="ex">1 · −1 si no está</span></div>
+          <div class="m hl" data-id="lastIndexOf"><code>lastIndexOf("o")</code><span class="ex">9</span></div>
+          <div class="m hl" data-id="search"><code>search("mundo")</code><span class="ex">5</span></div>
+          <div class="m hl" data-id="match"><code>match(/o/g)</code><span class="ex">["o","o"]</span></div>
+          <div class="m hl" data-id="replace"><code>replace("mundo","Ana")</code><span class="ex">"Hola Ana"</span></div>
+          <div class="m hl" data-id="concat"><code>concat("!")</code><span class="ex">"Hola mundo!"</span></div>
+          <div class="m hl" data-id="split"><code>split(" ")</code><span class="ex">["Hola","mundo"]</span></div>
+          <div class="m hl" data-id="slice"><code>slice(-5)</code><span class="ex">"mundo"</span></div>
+          <div class="m hl" data-id="substring"><code>substring(0,4)</code><span class="ex">"Hola" (sin el 4)</span></div>
+          <div class="m hl" data-id="substr"><code>substr(5,3)</code><span class="ex">"mun" (5 y 3 letras)</span></div>
+          <div class="m hl" data-id="upper"><code>toUpperCase()</code><span class="ex">"HOLA MUNDO"</span></div>
+          <div class="m hl" data-id="upper"><code>toLowerCase()</code><span class="ex">"hola mundo"</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATH -->
+    <section class="scene" data-scene="math">
+      <div class="col" style="gap:1.3cqw">
+        <div class="grid" style="grid-template-columns:auto 1fr;align-items:center">
+          <div class="card mini hl" data-id="nonew"><code>Math.sqrt(16)</code> ✅ · <code class="bad">new Math()</code> ❌</div>
+          <div class="chips hl" data-id="const" style="border:2px solid transparent;border-radius:1cqw;padding:.4cqw">
+            <span class="chip"><code>PI</code> 3.14</span><span class="chip"><code>E</code> 2.718</span><span class="chip"><code>SQRT2</code> 1.414</span>
+            <span class="chip"><code>LN2</code></span><span class="chip"><code>LN10</code></span><span class="chip"><code>LOG2E</code></span><span class="chip"><code>LOG10E</code></span>
+          </div>
+        </div>
+        <div class="grid g4">
+          <div class="m hl" data-id="abs"><code>abs(-5)</code><span class="ex">5 · valor absoluto</span></div>
+          <div class="m hl" data-id="ceil"><code>ceil(4.1)</code><span class="ex">5 · hacia arriba ⬆</span></div>
+          <div class="m hl" data-id="floor"><code>floor(4.9)</code><span class="ex">4 · hacia abajo ⬇</span></div>
+          <div class="m hl" data-id="round"><code>round(4.5)</code><span class="ex">5 · al más cercano</span></div>
+          <div class="m hl" data-id="max"><code>max(3,9,1) / min()</code><span class="ex">9 · 1</span></div>
+          <div class="m hl" data-id="pow"><code>pow(2,3)</code><span class="ex">8 · potencia</span></div>
+          <div class="m hl" data-id="sqrt"><code>sqrt(25)</code><span class="ex">5 · raíz</span></div>
+          <div class="m hl" data-id="random"><code>random()</code><span class="ex">0 ≤ x &lt; 1</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr auto auto;align-items:center">
+          <div class="codebox hl" data-id="dado" style="font-size:1.8cqw"><span class="k">let</span> dado = Math.floor(Math.random() * 6) + 1;</div>
+          <div class="dice hl" data-id="dado" id="dado" style="border:2px solid transparent;border-radius:1cqw;padding:.4cqw 1cqw">🎲 <span class="big" id="dadoN">?</span></div>
+          <div class="m hl" data-id="trig"><code>sin cos tan</code><span>en radianes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBER -->
+    <section class="scene" data-scene="num">
+      <div class="col">
+        <div class="grid g4">
+          <div class="m hl" data-id="maxv"><code>MAX_VALUE</code><span>el más alto ≈ 1.79E+308</span></div>
+          <div class="m hl" data-id="minv"><code>MIN_VALUE</code><span>el positivo más pequeño</span></div>
+          <div class="m hl" data-id="inf"><code>POSITIVE_INFINITY</code><span>infinito positivo</span></div>
+          <div class="m hl" data-id="inf"><code>NEGATIVE_INFINITY</code><span>infinito negativo</span></div>
+        </div>
+        <div class="grid g5">
+          <div class="m hl" data-id="toFixed"><code>toFixed(2)</code><span class="ex">3.14159 → "3.14"</span><span>decimales</span></div>
+          <div class="m hl" data-id="toPrecision"><code>toPrecision(3)</code><span class="ex">3.14159 → "3.14"</span><span>cifras en total</span></div>
+          <div class="m hl" data-id="toExp"><code>toExponential(1)</code><span class="ex">1500 → "1.5e+3"</span></div>
+          <div class="m hl" data-id="toExp"><code>toString(2)</code><span class="ex">10 → "1010"</span><span>cambia la base</span></div>
+          <div class="m hl" data-id="toExp"><code>valueOf()</code><span>el valor primitivo</span></div>
+        </div>
+        <div class="card mini hl" data-id="texto">⚠️ <code>toFixed</code>, <code>toPrecision</code> y <code>toString</code> devuelven <b>&nbsp;texto&nbsp;</b>: <code>(3.14159).toFixed(2) + 1</code> → <span class="bad">"3.141"</span></div>
+      </div>
+    </section>
+
+    <!-- BOOLEAN -->
+    <section class="scene" data-scene="bool">
+      <div class="col" style="gap:2cqw">
+        <div class="grid g2">
+          <div class="card hl falsy" data-id="falsy" style="padding:1.6cqw"><p class="h">Boolean(x) → false</p>
+            <div class="chips"><span class="chip"><code>0</code></span><span class="chip"><code>""</code></span><span class="chip"><code>null</code></span><span class="chip"><code>undefined</code></span><span class="chip"><code>NaN</code></span></div></div>
+          <div class="card hl truthy" data-id="truthy" style="padding:1.6cqw"><p class="h">Boolean(x) → true</p>
+            <div class="chips"><span class="chip"><code>"hola"</code></span><span class="chip"><code>42</code></span><span class="chip hl" data-id="truthy strfalse"><code>"false"</code> ⚠️</span><span class="chip">todo lo demás</span></div></div>
+        </div>
+        <div class="grid g2">
+          <div class="codebox hl" data-id="newb"><span class="good">Boolean(valor)</span> <span class="c">// ✅ sin new</span><br><span class="bad">if (new Boolean(false))</span> <span class="c">// entra: es un objeto</span></div>
+          <div class="card mini hl" data-id="cp"><code>constructor</code> · <code>prototype</code> → Number, Boolean y Date</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATE 1 -->
+    <section class="scene" data-scene="date1">
+      <div class="col">
+        <div class="codebox">
+          <span class="ln hl" data-id="now"><span class="k">new</span> Date(); <span class="c">// ahora mismo</span></span>
+          <span class="ln hl" data-id="ms"><span class="k">new</span> Date(86400000); <span class="c">// ms desde el 1/1/1970</span></span>
+          <span class="ln hl" data-id="str"><span class="k">new</span> Date(<span class="s">"2026-11-26"</span>); <span class="c">// una cadena</span></span>
+          <span class="ln hl" data-id="str mes"><span class="k">new</span> Date(2026, <b class="bad">10</b>, 26, 23, 59, 0, 0); <span class="c">// año, mes, día, h, min, s, ms</span></span>
+        </div>
+        <div class="strip m12">
+          <div><b>0</b>ene</div><div><b>1</b>feb</div><div><b>2</b>mar</div><div><b>3</b>abr</div><div><b>4</b>may</div><div><b>5</b>jun</div>
+          <div><b>6</b>jul</div><div><b>7</b>ago</div><div><b>8</b>sep</div><div><b>9</b>oct</div><div class="card hl" data-id="mes"><b>10</b>nov</div><div><b>11</b>dic</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATE 2 -->
+    <section class="scene" data-scene="date2">
+      <div class="col" style="gap:1.3cqw">
+        <div class="strip d7">
+          <div class="card hl" data-id="semana"><b>0</b>dom</div><div><b>1</b>lun</div><div><b>2</b>mar</div><div><b>3</b>mié</div><div><b>4</b>jue</div><div><b>5</b>vie</div><div><b>6</b>sáb</div>
+        </div>
+        <div class="grid g4">
+          <div class="m hl" data-id="getDate"><code>getDate()</code><span>día del mes · 1–31</span></div>
+          <div class="m hl" data-id="getDay"><code>getDay()</code><span>día de la semana · 0–6</span></div>
+          <div class="m hl" data-id="getMonth"><code>getMonth() + 1</code><span>mes · 0–11, suma 1</span></div>
+          <div class="m hl" data-id="getFullYear"><code>getFullYear()</code><span>año · 4 cifras</span></div>
+          <div class="m hl" data-id="hms"><code>getHours() getMinutes() getSeconds()</code><span>0–23 · 0–59 · 0–59</span></div>
+          <div class="m hl" data-id="hms"><code>getMilliseconds()</code><span>0–999</span></div>
+          <div class="m hl" data-id="getTime"><code>getTime()</code><span>ms desde el 1/1/1970</span></div>
+          <div class="m hl" data-id="tz"><code>getTimezoneOffset()</code><span>diferencia con GMT, en minutos</span></div>
+          <div class="m hl" data-id="utc"><code>getUTCDate() getUTCDay()…</code><span>lo mismo en hora UTC</span></div>
+          <div class="m hl" data-id="set"><code>setDate() setFullYear() setHours()…</code><span>cambian la fecha</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERRORES -->
+    <section class="scene" data-scene="err">
+      <table class="errs">
+        <tr class="hl" data-id="e1"><td>texto.length()</td><td>texto.length</td></tr>
+        <tr class="hl" data-id="e2"><td>new Math()</td><td>Math.round(x)</td></tr>
+        <tr class="hl" data-id="e3"><td>boton.onclick = crear();</td><td>boton.onclick = crear;</td></tr>
+        <tr class="hl" data-id="e4"><td>location.replace() y volver atrás</td><td>location.assign() si quieres volver</td></tr>
+        <tr class="hl" data-id="e5"><td>fecha.getMonth()</td><td>fecha.getMonth() + 1</td></tr>
+        <tr class="hl" data-id="e6"><td>getDay() → día del mes</td><td>getDate() → día del mes</td></tr>
+        <tr class="hl" data-id="e7"><td>getElementByTagName('p')</td><td>getElementsByTagName('p')</td></tr>
+        <tr class="hl" data-id="e8"><td>"C:\Usuarios"</td><td>"C:\\Usuarios"</td></tr>
+      </table>
+    </section>
+
+    <!-- FINAL -->
+    <section class="scene" data-scene="final">
+      <div class="tree" style="gap:2.6cqw">
+        <div class="node root hl" data-id="fwindow">window</div>
+        <div class="kids">
+          <div class="node hl" data-id="fa">navigator</div>
+          <div class="node hl" data-id="fa">screen</div>
+          <div class="node hl" data-id="fa">document</div>
+          <div class="node hl" data-id="fb">location</div>
+          <div class="node hl" data-id="fb">history</div>
+        </div>
+        <div class="natives">
+          <div class="node hl" data-id="fn">String</div><div class="node hl" data-id="fn">Math</div><div class="node hl" data-id="fn">Number</div>
+          <div class="node hl" data-id="fn">Boolean</div><div class="node hl" data-id="fn">Date</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <div class="lyric" id="lyric"></div>
+  <div class="salto" id="salto"></div>
+  <button type="button" class="tap" id="tap">✋ Toca cuando empiece<small id="tapTxt"></small></button>
+</div>
+
+<div class="bar">
+  <a class="back" href="../asignaturas/dwec.html#tema-3" target="_top">← Resumen</a>
+  <span class="estado" id="estado"><i></i><span>En pausa</span></span>
+  <input type="range" class="prog" id="prog" min="0" max="343160" step="100" value="0" aria-label="Barra del vídeo">
+  <span class="time" id="time">0:00 / 5:43</span>
+  <button type="button" class="chico" id="pp" title="Play / pausa solo del vídeo (si se descuadra con la música)">⏯ Vídeo</button>
+  <button type="button" class="chico" id="completa" title="Pantalla completa">⛶ Pantalla completa</button>
+  <button type="button" class="chico" id="verTools" title="Herramientas para marcar los tiempos">✏️ Tiempos</button>
+</div>
+<iframe class="suno" id="suno" src="https://suno.com/embed/f5ab1023-ba22-4dca-8c33-9503d74d3cd6" allow="autoplay; encrypted-media" title="Canción en Suno"></iframe>
+<p class="ayuda">▶ de Suno = música y vídeo a la vez. <b>Para saltar a otro minuto:</b> pausa en Suno, mueve su barra, mueve la del vídeo hasta el mismo tiempo y dale al ▶ de Suno.</p>
+
+</div>
+
+<div class="bar tools solo-tools">
+  <span>¿Va desfasado?</span>
+  <button id="menos" title="La letra va adelantada">−½ s</button>
+  <button id="mas" title="La letra va retrasada">+½ s</button>
+  <button id="reinicio" title="Vuelve la letra al principio">↺ Al principio</button>
+  <span class="sep"></span>
+  <button id="deshacer">↩ Deshacer</button>
+  <button id="marcar">✋ Marcar frase a frase</button>
+  <select id="desde" title="Parte desde la que volver a marcar"></select>
+  <button id="corregir">Corregir desde aquí</button>
+  <button id="copiar" title="Copia los tiempos para dejarlos fijos en el archivo">📋 Copiar tiempos</button>
+</div>
+<p class="aviso solo-tools" id="aviso"></p>
+
+<button type="button" class="foco" id="foco" tabindex="-1" aria-hidden="true">foco</button>
+
+<script>
+// ¿Va dentro de otra página (el resumen)?
+const INCRUSTADO = window.self !== window.top;
+if (INCRUSTADO) document.documentElement.classList.add('incrustado');
+// ── Guion ──
+// sec: parte de la canción · scene: dibujo · on: qué se ilumina · fx: animación.
+// Palabras entre `acentos graves` se pintan como código.
+const SEC = {
+  intro: 'Intro', coro: 'Estribillo', v1: 'window · propiedades', v2: 'window · métodos', pre: 'Propiedad o método',
+  loc: 'location', nav: 'navigator', doc: 'document', brk: 'Objetos nativos', str: 'String', math: 'Math',
+  num: 'Number y Boolean', date: 'Date', bridge: 'Fallos de examen', fin: 'Estribillo final', outro: 'Final'
+};
+const CORO = [
+  ['`Window`, `window`, arriba del todo,', ['window']],
+  ['de `window` cuelga todo, ese es el modo:', ['window', 'navigator', 'screen', 'document', 'location', 'history']],
+  ['`navigator`, el navegador,', ['navigator']],
+  ['`screen`, la pantalla, sí señor,', ['screen']],
+  ['`document`, la página HTML,', ['document']],
+  ['`location`, la URL,', ['location']],
+  ['`history`, el historial,', ['history']],
+  ['¡`window`, `window`, la principal!', ['window']],
+].map(([t, on]) => ({ sec: 'coro', scene: 'arbol', t, on }));
+
+const L = (sec, scene, t, on, fx) => ({ sec, scene, t, on, fx });
+const GUION = [
+  L('intro', 'intro', 'Tema tres, JavaScript,'),
+  L('intro', 'intro', 'objetos predefinidos... ¡vamos!'),
+  ...CORO.map(l => ({ ...l })),
+
+  L('v1', 'ventana', 'Pestaña o ventana, para JS es igual,'),
+  L('v1', 'ventana', '`window`, `self` o nada, ella es la principal.', ['tres']),
+  L('v1', 'ventana', '`Open` abre una ventana, guárdala en variable,', ['open']),
+  L('v1', 'ventana', 'y con su variable, `close` la cierra, ¡muy amable!', ['close']),
+  L('v1', 'props', '`Closed`: ¿se cerró? `True` o `false`.', ['closed']),
+  L('v1', 'props', '`Name` es su nombre, `self` soy yo,', ['name', 'self']),
+  L('v1', 'props', '`opener` la ventana que me abrió,', ['opener']),
+  L('v1', 'props', '`parent` es la madre que me creó.', ['parent']),
+  L('v1', 'props', '`Frames` guarda los marcos en un `array`,', ['frames']),
+  L('v1', 'props', 'y `length` te cuenta cuántos hay.', ['length']),
+  L('v1', 'props', '`Status`, `defaultStatus`, la barra de estado,', ['status']),
+  L('v1', 'props', 'ya no funcionan, ¡pero en examen, cuidado!', ['status']),
+
+  L('v2', 'metodos', '`Alert` avisa, Aceptar y ya,', ['alert']),
+  L('v2', 'metodos', '`confirm`, `true` o `false` te dará,', ['confirm']),
+  L('v2', 'metodos', '`prompt` te pide un dato: el texto o `null`,', ['prompt']),
+  L('v2', 'metodos', '`focus` da el foco y `blur` te lo quita,', ['focus']),
+  L('v2', 'metodos', '`setInterval` repite cada tantos milisegundos,', ['interval'], 'tick'),
+  L('v2', 'metodos', '`clearInterval` lo para en un segundo.', ['interval'], 'stop'),
+
+  L('pre', 'vs', 'Propiedades son datos, sin paréntesis van,', ['prop']),
+  L('pre', 'vs', 'métodos son funciones, paréntesis llevarán.', ['met']),
+
+  L('loc', 'loc', '`Location` guarda la URL, toda entera en `href`,', ['href']),
+  L('loc', 'loc', '`protocol` el protocolo, con dos puntos después,', ['proto']),
+  L('loc', 'loc', '`hostname` es el dominio, `port` es el puerto,', ['hostname', 'port']),
+  L('loc', 'loc', '`host` son los dos juntos, ¡eso es cierto!', ['host']),
+  L('loc', 'loc', '`Pathname` es la ruta, `search` desde la interrogación,', ['path', 'search']),
+  L('loc', 'loc', '`hash` desde la almohadilla, el ancla en acción.', ['hash']),
+  L('loc', 'loc', '`Assign` carga otra y puedo volver,', ['assign']),
+  L('loc', 'loc', '`replace` la sustituye, ¡no puedo volver!', ['replace']),
+  L('loc', 'loc', 'Y `reload` recarga.', ['reload']),
+
+  L('nav', 'nav', '`Navigator` me cuenta con qué navego yo:'),
+  L('nav', 'nav', '`appName`, `appCodeName`, `appVersion`, ¡vamos!', ['appName', 'appCodeName', 'appVersion']),
+  L('nav', 'nav', '`CookieEnabled`, ¿hay cookies? `Platform`, el sistema,', ['cookie', 'platform']),
+  L('nav', 'nav', '`userAgent` lo dice todo, ¡ese es el lema!', ['ua']),
+  L('nav', 'nav', '`JavaEnabled` pregunta por Java,', ['java']),
+  L('nav', 'nav', 'y hoy dice `false`, ya no vale nada.', ['java']),
+
+  L('doc', 'doc', '`Document` es la página, me da sus `arrays`:', ['arrays', 'anchors', 'links', 'forms', 'images']),
+  L('doc', 'doc', '`anchors` son las anclas, `links` los enlaces,', ['anchors', 'links']),
+  L('doc', 'doc', '`forms` los formularios, `images` las imágenes.', ['forms', 'images']),
+  L('doc', 'doc', '`Cookie`, `domain`, `referrer`, de dónde vengo,', ['dcookie', 'domain', 'referrer']),
+  L('doc', 'doc', '`title` es el título, `URL` completa la tengo.', ['dtitle', 'durl']),
+  L('doc', 'doc', '`getElementById`, sin ese: uno nada más,', ['byid']),
+  L('doc', 'doc', '`getElementsByName`, `getElementsByTagName`, ¡plural, muchos más!', ['byname', 'bytag']),
+  L('doc', 'doc', '`Open` abre, `write` escribe, `writeln` con salto, y `close` al final.', ['flujo']),
+
+  ...CORO.map(l => ({ ...l })),
+
+  L('brk', 'nativos', 'Y ahora los nativos, cinco, cuéntalos:'),
+  L('brk', 'nativos', '`String`, `Math`, `Number`, `Boolean` y `Date`.', ['nat']),
+
+  L('str', 'str1', '`String` es texto entre comillas, simples o dobles, igual da,', ['comillas']),
+  L('str', 'str1', 'invertidas, plantilla.', ['plantilla']),
+  L('str', 'str1', 'Barra ene, nueva línea; barra te, tabulador;', ['n', 't']),
+  L('str', 'str1', 'barra barra, barra invertida; barra comilla, ¡por favor!', ['bs', 'q']),
+  L('str', 'str2', '`Length` es su largo, sin paréntesis va,', ['len']),
+  L('str', 'str2', 'y las posiciones desde cero empezarán.', ['idx']),
+  L('str', 'str2', '`CharAt` el carácter, `charCodeAt` su código,', ['charAt', 'charCodeAt']),
+  L('str', 'str2', '`String` punto `fromCharCode` lo vuelve letra, ¡lógico!', ['fromCharCode']),
+  L('str', 'str2', '`IndexOf` la primera, `lastIndexOf` la final,', ['indexOf', 'lastIndexOf']),
+  L('str', 'str2', 'menos uno si no está.', ['indexOf']),
+  L('str', 'str2', '`Search` busca, `match` coincide, `replace` cambia, `concat` une,', ['search', 'match', 'replace', 'concat']),
+  L('str', 'str2', '`split` lo parte en `array`.', ['split']),
+  L('str', 'str2', '`Slice` y `substring`, de inicio a fin, sin el fin,', ['slice', 'substring']),
+  L('str', 'str2', '`substr`, desde inicio, cuántos, y ya está.', ['substr']),
+  L('str', 'str2', '`ToUpperCase`, mayúsculas; `toLowerCase`, minúsculas.', ['upper']),
+
+  L('math', 'math', '`Math` no se crea, nada de `new`, se usa tal cual:', ['nonew']),
+  L('math', 'math', '`PI`, `E`, `SQRT2`, `LN2` y `LN10`, `LOG2E`, `LOG10E`, ¡constantes al final!', ['const']),
+  L('math', 'math', '`Abs` el absoluto, `ceil` redondea arriba,', ['abs', 'ceil']),
+  L('math', 'math', '`floor` redondea abajo, `round` al más cercano, ¡viva!', ['floor', 'round']),
+  L('math', 'math', '`Max` y `min`, `pow` la potencia, `sqrt` la raíz,', ['max', 'pow', 'sqrt']),
+  L('math', 'math', '`random` de cero a uno, sin llegar al uno, ¡feliz!', ['random']),
+  L('math', 'math', 'Para el dado: `floor` de `random` por seis, y más uno,', ['dado'], 'dado'),
+  L('math', 'math', 'seno, coseno, tangente, en radianes.', ['trig']),
+
+  L('num', 'num', '`Number`: `MAX_VALUE` es el más alto,', ['maxv']),
+  L('num', 'num', '`MIN_VALUE` el positivo más pequeño,', ['minv']),
+  L('num', 'num', '`POSITIVE_INFINITY` y `NEGATIVE_INFINITY`,', ['inf']),
+  L('num', 'num', '`toFixed` decimales, `toPrecision` las cifras, sí,', ['toFixed', 'toPrecision']),
+  L('num', 'num', '`toExponential`, `toString` con base, y `valueOf`,', ['toExp']),
+  L('num', 'num', 'pero ojo: `toFixed` te devuelve texto, ¡no número, no!', ['toFixed', 'texto']),
+  L('num', 'bool', '`Boolean` convierte en `true` o `false`:'),
+  L('num', 'bool', 'cero, vacío, `null`, `undefined` y `NaN`, todos `false`;', ['falsy']),
+  L('num', 'bool', 'lo demás es `true`, y el texto "false" también es `true`,', ['truthy', 'strfalse']),
+  L('num', 'bool', '`Boolean` sin `new`, que con `new` todo es `true`.', ['newb']),
+  L('num', 'bool', '`Constructor` y `prototype`: `Number`, `Boolean` y `Date`.', ['cp']),
+
+  L('date', 'date1', '`New Date` de cuatro formas: ahora, sin nada,', ['now']),
+  L('date', 'date1', 'milisegundos desde el uno de enero del setenta,', ['ms']),
+  L('date', 'date1', 'una cadena con la fecha, o año, mes y día,', ['str']),
+  L('date', 'date1', '¡pero el mes empieza en cero, noviembre es el diez!', ['mes']),
+  L('date', 'date2', '`GetDate`, el día del mes; `getDay`, el de la semana,', ['getDate', 'getDay']),
+  L('date', 'date2', 'y el domingo es el cero cada mañana.', ['semana']),
+  L('date', 'date2', '`GetMonth` de cero a once, súmale uno al mostrar,', ['getMonth']),
+  L('date', 'date2', '`getFullYear` el año, `getHours`, `getMinutes`, `getSeconds`, `getMilliseconds`,', ['getFullYear', 'hms']),
+  L('date', 'date2', '`getTime` milisegundos desde el setenta,', ['getTime']),
+  L('date', 'date2', '`getTimezoneOffset`, la diferencia con GMT en minutos,', ['tz']),
+  L('date', 'date2', '`getUTC`, hora universal, y los `set` para cambiar.', ['utc', 'set']),
+
+  L('bridge', 'err', 'Fallos de examen, repite conmigo:'),
+  L('bridge', 'err', '`length` sin paréntesis, `Math` sin `new`,', ['e1', 'e2']),
+  L('bridge', 'err', '`onclick` sin paréntesis, `replace` no vuelve atrás,', ['e3', 'e4']),
+  L('bridge', 'err', '`getMonth` más uno, `getDay` no es el día del mes,', ['e5', 'e6']),
+  L('bridge', 'err', '`getElements` en plural, y la barra se escapa dos veces.', ['e7', 'e8']),
+
+  L('fin', 'final', '`Window`, `window`, arriba del todo,', ['fwindow']),
+  L('fin', 'final', 'de `window` cuelga todo, ese es el modo:', ['fwindow', 'fa', 'fb']),
+  L('fin', 'final', '`navigator`, `screen`, `document`,', ['fa']),
+  L('fin', 'final', '`location`, `history`...', ['fb']),
+  L('fin', 'final', '`String`, `Math`, `Number`, `Boolean` y `Date`,', ['fn']),
+  L('fin', 'final', '¡tema tres, ya me lo sé!', ['fwindow', 'fa', 'fb', 'fn']),
+
+  L('outro', 'final', '`Window`... arriba del todo.', ['fwindow']),
+];
+
+// ── Tiempos ──
+// La canción dura 5:43. Cada frase guarda el milisegundo en que empieza a cantarse
+// (se marca escuchando la canción con «✋ Marcar frase a frase»). Lo que no está marcado
+// se estima según el número de palabras.
+// Para dejarlos fijos en todos los dispositivos: «📋 Copiar tiempos» y pegarlos aquí.
+const DURACION = 343160;
+// { ini: [ms por frase], fin: [ms por frase] } · marcados por Alicia el 30/11/2026
+const TIEMPOS_FIJOS = { ini: [1062,3404,12512,15045,17587,19598,22078,24453,26995,29445,32212,35111,37237,39386,41820,43595,45987,48137,50528,52711,55252,57899,62253,63636,65470,67561,71128,72686,75453,77919,80161,82461,85003,87661,90161,91769,95033,97169,99744,101769,103919,108494,110644,113010,115244,117819,120457,122819,125369,127844,130460,132827,135844,142202,144536,147827,149352,151807,154186,156677,159369,163827,166960,171210,174510,175852,179510,182335,183852,185768,188369,190893,193051,195626,198118,200002,202710,205152,209843,213018,220368,222452,225010,229101,230968,233334,237335,239501,242126,244709,247926,251192,256976,258466,261476,264268,266451,269284,271459,273959,276826,278951,282276,284859,286875,289517,294134,297776,301792,305667,308492,312334,316208,321059,324101,327133,329259,331308,335209,340300], fin: [] };
+const CLAVE = 'daw-video-dwec-3-frases';
+const VOZ_DESDE = 3000, VOZ_HASTA = 338000;   // estimación sin marcar
+
+const estim = l => 900 + l.t.split(/\s+/).length * 430;
+const BLOQUES = [];
+GUION.forEach((l, i) => { if (i === 0 || l.sec !== GUION[i - 1].sec) BLOQUES.push({ sec: l.sec, desde: i }); });
+const FACTOR = (VOZ_HASTA - VOZ_DESDE) / GUION.reduce((a, l) => a + estim(l), 0);
+
+const leer = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch (e) { return def; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function normaliza(v) {
+  if (Array.isArray(v)) return { ini: v, fin: [] };
+  if (v && Array.isArray(v.tiempos)) return { ini: v.tiempos, fin: [] };   // lo que da «Copiar tiempos»
+  return v && typeof v === 'object' ? { ini: v.ini || [], fin: v.fin || [] } : null;
+}
+let marcas = normaliza(leer(CLAVE, null)) || normaliza(TIEMPOS_FIJOS) || { ini: [], fin: [] };
+let ajuste = leer(CLAVE + '-ajuste', 0);
+const hay = v => v != null;
+
+function calcula() {
+  const { ini, fin } = marcas;
+  let x = VOZ_DESDE;
+  GUION.forEach((l, i) => {
+    l.ini = hay(ini[i]) ? ini[i] : x;
+    const sig = hay(ini[i + 1]) ? ini[i + 1] : null;
+    const normal = estim(l) * FACTOR;
+    if (hay(fin[i])) l.dur = Math.max(200, fin[i] - l.ini);
+    // Si hasta la siguiente frase pasa mucho tiempo, es un trozo instrumental: la frase se apaga antes.
+    else if (sig != null) l.dur = Math.max(300, Math.min(sig - l.ini, Math.max(normal * 1.6, 2500)));
+    else l.dur = normal;
+    x = sig != null ? sig : l.ini + l.dur;
+  });
+}
+calcula();
+
+// ── Pintar ──
+const $ = s => document.querySelector(s);
+const lyric = $('#lyric'), secEl = $('#sec'), prog = $('#prog'), timeEl = $('#time'), estado = $('#estado');
+const stage = $('#stage'), aviso = $('#aviso'), suno = $('#suno');
+let t = 0, playing = false, last = 0, actual = -1;
+const FX = { tick: null, dado: null };
+let cuenta = 0;
+
+// El vídeo va ADELANTO ms por delante de la música: cada frase y su dibujo salen un poco antes
+// de que se cante. Mientras se marcan tiempos no se aplica (se marca el momento real).
+const ADELANTO = 1000;
+const musica = () => t + ajuste;   // segundo de la canción (el que marca Suno)
+const ahora = () => musica() + (marcando == null ? ADELANTO : 0);   // segundo que enseña el vídeo
+const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+function efectos(fx) {
+  if (fx === 'tick' && !FX.tick) FX.tick = setInterval(() => $('#ticker').textContent = ++cuenta, 300);
+  if (fx !== 'tick' && FX.tick) { clearInterval(FX.tick); FX.tick = null; }
+  if (fx === 'stop') $('#ticker').textContent = cuenta + ' ⏹';
+  if (!fx) { cuenta = 0; $('#ticker').textContent = '0'; }
+  if (fx === 'dado' && !FX.dado) FX.dado = setInterval(() => $('#dadoN').textContent = Math.floor(Math.random() * 6) + 1, 160);
+  if (fx !== 'dado' && FX.dado) { clearInterval(FX.dado); FX.dado = null; }
+}
+
+function pintaFrase(i) {
+  const l = GUION[i];
+  lyric.innerHTML = l.t.split(/\s+/).map(w =>
+    `<span class="w${/`/.test(w) ? ' code' : ''}">${w.replace(/`/g, '')}</span>`).join(' ');
+  secEl.textContent = SEC[l.sec];
+  document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.dataset.scene === l.scene));
+  const on = l.on || [];
+  document.querySelectorAll('.hl').forEach(e => e.classList.toggle('lit', e.dataset.id.split(' ').some(id => on.includes(id))));
+  efectos(playing ? l.fx : null);
+}
+
+function render() {
+  const tc = ahora();
+  let i = GUION.findIndex(l => tc < l.ini + l.dur);
+  if (i < 0) i = GUION.length - 1;
+  if (i !== actual) { actual = i; pintaFrase(i); }
+  const l = GUION[i], ws = lyric.querySelectorAll('.w');
+  const n = tc < l.ini ? 0 : Math.floor(((tc - l.ini) / (l.dur * .85)) * ws.length);
+  ws.forEach((w, k) => w.classList.toggle('sung', k < n));
+  if (!arrastrando) prog.value = Math.max(0, Math.min(DURACION, musica()));
+  timeEl.innerHTML = `<b>${mmss(musica())}</b> / ${mmss(DURACION)}`;
+}
+
+// Avanza el reloj hasta este instante (también tras volver de otra app: el tiempo sigue contando).
+function sincroniza() { if (playing) { const n = performance.now(); t += n - last; last = n; } }
+function bucle() {
+  if (!playing) return;
+  sincroniza();
+  if (ahora() >= DURACION + 1500) { parar(); t = 0; }
+  render();
+  requestAnimationFrame(bucle);
+}
+function reproducir() {
+  playing = true; last = performance.now(); actual = -1;
+  estado.classList.add('vivo'); estado.lastElementChild.textContent = 'Sonando';
+  requestAnimationFrame(bucle);
+}
+function parar() {
+  sincroniza(); playing = false; efectos(null);
+  estado.classList.remove('vivo'); estado.lastElementChild.textContent = 'En pausa';
+}
+
+// ── Un solo play: detectar el toque en el reproductor de Suno ──
+// Suno no deja controlar su reproductor desde fuera, pero cuando se toca dentro de él
+// esta página pierde el foco. Cada toque = play o pausa. Luego se recupera el foco
+// para poder detectar el siguiente.
+function toqueEnSuno() {
+  if (marcando != null && !playing) { t = 0; reproducir(); return; }
+  if (esperando) { esperando = false; if (!playing) reproducir(); render(); return; }   // tras mover la barra: el siguiente ▶ arranca
+  playing ? parar() : reproducir();
+  render();
+}
+// Se comprueba a menudo si el foco ha entrado en el reproductor (funciona también
+// cuando esta página va dentro del resumen, donde el evento blur no llega).
+let enSuno = false;
+setInterval(() => {
+  if (document.activeElement !== suno) { enSuno = false; return; }
+  if (enSuno) return;
+  enSuno = true;
+  toqueEnSuno();
+  setTimeout(() => $('#foco').focus({ preventScroll: true }), 300);
+}, 120);
+
+// ── Marcar frase a frase ──
+// Con la canción sonando, se toca el botón naranja (o espacio) cuando empieza cada frase.
+let marcando = null, marcaDesde = 0;
+function textoAviso() {
+  const marcadas = marcas.ini.filter(hay).length;
+  aviso.innerHTML = marcando != null
+    ? '<b>Marcando.</b> Dale al ▶ de Suno. Luego toca el botón naranja (o la barra espaciadora) justo cuando empiece a cantarse la frase que indica. Si fallas uno, «↩ Deshacer».'
+    : marcadas
+      ? 'Solo tienes que darle al ▶ de Suno: la letra arranca a la vez. Para pausar, pausa en Suno. No muevas la barra de Suno (si lo haces, «↺ Al principio» y empieza de nuevo).'
+      : 'Dale al ▶ de Suno y la letra arranca a la vez. Los tiempos aún son aproximados: usa «✋ Marcar frase a frase» una vez para que cada frase salga cuando se canta.';
+}
+function textoTap() {
+  const l = GUION[marcando];
+  const n = marcando - marcaDesde, total = GUION.length - marcaDesde;
+  $('#tapTxt').textContent = l ? `${n + 1}/${total} · ${SEC[l.sec]} — «${l.t.replace(/`/g, '')}»` : '';
+  $('#deshacer').disabled = marcando <= marcaDesde;
+}
+function modoMarcar(on) {
+  stage.classList.toggle('marcando', on);
+  $('#marcar').classList.toggle('on', on);
+  $('#marcar').textContent = on ? '⏹ Terminar' : '✋ Marcar frase a frase';
+  $('#deshacer').hidden = !on;
+  $('#corregir').hidden = $('#desde').hidden = on;
+}
+function empezarMarcar(desde) {
+  marcando = marcaDesde = desde;
+  marcas = { ini: marcas.ini.slice(0, desde), fin: [] };
+  ajuste = 0; guardar(CLAVE + '-ajuste', 0);
+  parar(); t = 0; calcula(); actual = -1; render();
+  modoMarcar(true); textoTap(); textoAviso();
+}
+function terminarMarcar() {
+  if (marcas.ini.length) guardar(CLAVE, marcas);
+  marcando = null; modoMarcar(false); calcula(); actual = -1; render(); textoAviso();
+}
+function marcar() {
+  if (!playing) { t = 0; reproducir(); }
+  sincroniza();
+  marcas.ini[marcando] = Math.round(t);
+  marcando++;
+  calcula(); actual = -1; render();
+  if (marcando >= GUION.length) {
+    terminarMarcar();
+    aviso.innerHTML = '✅ Tiempos guardados en este dispositivo. ' + aviso.innerHTML;
+  } else textoTap();
+}
+$('#marcar').onclick = () => marcando != null ? terminarMarcar() : empezarMarcar(0);
+$('#corregir').onclick = () => empezarMarcar(+$('#desde').value);
+$('#deshacer').onclick = () => {
+  if (marcando <= marcaDesde) return;
+  marcando--; marcas.ini.length = marcando; calcula(); actual = -1; render(); textoTap();
+};
+$('#tap').onclick = marcar;
+$('#desde').innerHTML = BLOQUES.map(b =>
+  `<option value="${b.desde}">${SEC[b.sec]} — «${GUION[b.desde].t.replace(/`/g, '').slice(0, 28)}…»</option>`).join('');
+modoMarcar(false);
+
+// ── Ajustes ──
+$('#menos').onclick = () => { ajuste -= 500; guardar(CLAVE + '-ajuste', ajuste); render(); };
+$('#mas').onclick = () => { ajuste += 500; guardar(CLAVE + '-ajuste', ajuste); render(); };
+$('#reinicio').onclick = () => { parar(); t = 0; actual = -1; render(); };
+$('#copiar').onclick = async () => {
+  const txt = JSON.stringify({ tiempos: marcas.ini.map(x => hay(x) ? x + ajuste : null) });
+  try { await navigator.clipboard.writeText(txt); aviso.textContent = '📋 Copiado: ' + txt; }
+  catch (e) { aviso.textContent = 'Copia esto: ' + txt; }
+};
+document.addEventListener('keydown', e => {
+  // Espacio solo sirve para marcar: fuera de eso pausaría el vídeo sin pausar la música.
+  if (e.code === 'Space') { e.preventDefault(); if (marcando != null) marcar(); }
+});
+
+// ── Barra del vídeo ──
+// Al moverla, el vídeo se pausa y espera al siguiente ▶ de Suno para arrancar a la vez.
+let arrastrando = false, esperando = false, ocultaSalto = null;
+prog.addEventListener('input', () => {
+  arrastrando = true; esperando = true;
+  if (playing) parar();
+  t = +prog.value - ajuste; actual = -1; render();
+  const salto = $('#salto');
+  salto.innerHTML = `<div>${mmss(+prog.value)}<small>Pon Suno en este tiempo y dale a ▶</small></div>`;
+  salto.classList.add('on');
+  clearTimeout(ocultaSalto);
+});
+prog.addEventListener('change', () => {
+  arrastrando = false;
+  ocultaSalto = setTimeout(() => $('#salto').classList.remove('on'), 1800);
+});
+$('#pp').onclick = () => { esperando = false; playing ? parar() : reproducir(); render(); };
+
+// ── Pantalla completa y herramientas ──
+const pantalla = $('#pantalla');
+const enCompleta = () => document.fullscreenElement || document.webkitFullscreenElement;
+const pedirCompleta = pantalla.requestFullscreen || pantalla.webkitRequestFullscreen;
+if (!pedirCompleta) $('#completa').hidden = true;   // p. ej. iPhone
+$('#completa').onclick = () => {
+  if (enCompleta()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else pedirCompleta.call(pantalla);
+};
+const alCambiar = () => {
+  $('#completa').textContent = enCompleta() ? '✕ Salir' : '⛶ Pantalla completa';
+  $('#verTools').hidden = !!enCompleta();
+};
+document.addEventListener('fullscreenchange', alCambiar);
+document.addEventListener('webkitfullscreenchange', alCambiar);
+$('#verTools').onclick = () => {
+  const on = document.body.classList.toggle('ver-tools');
+  $('#verTools').classList.toggle('on', on);
+  if (on) $('#aviso').scrollIntoView({ behavior: 'smooth', block: 'end' });
+};
+
+// Dentro del resumen: decirle a la página de fuera cuánto mide, para ajustar el recuadro
+if (INCRUSTADO) {
+  const avisaAlto = () => parent.postMessage({ tipo: 'daw-video-alto', alto: Math.ceil(document.body.getBoundingClientRect().height) + 4 }, '*');
+  new ResizeObserver(avisaAlto).observe(document.body);
+  window.addEventListener('load', avisaAlto);
+}
+
+// ?seg=N salta a ese segundo (para revisar escenas)
+const seg = new URLSearchParams(location.search).get('seg');
+if (seg) t = +seg * 1000;
+textoAviso();
+render();
+</script>
+</body>
+</html>

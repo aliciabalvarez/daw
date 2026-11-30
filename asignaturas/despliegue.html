@@ -749,6 +749,7 @@ curl -H "Host: www.misitio.local" http://localhost  <span class="c"># debe salir
     </div>
   </div>
 <pre><code>sudo apachectl configtest      <span class="c"># comprueba la sintaxis → "Syntax OK"</span></code></pre>
+  <p><code>apachectl configtest</code> revisa la «ortografía» de los archivos de configuración <strong>sin tocar el Apache que está funcionando</strong>. Hazlo siempre antes de reiniciar: si reinicias con un error escrito, Apache no arranca y la web se cae.</p>
 <div class="tab-panel" data-panel="vm">
   <p>Si todo está bien, al abrir <code>http://192.168.56.56</code> (la IP del servidor) verás la página de bienvenida.</p>
 </div>
@@ -756,10 +757,15 @@ curl -H "Host: www.misitio.local" http://localhost  <span class="c"># debe salir
   <p>Si sale <em>Syntax OK</em>, la configuración está bien escrita. Si ves un error, te dice el archivo y la línea. Para ver la página, abre el puerto <code>80</code> en la pestaña <strong>Ports</strong> (icono 🌐).</p>
 </div>
   <ul class="pts">
+    <li>Un <strong>demonio</strong> (<em>daemon</em>) es un programa que funciona en segundo plano, sin ventana, esperando trabajo. <code>httpd</code> («HTTP daemon») es el demonio de Apache; en Ubuntu el programa se llama <code>apache2</code>.</li>
     <li>Los puertos <strong>por debajo de 1024</strong>, como el 80, son <strong>privilegiados</strong>: hace falta ser <strong>root</strong> para que Apache escuche en ellos.</li>
     <li>Al arrancar, el proceso principal <code>httpd</code> sigue como root y lanza <strong>procesos hijo</strong> con menos privilegios, que son los que atienden las peticiones.</li>
     <li>El demonio <code>httpd</code> se controla con el script <strong><code>apachectl</code></strong>, que prepara las variables de entorno y entiende <code>start</code>, <code>restart</code> y <code>stop</code>. Es el comando genérico de Linux; en Debian y Ubuntu se suele usar <code>systemctl</code>.</li>
   </ul>
+  <div class="key">
+    <span class="key-title">En sencillo</span>
+    <p>Piensa en un restaurante. El <strong>proceso principal</strong> es el encargado: tiene las llaves (es <strong>root</strong>), así que es el único que puede abrir la puerta del puerto 80. Una vez abierta, no atiende él: pone a trabajar a varios <strong>camareros</strong> (los procesos hijo) que no tienen llaves y son los que sirven las páginas. Si alguien engaña a un camarero, no puede tocar nada importante del sistema.</p>
+  </div>
 <div class="tab-panel" data-panel="vm">
 <pre><code>sudo systemctl status apache2     <span class="c"># estado, desde cuándo está activo, versión…</span>
 sudo systemctl stop apache2       <span class="c"># parar</span>
@@ -774,9 +780,27 @@ sudo service apache2 restart    <span class="c"># reiniciar</span>
 sudo service apache2 start      <span class="c"># arrancar</span></code></pre>
       <p>Si buscas en internet verás <code>systemctl</code> en lugar de <code>service</code>: en Codespaces <strong><code>systemctl</code> da error</strong> (<em>System has not been booted with systemd</em>), usa siempre <code>service</code>. Después de tocar un archivo de configuración, haz <code>restart</code>.</p>
 </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Orden</th><th>Qué hace</th><th>Cuándo usarla</th></tr></thead>
+      <tbody>
+        <tr><td><code>start</code></td><td>Enciende Apache.</td><td>Al encender la máquina o abrir el Codespace.</td></tr>
+        <tr><td><code>stop</code></td><td>Lo apaga: la web deja de responder.</td><td>Para hacer mantenimiento.</td></tr>
+        <tr><td><code>restart</code></td><td>Lo apaga y lo vuelve a encender. Corta un momento las conexiones.</td><td>Al cambiar el puerto (<code>Listen</code>) o activar un módulo.</td></tr>
+        <tr><td><code>reload</code></td><td>Le pide que vuelva a leer la configuración <strong>sin apagarse</strong>.</td><td>Al crear, cambiar o activar un host virtual.</td></tr>
+        <tr><td><code>status</code></td><td>Dice si está encendido o apagado.</td><td>Para comprobarlo.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="key">
     <span class="key-title">Reflexiona</span>
     <p>¿Hay que reiniciar Apache si, al crear un host virtual, cambias el puerto de escucha? <strong>Sí.</strong> Apache solo lee la configuración al arrancar o reiniciar. Recuerda añadir el puerto nuevo con <code>Listen</code> en <code>ports.conf</code>.</p>
+    <p>Ejemplo: que Apache escuche en el puerto <strong>82</strong> en vez del 80. Hay que cambiarlo en dos sitios, porque <code>Listen</code> abre la puerta y el host virtual dice qué web se sirve por ella:</p>
+<pre><code><span class="c"># /etc/apache2/ports.conf</span>
+Listen 82                          <span class="c"># antes: Listen 80</span>
+<span class="c"># /etc/apache2/sites-available/000-default.conf</span>
+&lt;VirtualHost *:82&gt;                 <span class="c"># antes: *:80</span></code></pre>
+    <p>Después: <code>sudo apachectl configtest</code>, reiniciar Apache y comprobar con <code>curl -I http://localhost:82</code>.</p>
   </div>
 
   <!-- ============ 3 ============ -->
@@ -788,6 +812,21 @@ sudo service apache2 start      <span class="c"># arrancar</span></code></pre>
     <div><strong>Servidor</strong><span>servidor web</span></div>
   </div>
   <p>Un <strong>servidor de aplicaciones</strong> es el software (o la máquina) que <strong>ejecuta aplicaciones</strong> para los clientes, normalmente a través de HTTP, y gestiona casi todo el acceso a los datos. Se diferencia de un servidor web en que trabaja sobre todo con <strong>contenido dinámico</strong> y suele estar <strong>integrado con bases de datos</strong>.</p>
+  <div class="key">
+    <span class="key-title">En sencillo: servidor web o servidor de aplicaciones</span>
+    <p>El <strong>servidor web</strong> es como un camarero que trae platos <strong>ya hechos</strong>: le pides <code>foto.jpg</code> o <code>index.html</code> y te da el archivo tal cual está en la carpeta. El <strong>servidor de aplicaciones</strong> es la <strong>cocina</strong>: cuando pides algo, <strong>ejecuta un programa</strong> que prepara la respuesta en ese momento, a menudo consultando una base de datos. Por ejemplo, la página «Mis pedidos», que es distinta para cada usuario.</p>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Servidor web</th><th>Servidor de aplicaciones</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Contenido</strong></td><td>Estático: archivos tal cual</td><td>Dinámico: lo genera un programa</td></tr>
+        <tr><td><strong>Base de datos</strong></td><td>No la usa por sí mismo</td><td>Suele estar integrado con ella</td></tr>
+        <tr><td><strong>Ejemplos</strong></td><td>Apache HTTP Server, Nginx</td><td>Tomcat, WildFly, GlassFish</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>La frontera no es tan estricta: Apache con <code>mod_php</code> también ejecuta código. Pero para el tema, quédate con la idea: web = archivos; aplicaciones = programas.</p>
   <div class="tbl">
     <table>
       <thead><tr><th>Ventaja</th><th>Por qué</th></tr></thead>
@@ -807,6 +846,18 @@ sudo service apache2 start      <span class="c"># arrancar</span></code></pre>
     <div><strong>Nivel EIS</strong><span>bases de datos, archivos, aplicaciones existentes</span></div>
   </div>
   <p>El <strong>nivel medio</strong> es la propia plataforma: un servidor web y un servidor <strong>EJB</strong> (Enterprise JavaBeans), también llamados <strong>contenedores</strong>. <strong>EIS</strong> significa <em>Enterprise Information System</em> (Sistema de Información Empresarial).</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Palabra</th><th>Qué es, en sencillo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Servlet</strong></td><td>Programa Java que vive en el servidor: recibe una petición HTTP y genera la respuesta (normalmente HTML).</td></tr>
+        <tr><td><strong>JSP</strong> (<em>JavaServer Pages</em>)</td><td>Página HTML con trozos de Java dentro, parecida a un <code>.php</code>. Por debajo se convierte en un servlet.</td></tr>
+        <tr><td><strong>EJB</strong> (<em>Enterprise JavaBeans</em>)</td><td>Piezas Java con la lógica del negocio: calcular un pedido, hacer una transferencia…</td></tr>
+        <tr><td><strong>Contenedor</strong></td><td>El entorno que carga, ejecuta y vigila esas piezas. Tú solo escribes el código; del resto se encarga él.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Son las mismas <strong>tres capas</strong> de siempre: el nivel cliente es la <strong>presentación</strong>, el nivel medio la <strong>lógica</strong> y el nivel EIS los <strong>datos</strong>.</p>
 
   <h3 id="t1-tomcat">3.1.- El servidor de aplicaciones Tomcat.</h3>
   <p><strong>Tomcat</strong> (Apache Tomcat) hace dos cosas: es <strong>servidor web</strong>, porque atiende peticiones y respuestas HTTP, y es <strong>servidor de aplicaciones</strong>, o mejor dicho, <strong>contenedor de Servlets y JSP</strong>. Incluye el compilador <strong>Jasper</strong>, que convierte las JSP en servlets.</p>
@@ -814,6 +865,17 @@ sudo service apache2 start      <span class="c"># arrancar</span></code></pre>
     <span class="key-title">Ojo con los apuntes</span>
     <p>Los apuntes dicen que Tomcat “incluye el servidor Apache”. No es así: Tomcat tiene <strong>su propio</strong> conector HTTP (llamado Coyote), escrito en Java. Apache HTTP Server (<code>httpd</code>) es otro programa que se puede poner <strong>delante</strong> de Tomcat (ver el proxy inverso en 3.1.2). Los dos son de la Apache Software Foundation; de ahí la confusión.</p>
   </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Pieza de Tomcat</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Coyote</strong></td><td>El conector HTTP: la «puerta» que <strong>recibe</strong> las peticiones (puerto 8080).</td></tr>
+        <tr><td><strong>Jasper</strong></td><td><strong>Traduce</strong> las JSP a servlets.</td></tr>
+        <tr><td><strong>Catalina</strong></td><td>El contenedor de servlets: los <strong>ejecuta</strong>. Por eso las variables se llaman <code>CATALINA_HOME</code>…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Para recordarlo: <strong>Coyote recibe, Jasper traduce y Catalina ejecuta.</strong></p>
   <p>Un <strong>contenedor de servlets</strong> es el entorno (<em>shell</em>) que carga y ejecuta los servlets en nombre del usuario. Hay tres tipos según cómo se relacionan con el servidor web y la <strong>JVM</strong> (Máquina Virtual de Java):</p>
   <div class="tbl">
     <table>
@@ -824,6 +886,15 @@ sudo service apache2 start      <span class="c"># arrancar</span></code></pre>
         <tr><td><strong>3. Fuera de proceso</strong></td><td>La JVM se ejecuta <strong>fuera</strong> del servidor web. El plugin y la JVM se comunican por <strong>IPC</strong>, normalmente sockets TCP/IP.</td><td>Responde algo más lento, pero gana en <strong>escalabilidad y estabilidad</strong>.</td></tr>
       </tbody>
     </table>
+  </div>
+  <div class="key">
+    <span class="key-title">En sencillo</span>
+    <p>La <strong>JVM</strong> es el programa que ejecuta el código Java: Java no funciona directamente en el sistema, necesita la JVM. Lo que cambia entre los tres tipos es <strong>dónde vive la JVM</strong> respecto al servidor web:</p>
+    <ul class="pts">
+      <li><strong>Stand-alone:</strong> Tomcat lo hace todo él solo: recibe el HTTP y ejecuta el Java.</li>
+      <li><strong>Dentro de proceso:</strong> Java vive <strong>dentro</strong> del servidor web, como un inquilino en su casa. Se hablan muy rápido (<strong>JNI</strong> es la forma de que un programa escrito en C, como Apache, llame directamente a Java), pero si uno se cae, se caen los dos.</li>
+      <li><strong>Fuera de proceso:</strong> Java vive en <strong>otra casa</strong> y se hablan por la red (<strong>IPC</strong> = comunicación entre procesos; aquí, sockets TCP/IP). Es un poco más lento, pero si uno falla el otro sigue, y puedes poner varios Tomcat detrás. Es lo que se monta con el proxy inverso del 3.1.2.</li>
+    </ul>
   </div>
   <p>Tomcat puede usarse <strong>solo</strong> (sobre todo para desarrollar y depurar) o como <strong>plugin</strong> de otro servidor web (Apache, IIS). En los modos 2 y 3 hace falta instalar además un <strong>adaptador</strong> para el servidor web.</p>
   <div class="quiz">
@@ -850,22 +921,47 @@ sudo service apache2 start      <span class="c"># arrancar</span></code></pre>
   <h4>1. Instalar Java</h4>
 <pre><code>sudo apt update
 sudo apt install default-jdk</code></pre>
+  <p>El <strong>JDK</strong> es el kit de Java: incluye la <strong>JVM</strong>, para ejecutar programas Java, y el compilador. Tomcat está hecho en Java, así que sin él no arranca. <code>default-jdk</code> instala la versión que recomienda Ubuntu. Compruébalo con <code>java -version</code>.</p>
   <h4>2. Crear el usuario y el grupo <code>tomcat</code></h4>
   <p>El usuario tiene como carpeta personal <code>/opt/tomcat</code>, donde instalaremos Tomcat, y como shell <code>/bin/false</code>, para que <strong>nadie pueda iniciar sesión</strong> con esa cuenta. Así Tomcat no se ejecuta como root.</p>
 <pre><code>sudo groupadd tomcat
 sudo useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat</code></pre>
+  <ul class="pts">
+    <li><code>groupadd tomcat</code>: crea el grupo <code>tomcat</code>.</li>
+    <li><code>useradd … tomcat</code>: crea el usuario <code>tomcat</code> con <code>-s /bin/false</code> (la <em>shell</em> es el programa que se abre al iniciar sesión; <code>/bin/false</code> se cierra al instante, así que nadie puede entrar), <code>-g tomcat</code> (su grupo) y <code>-d /opt/tomcat</code> (su carpeta personal).</li>
+    <li><strong>Por qué:</strong> si alguien encuentra un fallo en Tomcat, solo podrá hacer lo que puede el usuario <code>tomcat</code>, no lo que puede root.</li>
+  </ul>
   <h4>3. Descargar y descomprimir Tomcat 9</h4>
 <pre><code>cd /tmp
 curl -O https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.96/bin/apache-tomcat-9.0.96.tar.gz
 sudo mkdir /opt/tomcat
 sudo tar xzvf apache-tomcat-*tar.gz -C /opt/tomcat --strip-components=1</code></pre>
   <p><code>--strip-components=1</code> quita la carpeta <code>apache-tomcat-9.0.96/</code> del principio, para que el contenido quede directamente en <code>/opt/tomcat</code>. Si no tienes <code>curl</code>: <code>sudo apt install curl</code>.</p>
+  <ul class="pts">
+    <li><code>cd /tmp</code>: entra en la carpeta de archivos temporales, para no dejar la descarga por medio.</li>
+    <li><code>curl -O <em>dirección</em></code>: descarga el archivo y lo guarda con su nombre original. Sin <code>-O</code>, <code>curl</code> solo lo enseña en pantalla.</li>
+    <li><code>.tar.gz</code>: el formato comprimido típico de Linux, como un <code>.zip</code>.</li>
+    <li><code>tar xzvf</code>: <strong>x</strong> = extraer, <strong>z</strong> = está comprimido con gzip, <strong>v</strong> = ver los archivos según salen, <strong>f</strong> = el archivo es el que viene a continuación. <code>-C /opt/tomcat</code> = descomprimir ahí.</li>
+    <li><code>apache-tomcat-*tar.gz</code>: el <code>*</code> es un comodín, «cualquier cosa», para no escribir la versión.</li>
+  </ul>
   <h4>4. Permisos</h4>
 <pre><code>cd /opt/tomcat
 sudo chgrp -R tomcat /opt/tomcat                 <span class="c"># todo pertenece al grupo tomcat</span>
 sudo chmod -R g+r conf                           <span class="c"># el grupo puede leer conf</span>
 sudo chmod g+x conf                              <span class="c"># …y entrar en la carpeta</span>
 sudo chown -R tomcat webapps/ work/ temp/ logs/  <span class="c"># el usuario tomcat es dueño de estas carpetas</span></code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>chgrp -R tomcat /opt/tomcat</code></td><td>Cambia el <strong>grupo</strong> de todo. <code>-R</code> = recursivo: incluye las subcarpetas.</td></tr>
+        <tr><td><code>chmod -R g+r conf</code></td><td><code>g</code> = grupo, <code>+</code> = añadir, <code>r</code> = leer: el grupo puede <strong>leer</strong> la configuración.</td></tr>
+        <tr><td><code>chmod g+x conf</code></td><td>En una carpeta, <code>x</code> significa poder <strong>entrar</strong> en ella.</td></tr>
+        <tr><td><code>chown -R tomcat webapps/ work/ temp/ logs/</code></td><td>El usuario <code>tomcat</code> pasa a ser <strong>dueño</strong> de las carpetas donde necesita escribir: aplicaciones, archivos de trabajo, temporales y registros.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>La idea: Tomcat puede <strong>leer</strong> su configuración pero no cambiarla, y solo <strong>escribe</strong> donde lo necesita.</p>
 <div class="tab-panel" data-panel="vm">
   <h4>5. Crear el servicio de systemd</h4>
   <p>Crea el archivo con <code>sudo nano /etc/systemd/system/tomcat.service</code>:</p>
@@ -921,13 +1017,19 @@ sudo systemctl status tomcat     <span class="c"># ¿está activo y sin errores?
 sudo systemctl enable tomcat     <span class="c"># que arranque con el sistema</span></code></pre>
 </div>
 <div class="tab-panel" data-panel="gh" hidden>
-      <p>Tomcat se enciende y se apaga con sus scripts <code>startup.sh</code> y <code>shutdown.sh</code>. <code>sudo -u tomcat</code> lo ejecuta como el usuario <code>tomcat</code> (no como administrador) y <code>JAVA_HOME</code> le dice dónde está Java:</p>
+      <p>Tomcat se enciende y se apaga con sus scripts <code>startup.sh</code> y <code>shutdown.sh</code>. <code>sudo runuser -u tomcat --</code> lo ejecuta como el usuario <code>tomcat</code> (no como administrador) y <code>JAVA_HOME</code> le dice dónde está Java:</p>
 <pre><code><span class="c"># arrancar (como el usuario tomcat)</span>
-sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/startup.sh
+sudo runuser -u tomcat -- env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/startup.sh
 <span class="c"># comprobar</span>
 curl -I http://localhost:8080
 <span class="c"># parar</span>
-sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.sh</code></pre>
+sudo runuser -u tomcat -- env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.sh</code></pre>
+      <ul class="pts">
+        <li><code>sudo runuser -u tomcat --</code>: <code>sudo</code> te hace administrador y <code>runuser</code> ejecuta lo que va detrás de <code>--</code> como el usuario <code>tomcat</code> (<code>-u</code> = <em>user</em>). No uses <code>sudo -u tomcat</code>: en el Codespace pide una contraseña que no existe.</li>
+        <li><code>env JAVA_HOME=/usr/lib/jvm/default-java</code>: le pasa una variable con la dirección de Java.</li>
+        <li><code>/opt/tomcat/bin/startup.sh</code>: el script de arranque de Tomcat (<code>.sh</code> = script de terminal). <code>shutdown.sh</code> es el de apagado.</li>
+        <li><code>curl -I http://localhost:8080</code>: lo mismo que con Apache, pero en el puerto <strong>8080</strong>, que es el de Tomcat. Debe salir <code>HTTP/1.1 200</code>.</li>
+      </ul>
       <p>Para verlo en el navegador: pestaña <strong>Ports</strong> → <strong>Add Port</strong> → <code>8080</code> → 🌐. Debe salir la página de Tomcat (un gato y “If you're seeing this, you've successfully installed Tomcat”). Si no arranca, mira el registro de errores: <code>sudo tail -n 50 /opt/tomcat/logs/catalina.out</code>. Como Apache, Tomcat <strong>no se enciende solo</strong> al volver otro día.</p>
 </div>
 <div class="tab-panel" data-panel="vm">
@@ -950,11 +1052,16 @@ sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.
   </div>
   <p>Tomcat escucha en el puerto <strong>8080</strong> y despliega lo que hay en <code>$CATALINA_HOME/webapps</code>. Puedes comprobarlo en <code>/opt/tomcat/conf/server.xml</code>:</p>
 <pre><code>&lt;Host name="localhost" appBase="webapps" ...&gt;</code></pre>
+  <p>Se lee así: el host llamado <code>localhost</code> tiene sus aplicaciones (<code>appBase</code>) en la carpeta <code>webapps</code>. Cada carpeta o <code>.war</code> que haya ahí es una aplicación: <code>webapps/sample</code> → <code>/sample</code>. El puerto está en otra línea del mismo archivo: <code>&lt;Connector port="8080" protocol="HTTP/1.1" …/&gt;</code>.</p>
   <h4>Crear un usuario administrador</h4>
   <p>Para usar las aplicaciones de administración (<strong>manager-gui</strong> y <strong>admin-gui</strong>), añade un usuario en <code>/opt/tomcat/conf/tomcat-users.xml</code>, dentro de <code>&lt;tomcat-users&gt;</code>. Usa una contraseña segura:</p>
 <pre><code>&lt;tomcat-users . . .&gt;
     &lt;user username="admin" password="admin" roles="manager-gui,admin-gui"/&gt;
 &lt;/tomcat-users&gt;</code></pre>
+  <ul class="pts">
+    <li><code>username</code> y <code>password</code>: el usuario y la contraseña para entrar. <code>admin</code>/<code>admin</code> solo vale para practicar.</li>
+    <li><code>roles</code>: los permisos. <strong><code>manager-gui</code></strong> deja usar el gestor de aplicaciones (<code>/manager/html</code>) y <strong><code>admin-gui</code></strong>, el gestor de hosts (<code>/host-manager/html</code>). Sin el rol adecuado sale <strong>403</strong> aunque la contraseña sea correcta.</li>
+  </ul>
 <div class="tab-panel" data-panel="vm">
   <h4>Permitir el acceso desde otra máquina</h4>
   <p>Por defecto, las aplicaciones de administración <strong>solo aceptan conexiones desde el propio servidor</strong>. Para entrar desde tu PC, edita la <strong>válvula</strong> (<code>RemoteAddrValve</code>, un filtro de IPs) en <code>webapps/manager/META-INF/context.xml</code> y <code>webapps/host-manager/META-INF/context.xml</code>. Si quieres ver también la documentación y los ejemplos, haz lo mismo en <code>docs</code> y <code>examples</code>.</p>
@@ -963,10 +1070,11 @@ sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.
          allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1|192\.168\.56\.\d+" /&gt;
 &lt;/Context&gt;</code></pre>
   <p><code>allow</code> es una expresión regular. Aquí añade <code>192\.168\.56\.\d+</code>, es decir, cualquier IP de la red <code>192.168.56.x</code>.</p>
+  <p>Una válvula es como un <strong>portero con una lista</strong>: solo deja pasar a las IP que encajan con <code>allow</code>. Para leer la lista: <code>|</code> = «o»; <code>127\.\d+\.\d+\.\d+</code> = cualquier <code>127.x.x.x</code> (el propio equipo); <code>::1</code> y <code>0:0:0:0:0:0:0:1</code> = el propio equipo en IPv6; <code>\.</code> = un punto de verdad; <code>\d+</code> = uno o más números.</p>
 </div>
 <div class="tab-panel" data-panel="gh" hidden>
   <h4>Permitir el acceso desde otra máquina</h4>
-  <p>Tomcat solo deja entrar al gestor <strong>desde el propio servidor</strong>, por seguridad. En Codespaces normalmente <strong>no tienes que tocar nada</strong>: lo que abres desde la pestaña Ports le llega a Tomcat como si viniera del propio servidor. Solo si al entrar al gestor sale <strong>403 Access Denied</strong>, abre <code>code /opt/tomcat/webapps/manager/META-INF/context.xml</code> y pon <code>&lt;!--</code> antes de <code>&lt;Valve</code> y <code>--&gt;</code> después de su <code>/&gt;</code> (eso “desactiva” el filtro). Reinicia Tomcat.</p>
+  <p>Tomcat solo deja entrar al gestor <strong>desde el propio servidor</strong>, por seguridad. En Codespaces normalmente <strong>no tienes que tocar nada</strong>: lo que abres desde la pestaña Ports le llega a Tomcat como si viniera del propio servidor. Solo si al entrar al gestor sale <strong>403 Access Denied</strong>, hazte dueña del archivo con <code>sudo chown $USER /opt/tomcat/webapps/manager/META-INF/context.xml</code>, ábrelo con <code>code</code> y pon <code>&lt;!--</code> antes de <code>&lt;Valve</code> y <code>--&gt;</code> después de su <code>/&gt;</code> (eso “desactiva” el filtro). Reinicia Tomcat.</p>
 </div>
   <h4>Parar, arrancar y acceder</h4>
 <div class="tab-panel" data-panel="vm">
@@ -974,9 +1082,22 @@ sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.
 sudo systemctl start tomcat     <span class="c"># o: sudo service tomcat start</span></code></pre>
 </div>
 <div class="tab-panel" data-panel="gh" hidden>
-      <p>Para crear el usuario administrador abre el archivo con <code>code /opt/tomcat/conf/tomcat-users.xml</code>, añade la línea <code>&lt;user …/&gt;</code> de arriba justo antes de <code>&lt;/tomcat-users&gt;</code> y guarda (<strong>Retry as Sudo</strong>). Tomcat solo lee ese archivo al arrancar, así que apágalo y vuelve a encenderlo:</p>
-<pre><code>sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.sh
-sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/startup.sh</code></pre>
+      <div class="key">
+        <span class="key-title">No es un comando: es una línea en un archivo</span>
+        <p>Este usuario <strong>no es un usuario de Linux</strong> (no se crea con <code>useradd</code>). Es un usuario <strong>de Tomcat</strong>, solo para entrar en su gestor web. Tomcat guarda su lista de usuarios en <code>/opt/tomcat/conf/tomcat-users.xml</code>, así que «crear el usuario» es <strong>añadir una línea</strong> a ese archivo, a mano.</p>
+        <p><strong>Cómo llegar a ese archivo en el Codespace.</strong> La carpeta <code>/opt/tomcat/conf</code> está fuera de tu carpeta de trabajo, así que no sale en el panel de la izquierda. Además, en el paso de permisos la dejamos solo para Tomcat, y tú no puedes ni abrirla. Primero hazte dueña de ella (Tomcat la sigue leyendo igual, por el grupo):</p>
+<pre><code>sudo chown -R $USER /opt/tomcat/conf</code></pre>
+        <p>Después ábrelo de una de estas dos formas:</p>
+        <ul class="pts">
+          <li><strong>Solo el archivo:</strong> en la terminal, <code>code /opt/tomcat/conf/tomcat-users.xml</code>.</li>
+          <li><strong>La carpeta entera en el panel de la izquierda:</strong> menú ☰ → <em>Archivo</em> → <em>Agregar carpeta al área de trabajo…</em> → escribe <code>/opt/tomcat/conf</code> → <em>Aceptar</em>. Aparece debajo de tu carpeta de trabajo y abres <code>tomcat-users.xml</code> con un clic.</li>
+        </ul>
+        <p><strong>Ojo:</strong> al agregar la carpeta, VS Code <strong>recarga la ventana</strong> y la terminal sale vacía. No se pierde nada: Apache y Tomcat siguen encendidos. Abre otra terminal con ☰ → <em>Terminal</em> → <em>Nuevo terminal</em>. Si la carpeta sale <strong>vacía</strong>, es que falta el <code>chown</code>: hazlo y pulsa la flecha circular del panel (<em>Actualizar</em>).</p>
+        <p>Añade la línea <code>&lt;user …/&gt;</code> justo <strong>antes</strong> de la última línea, <code>&lt;/tomcat-users&gt;</code> (no dentro de los bloques <code>&lt;!-- … --&gt;</code>, que son comentarios y no cuentan). Guarda con <kbd>Cmd</kbd>+<kbd>S</kbd> y reinicia Tomcat con los dos comandos de abajo.</p>
+      </div>
+      <p>Tomcat solo lee <code>tomcat-users.xml</code> al arrancar, así que apágalo y vuelve a encenderlo:</p>
+<pre><code>sudo runuser -u tomcat -- env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/shutdown.sh
+sudo runuser -u tomcat -- env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/startup.sh</code></pre>
       <ul class="pts">
         <li>Abre el puerto <code>8080</code> desde <strong>Ports</strong> (🌐) y añade al final de la dirección <code>/manager/html</code>. Te pedirá el usuario y la contraseña que pusiste (<code>admin</code> / <code>admin</code> en el ejemplo).</li>
         <li>El gestor de hosts está en la misma dirección acabada en <code>/host-manager/html</code>.</li>
@@ -1007,6 +1128,10 @@ sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/startup.s
 
   <h4>Debes conocer: proxy inverso</h4>
   <p>Un <strong>proxy inverso</strong> se pone <strong>delante</strong> de uno o varios servidores <strong>backend</strong>, que son los que generan el contenido y no suelen estar expuestos a Internet. Recibe la petición del cliente, la reenvía a un backend y devuelve la respuesta como si fuera suya. Para el cliente, es la <strong>única fuente</strong> del contenido. También se le llama servidor de paso o <em>gateway</em>.</p>
+  <div class="key">
+    <span class="key-title">En sencillo</span>
+    <p>Es como la <strong>recepción de un hotel</strong>. Tú solo hablas con recepción (Apache, puerto 80). Recepción pasa tu petición a la habitación que toque (Tomcat u otro servidor) y te trae la respuesta. Nunca ves las habitaciones por dentro ni sabes cuántas hay. Si hay varias iguales y recepción va repartiendo a la gente entre ellas, eso es el <strong>balanceador de carga</strong> del apartado 1.6.</p>
+  </div>
   <p><strong>Para qué sirve:</strong> seguridad (el backend queda aislado), alta disponibilidad, <strong>balanceo de carga</strong> y autenticación centralizada.</p>
   <div class="layers">
     <div><strong>Cliente</strong><span>navegador</span></div>
@@ -1018,14 +1143,16 @@ sudo -u tomcat env JAVA_HOME=/usr/lib/jvm/default-java /opt/tomcat/bin/startup.s
 <pre><code>sudo a2enmod proxy
 sudo a2enmod proxy_ajp
 sudo a2enmod proxy_balancer
+sudo a2enmod lbmethod_byrequests     <span class="c"># método de reparto: sin él, Apache no arranca</span>
 sudo systemctl restart apache2</code></pre>
 </div>
 <div class="tab-panel" data-panel="gh" hidden>
 <pre><code>sudo a2enmod proxy
 sudo a2enmod proxy_ajp
 sudo a2enmod proxy_balancer
+sudo a2enmod lbmethod_byrequests     <span class="c"># método de reparto: sin él, Apache no arranca</span>
 sudo service apache2 restart     <span class="c"># reiniciar Apache para cargar los módulos</span></code></pre>
-      <p><code>a2enmod</code> activa un módulo de Apache. El bloque <code>&lt;Proxy balancer://…&gt;</code> de abajo se escribe igual (con <code>code</code> y <em>Retry as Sudo</em>). Para probarlo, abre el puerto <code>80</code> (Apache) en Ports: debería salir lo que sirve Tomcat.</p>
+      <p><code>a2enmod</code> activa un módulo de Apache. El bloque <code>&lt;Proxy balancer://…&gt;</code> de abajo se escribe igual: <code>sudo chown $USER /etc/apache2/sites-available/000-default.conf</code> y luego <code>code</code> con esa ruta. Para probarlo, abre el puerto <code>80</code> (Apache) en Ports: debería salir lo que sirve Tomcat.</p>
 </div>
   <p><strong>AJP</strong> (Apache JServ Protocol) es un protocolo interno muy rápido con conexiones TCP persistentes. Se usa para comunicar Apache con Tomcat; también valdría HTTP contra el puerto 8080. El conector AJP de Tomcat escucha en el <strong>8009</strong>, y se puede cambiar en <code>/opt/tomcat/conf/server.xml</code>.</p>
   <p>En el host virtual <code>/etc/apache2/sites-enabled/000-default.conf</code> añade:</p>
@@ -1051,11 +1178,13 @@ ProxyPassReverse / balancer://tomcat_cluster/</code></pre>
       </tbody>
     </table>
   </div>
+  <p><strong>Todo el bloque, en una frase:</strong> Apache recibe todo por el puerto 80; lo que empieza por <code>/phpmyadmin/</code> lo sirve él, y todo lo demás se lo pasa a Tomcat por AJP (puerto 8009) y devuelve la respuesta como si fuera suya.</p>
   <p>Por último, cambia en ese archivo el <code>DocumentRoot</code> y <code>&lt;Directory /var/www/html&gt;</code> para que apunten a <code>/var/www/ROOT</code>. Así decides desde un solo directorio qué parte gestiona cada aplicación.</p>
   <div class="key">
     <span class="key-title">Ojo con los apuntes</span>
     <ul class="pts">
       <li><code>Order allow,deny</code> y <code>Allow from all</code> son sintaxis de <strong>Apache 2.2</strong>. En Apache 2.4 (el de Ubuntu 22.04) solo funcionan con <code>mod_access_compat</code>. Lo actual es <code>Require all granted</code>.</li>
+      <li>Falta un módulo: <code>proxy_balancer</code> necesita también <code>lbmethod_byrequests</code> (el método que reparte las peticiones por turnos). Sin él, Apache no arranca y en <code>/var/log/apache2/error.log</code> sale <em>Cannot find LB Method: byrequests</em>. Actívalo con <code>sudo a2enmod lbmethod_byrequests</code>.</li>
       <li>Desde Tomcat 9.0.31, el conector AJP del puerto 8009 viene <strong>comentado</strong> en <code>server.xml</code>. Hay que descomentarlo y configurar <code>secretRequired</code>/<code>secret</code>; si no, Apache no podrá conectar por AJP.</li>
       <li>Los apuntes usan <code>/etc/init.d/apache2 restart</code>; funciona, pero en Ubuntu lo habitual es <code>systemctl restart apache2</code>.</li>
     </ul>
@@ -1063,14 +1192,36 @@ ProxyPassReverse / balancer://tomcat_cluster/</code></pre>
 
   <!-- ============ 4 ============ -->
   <h2 id="t1-estructura">4.- Estructura y despliegue de una aplicación web.</h2>
-  <p>Una aplicación web Java está formada por <strong>servlets</strong>, páginas <strong>JSP</strong>, HTML, imágenes, sonidos, clases… Todo esto se puede empaquetar y ejecutar en distintos contenedores.</p>
-  <p>Un <strong>servlet</strong> es un programa Java que realiza un servicio concreto dentro de un servidor web: recibe una petición y genera una respuesta. La especificación <strong>Servlet 2.2</strong> define la estructura de carpetas:</p>
+  <div class="key">
+    <span class="key-title">La idea en una frase</span>
+    <p>Hasta ahora has montado los <strong>servidores</strong> (Apache y Tomcat). Este punto va de lo que se mete <strong>dentro</strong>: la <strong>aplicación</strong>. <strong>Desplegar</strong> es instalar una aplicación en el servidor y ponerla en marcha para que la gente pueda usarla, como instalar una app en el móvil.</p>
+  </div>
+  <p>Una aplicación web Java no es un único archivo: es una <strong>carpeta con piezas de distintos tipos</strong>. Estas son las que vas a ver:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Pieza</th><th>Qué es, en sencillo</th><th>Se parece a…</th></tr></thead>
+      <tbody>
+        <tr><td>HTML, CSS, JS, imágenes</td><td>Lo de siempre: lo que el navegador descarga y enseña.</td><td>Cualquier web</td></tr>
+        <tr><td><strong>JSP</strong></td><td>Página HTML con trozos de Java dentro.</td><td>Un <code>.php</code></td></tr>
+        <tr><td><strong>Servlet</strong></td><td>Programa Java que vive en el servidor: recibe una petición y genera la respuesta.</td><td>El controlador del MVC</td></tr>
+        <tr><td><strong><code>.class</code></strong></td><td>Un servlet (o cualquier clase Java) ya <strong>compilado</strong>, es decir, traducido para que lo entienda la JVM.</td><td>Un programa ya instalado</td></tr>
+        <tr><td><strong><code>.jar</code></strong></td><td>Una <strong>librería</strong> Java empaquetada: código que no has escrito tú y que la aplicación usa.</td><td>Un plugin</td></tr>
+        <tr><td><strong><code>web.xml</code></strong></td><td>La <strong>ficha de instrucciones</strong> de la aplicación (apartado 4.3).</td><td>Un archivo de configuración</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Cómo se ordenan: escaparate y trastienda</h4>
+  <p>Todas esas piezas se colocan siguiendo unas reglas fijas (las de la especificación <strong>Servlet 2.2</strong>), para que cualquier servidor sepa dónde buscar cada cosa:</p>
   <ul class="pts">
-    <li>El directorio <strong>raíz</strong> lleva el nombre de la aplicación y es la raíz de documentos.</li>
-    <li>Todo lo que hay bajo la raíz se puede servir al cliente, <strong>excepto</strong> <code>META-INF</code> y <code>WEB-INF</code>, que son privados.</li>
-    <li>Los archivos privados, como los <code>.class</code> de los servlets, van en <code>WEB-INF</code>.</li>
+    <li>La carpeta <strong>raíz</strong> se llama como la aplicación. Por ejemplo, <code>sample/</code> → la aplicación se abre en <code>/sample</code>.</li>
+    <li>Todo lo que hay en la raíz se puede pedir desde el navegador, <strong>menos</strong> dos carpetas privadas: <code>WEB-INF</code> y <code>META-INF</code>.</li>
+    <li>Lo privado (el código compilado, las librerías, la configuración) va en <code>WEB-INF</code>.</li>
   </ul>
-  <p>Mientras se desarrolla, se trabaja con las carpetas. Para producción, todo se empaqueta en un archivo <strong><code>.war</code></strong>.</p>
+  <div class="key">
+    <span class="key-title">En sencillo</span>
+    <p>Piensa en una <strong>tienda</strong>. El <strong>escaparate</strong> es la raíz: HTML, JSP, CSS e imágenes, y cualquiera puede verlo. La <strong>trastienda</strong> son <code>WEB-INF</code> y <code>META-INF</code>: ahí está el código y la configuración, y solo entra Tomcat. Si alguien pide <code>/WEB-INF/web.xml</code> desde el navegador, Tomcat responde <strong>404</strong>, como si no existiera. Así nadie puede descargarse tu código.</p>
+  </div>
+  <p>Un ejemplo de los apuntes (un proyecto hecho con Struts, un framework MVC de Java):</p>
 <pre><code>/index.jsp
 /WebContent/jsp/welcome.jsp
 /WebContent/css/estilo.css
@@ -1080,11 +1231,23 @@ ProxyPassReverse / balancer://tomcat_cluster/</code></pre>
 /WEB-INF/struts-config.xml
 /WEB-INF/lib/struts.jar
 /WEB-INF/classes/com/empresa/proyecto/action/welcomeAction.class</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Línea</th><th>¿Escaparate o trastienda?</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.jsp</code>, <code>WebContent/…</code></td><td>Escaparate</td><td>Las páginas, los estilos, el JavaScript y las imágenes.</td></tr>
+        <tr><td><code>WEB-INF/web.xml</code></td><td>Trastienda</td><td>La ficha de instrucciones. <code>struts-config.xml</code> es la configuración de Struts.</td></tr>
+        <tr><td><code>WEB-INF/lib/struts.jar</code></td><td>Trastienda</td><td>Una librería (Struts).</td></tr>
+        <tr><td><code>WEB-INF/classes/…/welcomeAction.class</code></td><td>Trastienda</td><td>Código compilado. Las carpetas <code>com/empresa/proyecto/action</code> son su <strong>paquete</strong> Java (como su «dirección»).</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="key">
     <span class="key-title">Ojo con los apuntes</span>
     <p>En el ejemplo pone <code>classess</code>; la carpeta se llama <code>WEB-INF/<strong>classes</strong></code>. Además, <code>WebContent</code> es la carpeta del proyecto en Eclipse: al empaquetar el WAR, su contenido se copia directamente en la raíz.</p>
   </div>
-  <p>De forma genérica, una aplicación web tiene <strong>tres capas</strong>:</p>
+  <p><strong>Mientras programas</strong>, trabajas con esas carpetas sueltas. <strong>Para llevarla al servidor</strong>, se empaqueta todo en un único archivo <strong><code>.war</code></strong> (apartado 4.1).</p>
+  <p>Y recuerda que, mire como se mire, una aplicación web sigue teniendo las <strong>tres capas</strong> de siempre:</p>
   <div class="layers">
     <div><strong>1. Navegador web</strong><span>cliente</span></div>
     <div><strong>2. Tecnología web dinámica</strong><span>PHP, Java Servlets, ASP…</span></div>
@@ -1098,30 +1261,46 @@ ProxyPassReverse / balancer://tomcat_cluster/</code></pre>
       <button type="button" class="tab" role="tab" data-tab="gh" aria-selected="false">GitHub Codespaces</button>
     </div>
   </div>
-  <p><strong>WAR</strong> = <em>Web Application Archive</em> (Archivo de Aplicación Web). Es un único archivo con una aplicación web Java <strong>completa</strong>: servlets y JSP, contenido estático (HTML, imágenes…) y otros recursos. Por dentro es un ZIP con una estructura concreta.</p>
+  <div class="key">
+    <span class="key-title">La idea en una frase</span>
+    <p>Un <strong>WAR</strong> (<em>Web Application Archive</em>) es una <strong>maleta</strong>: toda la aplicación web Java metida en <strong>un solo archivo</strong>. En vez de subir al servidor cientos de archivos sueltos, subes uno y Tomcat lo deshace.</p>
+  </div>
+  <p>Por dentro es un <strong>ZIP</strong>, pero con la estructura de escaparate y trastienda del punto 4. Por eso no vale comprimir una carpeta cualquiera: si no tiene esa estructura (con su <code>WEB-INF/web.xml</code>), Tomcat no sabe qué hacer con ella.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Archivo</th><th>Qué lleva dentro</th></tr></thead>
+      <tbody>
+        <tr><td><code>.zip</code></td><td>Cualquier cosa, sin reglas.</td></tr>
+        <tr><td><code>.jar</code></td><td>Una <strong>librería</strong> o un programa Java.</td></tr>
+        <tr><td><code>.war</code></td><td>Una <strong>aplicación web</strong> Java completa: servlets, JSP, HTML, imágenes, librerías y <code>web.xml</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p><strong>Ventajas:</strong></p>
   <ul class="pts">
-    <li><strong>Despliegue más sencillo</strong>: basta con un archivo por servidor del cluster.</li>
-    <li><strong>Más seguridad</strong>: una aplicación web no puede acceder a otra.</li>
+    <li><strong>Despliegue más sencillo:</strong> un solo archivo por servidor. Si tienes 5 servidores en un <em>cluster</em> (un grupo de servidores que trabajan juntos), copias 5 archivos en vez de miles.</li>
+    <li><strong>Más seguridad:</strong> cada aplicación va en su propia «caja» y no puede meterse en los archivos de otra.</li>
   </ul>
+  <p>Así se reparte lo que hay dentro de la maleta:</p>
   <div class="tbl">
     <table>
       <thead><tr><th>Carpeta</th><th>Contenido</th></tr></thead>
       <tbody>
-        <tr><td><code>/</code></td><td>Raíz: HTML, JSP y CSS (<code>*.html</code>, <code>*.jsp</code>, <code>*.css</code>). <strong>Se pueden pedir desde el navegador.</strong></td></tr>
-        <tr><td><code>/WEB-INF/</code></td><td>Configuración: página de inicio, ubicación de los servlets, parámetros… El archivo más importante es <strong><code>web.xml</code></strong>.</td></tr>
+        <tr><td><code>/</code></td><td><strong>Escaparate:</strong> HTML, JSP y CSS. Se pueden pedir desde el navegador.</td></tr>
+        <tr><td><code>/WEB-INF/</code></td><td><strong>Trastienda:</strong> la configuración (página de inicio, qué servlets hay, parámetros…). El archivo más importante es <strong><code>web.xml</code></strong>.</td></tr>
         <tr><td><code>/WEB-INF/classes/</code></td><td>Clases Java compiladas, normalmente los <strong>servlets</strong>.</td></tr>
-        <tr><td><code>/WEB-INF/lib/</code></td><td>Librerías <strong>JAR</strong>: conexión a la base de datos, librerías de JSP…</td></tr>
+        <tr><td><code>/WEB-INF/lib/</code></td><td>Librerías <strong>JAR</strong>: la conexión a la base de datos, librerías de JSP…</td></tr>
       </tbody>
     </table>
   </div>
   <h4>Herramientas para generar un .war</h4>
+  <p>El WAR no se hace a mano: lo genera el programa con el que programas («Exportar como WAR») o una herramienta que automatiza la compilación y el empaquetado.</p>
   <div class="tbl">
     <table>
       <thead><tr><th>Tipo</th><th>Herramientas</th></tr></thead>
       <tbody>
-        <tr><td><strong>IDE</strong></td><td><strong>NetBeans</strong> y <strong>Eclipse</strong> (open source), <strong>IntelliJ IDEA</strong>.</td></tr>
-        <tr><td><strong>Automatización</strong></td><td><strong>Ant</strong> (open source; no es un IDE, es el “<code>make</code> de Java”), <strong>Apache Maven</strong> y <strong>Gradle</strong>.</td></tr>
+        <tr><td><strong>IDE</strong> (el programa para programar)</td><td><strong>NetBeans</strong> y <strong>Eclipse</strong> (open source), <strong>IntelliJ IDEA</strong>.</td></tr>
+        <tr><td><strong>Automatización</strong> (compilan y empaquetan con un comando)</td><td><strong>Ant</strong> (no es un IDE: es el “<code>make</code> de Java”), <strong>Apache Maven</strong> y <strong>Gradle</strong>.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1140,8 +1319,9 @@ ProxyPassReverse / balancer://tomcat_cluster/</code></pre>
     </div>
   </div>
   <h4>Ejercicio resuelto: ver el contenido de un WAR</h4>
+  <p><strong>Qué vas a hacer:</strong> conseguir una aplicación de ejemplo de Tomcat (<code>sample.war</code>) y <strong>mirar dentro de la maleta sin abrirla</strong>, para comprobar que tiene la estructura de escaparate y trastienda.</p>
 <div class="tab-panel" data-panel="vm">
-  <p>Copia <code>sample.war</code> desde tu Windows al servidor Ubuntu con <code>scp</code> y lista su contenido con <code>jar -tf</code>:</p>
+  <p>Copia <code>sample.war</code> desde tu Windows al servidor Ubuntu con <code>scp</code> (copiar por la red) y lista su contenido con <code>jar -tf</code>:</p>
 <pre><code>scp sample.war ubuntu@192.168.56.56:/home/ubuntu     <span class="c"># desde Windows</span>
 jar -tf sample.war                                  <span class="c"># en el servidor</span></code></pre>
 </div>
@@ -1152,6 +1332,7 @@ curl -O https://tomcat.apache.org/tomcat-9.0-doc/appdev/sample/sample.war
 jar -tf sample.war                                                    <span class="c"># lista lo que hay dentro</span></code></pre>
   <p>Si el archivo lo tienes en tu Mac, <strong>arrástralo desde el Finder</strong> al panel de archivos de la izquierda de VS Code y se sube al Codespace.</p>
 </div>
+  <p><code>jar -tf</code>: <strong>t</strong> = lista el contenido (<em>table</em>), <strong>f</strong> = del archivo que viene después. No descomprime nada, solo mira dentro. El comando <code>jar</code> viene con el JDK que instalaste para Tomcat. Sale esto:</p>
 <pre><code>META-INF/
 META-INF/MANIFEST.MF
 WEB-INF/
@@ -1164,6 +1345,18 @@ WEB-INF/web.xml
 hello.jsp
 images/tomcat.gif
 index.html</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Lo que sale</th><th>¿Escaparate o trastienda?</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code>, <code>hello.jsp</code>, <code>images/tomcat.gif</code></td><td>Escaparate</td><td>La página de inicio, una JSP y una imagen.</td></tr>
+        <tr><td><code>WEB-INF/classes/mypackage/Hello.class</code></td><td>Trastienda</td><td>Un servlet compilado, en el paquete <code>mypackage</code>.</td></tr>
+        <tr><td><code>WEB-INF/web.xml</code></td><td>Trastienda</td><td>La ficha de instrucciones.</td></tr>
+        <tr><td><code>WEB-INF/lib/</code></td><td>Trastienda</td><td>Librerías (aquí está vacía).</td></tr>
+        <tr><td><code>META-INF/MANIFEST.MF</code></td><td>Trastienda</td><td>Una ficha con datos del propio paquete (versión, quién lo creó…).</td></tr>
+      </tbody>
+    </table>
+  </div>
 <div class="tab-panel" data-panel="vm">
   <div class="key">
     <span class="key-title">Ojo con los apuntes</span>
@@ -1178,8 +1371,21 @@ index.html</code></pre>
       <button type="button" class="tab" role="tab" data-tab="gh" aria-selected="false">GitHub Codespaces</button>
     </div>
   </div>
+  <div class="key">
+    <span class="key-title">La idea en una frase</span>
+    <p>Desplegar es <strong>darle la maleta (<code>.war</code>) a Tomcat</strong>. Tomcat la abre, coloca todo en su sitio y pone la aplicación en marcha. Hay dos formas de dársela:</p>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>1. Copiar el .war en <code>webapps</code></th><th>2. Desde el gestor web</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cómo</strong></td><td>Con la terminal, copiando el archivo en la carpeta que Tomcat vigila.</td><td>Con el navegador: eliges el archivo y pulsas <strong>Deploy</strong>.</td></tr>
+        <tr><td><strong>Desde dónde está el .war</strong></td><td>En el servidor.</td><td>En tu ordenador.</td></tr>
+        <tr><td><strong>Necesitas</strong></td><td>Acceso a la terminal del servidor.</td><td>El usuario con rol <code>manager-gui</code> del 3.1.2.</td></tr>
+      </tbody>
+    </table>
+  </div>
 <div class="tab-panel" data-panel="vm">
-  <p>Las dos formas más sencillas:</p>
   <h4>1. Copiar el .war en <code>$CATALINA_HOME/webapps</code></h4>
   <p>El usuario <code>tomcat</code> tiene que poder abrir el archivo. Por eso primero se cambia su dueño y luego se copia con <code>-p</code>, que <strong>conserva</strong> dueño y permisos:</p>
 <pre><code>sudo chown tomcat:tomcat sample.war
@@ -1194,22 +1400,39 @@ sudo cp -p sample.war /opt/tomcat/webapps</code></pre>
 curl -O https://tomcat.apache.org/tomcat-9.0-doc/appdev/sample/sample.war
 jar -tf sample.war                           <span class="c"># ver su contenido</span>
 sudo chown tomcat:tomcat sample.war
-sudo cp -p sample.war /opt/tomcat/webapps    <span class="c"># Tomcat lo despliega solo</span></code></pre>
-      <p>Tomcat lo detecta solo y lo descomprime en <code>webapps/sample/</code>. Ábrelo con el puerto <code>8080</code> de <strong>Ports</strong> añadiendo <code>/sample/</code> al final de la dirección. El nombre del archivo es la ruta de la aplicación.</p>
+sudo cp -p sample.war /opt/tomcat/webapps    <span class="c"># Tomcat lo despliega solo</span>
+ls /opt/tomcat/webapps                       <span class="c"># a los pocos segundos aparece la carpeta sample</span></code></pre>
+      <p>Tomcat lo detecta solo y lo descomprime en <code>webapps/sample/</code>. Ábrelo con el puerto <code>8080</code> de <strong>Ports</strong> añadiendo <code>/sample/</code> al final de la dirección. Si tienes montado el proxy inverso del 3.1.2, también funciona por el puerto <code>80</code> + <code>/sample/</code>.</p>
       <p><strong>2. Desde el gestor web.</strong> Entra en tu dirección del <code>8080</code> + <code>/manager/html</code> → sección <em>WAR file to deploy</em> → <strong>Seleccionar archivo</strong> (lo eliges <strong>desde tu Mac</strong>) → <strong>Deploy</strong>.</p>
 </div>
+  <div class="key">
+    <span class="key-title">Qué pasa por dentro</span>
+    <ul class="pts">
+      <li><code>chown tomcat:tomcat</code> = <em>usuario</em>:<em>grupo</em>. El archivo pasa a ser del usuario y del grupo <code>tomcat</code>.</li>
+      <li><code>cp -p</code>: la <strong>p</strong> es de <em>preserve</em> (conservar): la copia mantiene dueño y permisos.</li>
+      <li>Tomcat <strong>vigila</strong> la carpeta <code>webapps</code>. Cuando aparece un <code>.war</code> nuevo, lo descomprime en una carpeta con el mismo nombre y arranca la aplicación: <code>sample.war</code> → <code>webapps/sample/</code> → <code>/sample/</code>.</li>
+      <li>En el <strong>gestor</strong> verás <code>/sample</code> en la tabla de aplicaciones, con <em>Ejecutándose: true</em>. Desde ahí puedes <strong>Parar</strong>, <strong>Arrancar</strong>, <strong>Recargar</strong> o <strong>Replegar</strong>.</li>
+      <li>Para quitarla (<strong>replegar</strong>, <em>undeploy</em>): borra el <code>.war</code> de <code>webapps</code> o pulsa <strong>Replegar</strong> (<em>Undeploy</em>) en el gestor.</li>
+    </ul>
+  </div>
 
   <h3 id="t1-descriptor">4.3.- Descriptor de despliegue.</h3>
-  <p>El <strong>descriptor de despliegue</strong> es un documento <strong>XML</strong> que describe cómo se despliega una aplicación, un módulo o un componente. Es <strong>declarativo</strong>: puedes cambiar la configuración <strong>sin tocar el código fuente</strong>.</p>
+  <div class="key">
+    <span class="key-title">La idea en una frase</span>
+    <p>El <strong>descriptor de despliegue</strong> es el archivo <code>web.xml</code>: la <strong>ficha de instrucciones</strong> que lee Tomcat para saber qué servlets tiene la aplicación, en qué dirección atiende cada uno, cuál es la página de inicio…</p>
+  </div>
+  <p>Está escrito en <strong>XML</strong> y es <strong>declarativo</strong>: describe <em>qué</em> quieres, no <em>cómo</em> hacerlo. Como es un archivo aparte del código, puedes cambiar la configuración <strong>sin tocar ni volver a compilar el Java</strong>.</p>
+  <p>Hay dos <code>web.xml</code>, igual que en una empresa hay normas generales y normas de cada departamento:</p>
   <div class="tbl">
     <table>
       <thead><tr><th>Archivo</th><th>Qué es</th></tr></thead>
       <tbody>
-        <tr><td><code>WEB-INF/web.xml</code></td><td>Descriptor de <strong>cada aplicación</strong>. Toda aplicación web debe tenerlo.</td></tr>
-        <tr><td><code>$CATALINA_HOME/conf/web.xml</code></td><td>Descriptor <strong>por defecto</strong> de Tomcat. Se aplica <strong>antes</strong> que el de la aplicación y solo debe tener configuración general.</td></tr>
+        <tr><td><code>$CATALINA_HOME/conf/web.xml</code></td><td>Las <strong>normas generales</strong> de Tomcat, para todas las aplicaciones. Se aplica <strong>primero</strong>. Solo debe tener configuración común.</td></tr>
+        <tr><td><code>WEB-INF/web.xml</code></td><td>Las <strong>normas de cada aplicación</strong>. Toda aplicación web debe tener el suyo. Se aplica después, por encima de las generales.</td></tr>
       </tbody>
     </table>
   </div>
+  <p>El esqueleto de un <code>web.xml</code>:</p>
 <pre><code>&lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
 &lt;!DOCTYPE web-app PUBLIC
   "-//Sun Microsystems, Inc.//DTD Web Application 2.2//EN"
@@ -1217,24 +1440,53 @@ sudo cp -p sample.war /opt/tomcat/webapps    <span class="c"># Tomcat lo desplie
 &lt;web-app&gt;
   &lt;!-- Tus definiciones van aquí --&gt;
 &lt;/web-app&gt;</code></pre>
-  <p>Dentro de <code>&lt;web-app&gt;</code> se declaran los servlets, con las etiquetas <strong>en este orden</strong>:</p>
+  <ul class="pts">
+    <li>La primera línea dice que es un XML y su codificación de caracteres.</li>
+    <li><code>DOCTYPE</code> indica qué reglas sigue (la versión 2.2 de la especificación de servlets). No hace falta aprenderlo de memoria.</li>
+    <li>Todo lo demás va <strong>dentro de <code>&lt;web-app&gt;</code></strong>.</li>
+  </ul>
+  <h4>Declarar un servlet y darle una dirección</h4>
+  <p>Hacen falta <strong>dos bloques</strong>, con las etiquetas en este orden:</p>
 <pre><code>&lt;servlet&gt;
   &lt;servlet-name&gt;nombre&lt;/servlet-name&gt;
   &lt;servlet-class&gt;package.nombre.MiClass&lt;/servlet-class&gt;
-&lt;/servlet&gt;</code></pre>
-  <ul class="pts">
-    <li><code>servlet-name</code>: nombre interno que le das al servlet.</li>
-    <li><code>servlet-class</code>: clase Java que lo implementa, con su paquete.</li>
-  </ul>
-  <p>Para probarlo, con Tomcat arrancado: <code>http://{address}:{port}/{servletName}</code>; por ejemplo, <code>http://&lt;IP&gt;:8080/sample</code>.</p>
-  <div class="key">
-    <span class="key-title">Ojo con los apuntes</span>
-    <p>Con solo <code>&lt;servlet&gt;</code>, el servlet <strong>no tiene URL</strong>. Hace falta también un <code>&lt;servlet-mapping&gt;</code> que lo asocie a una ruta. La URL real es <code>http://IP:puerto/<strong>aplicación</strong>/<strong>url-pattern</strong></code>. En el ejemplo, <code>/sample</code> es el nombre de la <strong>aplicación</strong>, no del servlet.</p>
-<pre><code>&lt;servlet-mapping&gt;
+&lt;/servlet&gt;
+
+&lt;servlet-mapping&gt;
   &lt;servlet-name&gt;nombre&lt;/servlet-name&gt;
   &lt;url-pattern&gt;/hola&lt;/url-pattern&gt;
-&lt;/servlet-mapping&gt;
-<span class="c">&lt;!-- → http://IP:8080/sample/hola --&gt;</span></code></pre>
+&lt;/servlet-mapping&gt;</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Etiqueta</th><th>Qué dice</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;servlet&gt;</code></td><td>«Existe este servlet».</td></tr>
+        <tr><td><code>servlet-name</code></td><td>Un nombre interno que le das tú, como un apodo. Sirve para unir los dos bloques.</td></tr>
+        <tr><td><code>servlet-class</code></td><td>La clase Java que hace el trabajo, con su paquete (el <code>.class</code> de <code>WEB-INF/classes</code>).</td></tr>
+        <tr><td><code>&lt;servlet-mapping&gt;</code></td><td>«Este servlet atiende en esta dirección».</td></tr>
+        <tr><td><code>url-pattern</code></td><td>La dirección, dentro de la aplicación.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">En sencillo</span>
+    <p>Es como <strong>contratar a un empleado</strong>. <code>&lt;servlet&gt;</code> es darle de alta: cómo le llamamos (<code>servlet-name</code>) y quién es (<code>servlet-class</code>). <code>&lt;servlet-mapping&gt;</code> es <strong>asignarle una ventanilla</strong> (<code>url-pattern</code>). Un empleado dado de alta pero sin ventanilla no atiende a nadie: un servlet sin mapping <strong>no tiene URL</strong>.</p>
+  </div>
+  <p><strong>Cómo se forma la dirección final:</strong></p>
+  <div class="layers">
+    <div><strong>http://IP:8080</strong><span>el servidor Tomcat</span></div>
+    <div><strong>/sample</strong><span>la aplicación (el nombre del .war)</span></div>
+    <div><strong>/hola</strong><span>el servlet (su url-pattern)</span></div>
+  </div>
+  <p>Todo junto: <code>http://IP:8080/sample/hola</code>.</p>
+<div class="tab-panel" data-panel="gh" hidden>
+  <p><strong>Pruébalo con <code>sample</code>.</strong> Mira su ficha de instrucciones:</p>
+<pre><code>sudo cat /opt/tomcat/webapps/sample/WEB-INF/web.xml</code></pre>
+  <p>Busca el <code>&lt;servlet-mapping&gt;</code> y su <code>url-pattern</code> (debería ser <code>/hello</code>). Luego abre tu dirección del <code>8080</code> + <code>/sample/hello</code>: es el servlet <code>Hello.class</code> respondiendo.</p>
+</div>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Los apuntes solo enseñan <code>&lt;servlet&gt;</code> y dicen que se prueba con <code>http://{address}:{port}/{servletName}</code>. No es así: sin <code>&lt;servlet-mapping&gt;</code> el servlet <strong>no tiene URL</strong>, y la dirección real es <code>http://IP:puerto/<strong>aplicación</strong>/<strong>url-pattern</strong></code>. En su ejemplo, <code>/sample</code> es el nombre de la <strong>aplicación</strong>, no del servlet.</p>
   </div>
   <div class="quiz">
     <p class="quiz-title">Autoevaluación · tecnologías asociadas a aplicaciones</p>
@@ -1326,7 +1578,622 @@ sudo cp -p sample.war /opt/tomcat/webapps    <span class="c"># Tomcat lo desplie
 </article>
 
 
-<!-- Añadir aquí: <article class="tema" id="tema-2" data-num="2" data-title="..."> ... </article> -->
+<!-- =====================================================
+     TEMA 2
+     ===================================================== -->
+<article class="tema" id="tema-2" data-num="2" data-title="Configuración y administración de servidores Web.">
+  <p class="tema-label">Tema 2</p>
+  <h1>Configuración y administración de servidores Web.</h1>
+  <p class="intro">Cómo sirve Apache páginas <strong>estáticas y dinámicas</strong>, qué son <strong>HTTP/HTTPS</strong> y los <strong>tipos MIME</strong>, cómo alojar varios sitios en un servidor con <strong>servidores virtuales</strong>, cómo activar <strong>módulos</strong>, montar <strong>HTTPS</strong> con certificados, configurar y rotar los <strong>logs</strong> y proteger carpetas con <strong>autenticación</strong>. Caso práctico: BK programación monta un servidor (Ubuntu 22.04 + <code>apache2</code>, servidor en <code>192.168.56.56</code>, cliente de pruebas en <code>192.168.56.1</code>) para las webs de 7 sucursales de una empresa.</p>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Las IP del escenario son <strong>privadas</strong> (no existen en Internet). Para usar nombres de dominio con ellas hace falta un DNS local o una entrada en el archivo <strong>hosts</strong>: <code>C:\Windows\System32\drivers\etc\hosts</code> en Windows o <code>/etc/hosts</code> en Linux.</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <h2 id="t2-funcionamiento">1.- Funcionamiento de un servidor Web.</h2>
+  <p>Antes de configurar el servidor hay que tener claro: recursos y conectividad del equipo, qué servidor web se usa y por qué, sus posibilidades, qué necesitan las aplicaciones y qué hay que entregar y cuándo.</p>
+
+  <h3 id="t2-estaticos">1.1.- Servicio de ficheros estáticos.</h3>
+  <p>Una página <strong>estática</strong> no es la que nunca cambia (puedes actualizarla y sigue siendo estática), sino la que <strong>no necesita ejecutar código</strong> ni en el servidor (p. ej. PHP) ni en el cliente (p. ej. JavaScript) para mostrarse. Si necesita ejecutar código en alguno de los dos lados, es <strong>dinámica</strong>.</p>
+  <ul class="pts">
+    <li>Es el caso <strong>más simple</strong> de configurar: basta la instalación base de Apache, sin PHP.</li>
+    <li>Es el <strong>más rápido</strong>: no gasta CPU ni memoria ejecutando código.</li>
+    <li>Para publicarla basta con copiar los archivos en la carpeta del sitio.</li>
+  </ul>
+  <h4>Rutas de interés de Apache en Ubuntu</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Ruta</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>/etc/apache2/apache2.conf</code></td><td>Configuración principal.</td></tr>
+        <tr><td><code>/etc/apache2/ports.conf</code></td><td>Puertos de escucha (<code>Listen</code>).</td></tr>
+        <tr><td><code>/etc/apache2/sites-available/</code></td><td>Sitios (servidores virtuales) disponibles: <code>000-default.conf</code>, <code>default-ssl.conf</code>…</td></tr>
+        <tr><td><code>/etc/apache2/sites-enabled/</code></td><td>Enlaces a los sitios <strong>activados</strong>.</td></tr>
+        <tr><td><code>/etc/apache2/mods-available/</code> y <code>mods-enabled/</code></td><td>Módulos disponibles y activados (igual que los sitios).</td></tr>
+        <tr><td><code>/etc/apache2/mods-available/mime.conf</code></td><td>Configuración de tipos MIME.</td></tr>
+        <tr><td><code>/var/www/html/</code></td><td>Carpeta de la web por defecto (<code>index.html</code>), configurada en <code>000-default.conf</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Desplegar una web estática (desde Windows al servidor):</p>
+<pre><code>$ scp &lt;ruta a web-estatica.zip&gt; ubuntu@&lt;dirIP-servidor&gt;:/home/ubuntu   # copiar el zip al servidor
+$ sudo mv /var/www/html/index.html .        # guardar el index original
+$ unzip web-estatica.zip
+$ sudo cp -r web-estatica/* /var/www/html   # publicar</code></pre>
+  <div class="key">
+    <span class="key-title">Pista · gestionar el servicio (tutorial del aula)</span>
+    <p><code>sudo systemctl start | stop | restart | reload | status apache2</code> y <code>sudo systemctl enable apache2</code> para que arranque al encender la máquina. <strong>restart</strong> para y vuelve a arrancar; <strong>reload</strong> relee la configuración sin cortar las conexiones.</p>
+  </div>
+
+  <h3 id="t2-dinamico">1.2.- Contenido dinámico.</h3>
+  <p>Una página es <strong>dinámica</strong> si su contenido cambia según el usuario, sus acciones o el navegador (p. ej., un perfil distinto según quién entra, una imagen que cambia al pasar el ratón).</p>
+  <ul class="pts">
+    <li>Gasta <strong>más CPU y memoria</strong> que una estática.</li>
+    <li>Su configuración es <strong>más compleja</strong>: cuantos más <strong>módulos</strong> hay que soportar, más hay que configurar y actualizar.</li>
+    <li>Más módulos = más posibles <strong>problemas de seguridad</strong>: hay que controlar qué se ejecuta.</li>
+    <li>Módulos de Apache para páginas dinámicas: <code>mod_actions</code>, <code>mod_cgi</code>, <code>mod_cgid</code>, <code>mod_ext_filter</code>, <code>mod_include</code>, <code>mod_ldap</code>, <code>mod_perl</code>, <code>mod_php</code>, <code>mod_python</code>.</li>
+  </ul>
+<pre><code>$ sudo rm -R /var/www/html/*
+$ sudo cp -R web-dinamica/* /var/www/html   # juego PHP de adivinar un número
+# Probar en: http://www.dawdistancia.net/index.php</code></pre>
+  <div class="key">
+    <span class="key-title">Concepto clave · Composer</span>
+    <p>Gestor de <strong>dependencias</strong> de PHP: instala las bibliotecas que necesita el proyecto, genera la <strong>autocarga</strong> de clases, resuelve conflictos de versiones, actualiza dependencias y permite crear paquetes propios. Se usa con <code>composer install</code>.</p>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">Abres el navegador y solicitas una página a un servidor web: ¿cuál de las siguientes acciones indica que la página solicitada no es dinámica?</p>
+      <div class="quiz-opts">
+        <button type="button">La página tiene un panel de control al que accedes con tu usuario y contraseña; consulta una base de datos y te muestra tu perfil, distinto del del administrador.</button>
+        <button type="button">Al pasar el puntero por encima de una imagen, ésta se redimensiona y al salir vuelve al tamaño original.</button>
+        <button type="button">Cuando visitas la página con distintos navegadores aparece un comentario de alerta indicando el navegador con el que accedes.</button>
+        <button type="button" data-ok>La página es un manual sobre el servidor Apache totalmente escrito en HTML y CSS.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>La cuarta.</strong> Si el contenido no depende del usuario, del navegador ni de una base de datos, la página es estática. Las otras tres cambian según el usuario, su interacción o el navegador.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-http">1.3.- Protocolo HTTP y HTTPS.</h3>
+  <p><strong>HTTP</strong> (Protocolo de Transferencia de Hipertexto) es el protocolo con el que navegador y servidor se intercambian recursos. Tiene dos tipos de mensajes:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Mensaje</th><th>Qué lleva</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Solicitud (request)</strong></td><td>Método (<code>GET</code> pedir, <code>POST</code> enviar, <code>PUT</code> actualizar, <code>DELETE</code> borrar…), URL del recurso y cabeceras.</td></tr>
+        <tr><td><strong>Respuesta (response)</strong></td><td>Código de estado (<code>200 OK</code>, <code>404 Not Found</code>…), tipo de contenido, cabeceras y el contenido.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>HTTP</th><th>HTTPS</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Datos</strong></td><td>Viajan en <strong>texto claro</strong>: cualquiera que los intercepte los lee.</td><td>Viajan <strong>cifrados</strong> con SSL/TLS (autenticación y privacidad).</td></tr>
+        <tr><td><strong>Puerto TCP por defecto</strong></td><td><strong>80</strong></td><td><strong>443</strong></td></tr>
+        <tr><td><strong>Requisitos</strong></td><td>Ninguno extra.</td><td><strong>Certificado</strong> en el servidor. Cifrar gasta CPU (algo menos de rendimiento).</td></tr>
+        <tr><td><strong>Cómo funciona</strong></td><td>DNS → IP → se pide la página al puerto 80.</td><td>DNS → IP → puerto 443 → <strong>negociación SSL</strong>: el servidor envía su certificado; si lo firma una entidad de confianza, se cifra la comunicación.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="pts">
+    <li>Los dos pueden <strong>convivir</strong> en el mismo dominio (p. ej., cifrar solo el inicio de sesión).</li>
+    <li>Si usas otros puertos hay que escribirlos en la URL: <code>http://www.tupagina.local:8080</code>, <code>https://www.tupagina.local:4333</code>. <code>http://x:80</code> es lo mismo que <code>http://x</code>.</li>
+    <li>Apache puede emitir sus propios certificados, pero el navegador avisará de que no son de confianza si no los firma una <strong>entidad certificadora</strong> de su lista (como un DNI que no expide el Ministerio del Interior).</li>
+  </ul>
+
+  <h3 id="t2-mime">1.4.- Tipos MIME.</h3>
+  <p><strong>MIME</strong> (Multipurpose Internet Mail Extensions) es el estándar que dice <strong>qué tipo de archivo</strong> se está transfiriendo (texto, imagen, audio, vídeo…), para que el programa que lo recibe sepa abrirlo. Está definido en 6 RFC.</p>
+  <ul class="pts">
+    <li>Formato <strong><code>categoría/tipo</code></strong>: <code>text/html</code>, <code>image/gif</code>, <code>video/mp4</code>…</li>
+    <li>El servidor lo indica en la cabecera de respuesta <strong><code>Content-Type</code></strong> (p. ej. <code>Content-Type: text/html</code>).</li>
+    <li>Si no hay tipo MIME, el programa lo <strong>deduce por la extensión</strong> (<code>.txt</code> → texto).</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Dónde se indica</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Servidor web</strong></td><td>Debe estar habilitado para manejar los tipos (lista en <code>/etc/mime.types</code>).</td></tr>
+        <tr><td><strong>Página web</strong></td><td><code>&lt;link href="estilo.css" rel="stylesheet" type="text/css"&gt;</code>, <code>&lt;script type="text/javascript" src="…"&gt;</code>, <code>&lt;meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"&gt;</code></td></tr>
+        <tr><td><strong>Navegador</strong></td><td>Dice qué acepta con la cabecera <code>Accept</code>: <code>text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8</code> (<code>*/*</code> = cualquier tipo).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="t2-mime-config">1.4.1.- Configurar el servidor para enviar los tipos MIME correctos.</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Directiva</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>DefaultType</code></td><td>Tipo para los archivos cuya extensión no se reconoce. <strong>Deshabilitada desde Apache 2.3</strong>.</td><td><code>DefaultType text/plain</code></td></tr>
+        <tr><td><code>ForceType</code></td><td><strong>Fuerza</strong> un tipo MIME para todos los archivos del contexto (p. ej. un directorio), sea cual sea su extensión.</td><td><code>ForceType video/mp4</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code># Todos los archivos de /var/www/web/videos se servirán como vídeo FLV
+&lt;Directory /var/www/web/videos&gt;
+    ForceType video/x-flv
+&lt;/Directory&gt;</code></pre>
+  <p>La lista de tipos reconocidos está en <code>/etc/mime.types</code>, referenciada desde <code>mods-available/mime.conf</code>.</p>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Para la tarea DAW02 (vídeos <code>flv</code> en un directorio) la directiva es <code>ForceType</code> dentro de un <code>&lt;Directory&gt;</code> (o en un <code>.htaccess</code> de esa carpeta). El tipo MIME oficial del FLV es <code>video/x-flv</code>.</p>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">Solicitas a un servidor Apache una página con un vídeo <code>.flv</code> y se reproduce sin problemas. ¿Qué afirmaciones son correctas? (hay dos)</p>
+      <div class="quiz-opts">
+        <button type="button" data-ok>El servidor no identifica el tipo MIME, pero el navegador reconoce la extensión .flv, asocia el programa correspondiente y el vídeo se reproduce.</button>
+        <button type="button">El servidor no reconoce el archivo, así que envía otro tipo MIME compatible y el vídeo se reproduce.</button>
+        <button type="button" data-ok>Si ni el navegador ni el servidor reconocen la extensión .flv, es que el tipo MIME se reconoce por cómo está programada la página.</button>
+        <button type="button">El servidor no identifica el tipo MIME, pero como reconoce la extensión .flv modifica la página añadiendo el código para reproducir el vídeo.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>La 1 y la 3.</strong> El tipo puede venir del servidor, de la extensión (navegador) o de la propia página (<code>type="…"</code>). El servidor nunca "inventa" otro tipo ni reescribe tu página.</p>
+    </div>
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <h2 id="t2-virtualhosts">2.- Servidores virtuales (VirtualHosts). Creación, configuración y utilización.</h2>
+  <p>Un <strong>servidor virtual</strong> (<em>virtualhost</em>) permite que <strong>un mismo Apache aloje varios dominios</strong> (<code>empresa1.com</code>, <code>empresa2.com</code>…), cada uno independiente. Lo que no se defina en el virtualhost se <strong>hereda</strong> de <code>apache2.conf</code> (p. ej. <code>Timeout 300</code>), así que las directivas comunes van ahí.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tipo</th><th>Apache elige el sitio según…</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Basado en nombre</strong></td><td>El <strong>nombre de dominio</strong> de la petición (<code>ServerName</code>/<code>ServerAlias</code>). Varios sitios en una sola IP. Es el habitual.</td></tr>
+        <tr><td><strong>Basado en IP</strong></td><td>La <strong>dirección IP</strong> por la que llega la petición. Necesita una IP por sitio.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Pasos para crear un virtualhost</h4>
+  <ol class="pts">
+    <li>Crear <code>/etc/apache2/sites-available/&lt;sitio&gt;.conf</code>.</li>
+    <li>Activarlo: <code>sudo a2ensite &lt;sitio&gt;</code> (sin <code>.conf</code>). Crea un enlace simbólico en <code>sites-enabled/</code>. Para desactivarlo: <code>a2dissite &lt;sitio&gt;</code> (borra el enlace).</li>
+    <li>Recargar Apache: <code>sudo systemctl reload apache2</code>.</li>
+    <li>Añadir el dominio al archivo <strong>hosts</strong> del cliente: <code>192.168.56.56 empresa1.com www.empresa1.com</code> (en Windows, el Bloc de notas abierto <strong>como administrador</strong>). Solo vale en ese equipo.</li>
+  </ol>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Dicen que, sin <code>a2ensite</code>/<code>a2dissite</code>, se crean los enlaces "desde <code>mods-enabled</code> hasta <code>mods-available</code>". Para <strong>sitios</strong> son <code>sites-enabled</code> → <code>sites-available</code> (lo de <code>mods</code> es para módulos, apartado 3).</p>
+  </div>
+
+  <h3 id="t2-vh-nombre">2.1.- Servidores virtuales basados en nombre.</h3>
+  <p>Ejemplo: sitio <code>gatitos.net</code> en <code>/etc/apache2/sites-available/gatitos.net.conf</code>:</p>
+<pre><code>&lt;VirtualHost *:80&gt;
+        DocumentRoot "/var/www/gatitos"
+        ServerName gatitos.net
+        ServerAlias www.gatitos.net
+&lt;/VirtualHost&gt;</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Directiva</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;VirtualHost *:80&gt;</code></td><td>IP y puerto donde escucha. <code>*</code> = todas las interfaces de red.</td></tr>
+        <tr><td><code>Listen</code></td><td>(en <code>ports.conf</code>) Puertos/IP en los que escucha Apache: <code>Listen 80</code>, <code>Listen 8080</code>, <code>Listen 192.168.56.56:80</code>…</td></tr>
+        <tr><td><code>DocumentRoot</code></td><td>Carpeta con los archivos del sitio.</td></tr>
+        <tr><td><code>ServerName</code></td><td>Dominio principal: Apache manda a este virtualhost las peticiones a ese nombre.</td></tr>
+        <tr><td><code>ServerAlias</code></td><td>Otros nombres del mismo sitio (p. ej. con y sin <code>www</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code>sudo mkdir /var/www/gatitos
+sudo cp -R web-estatica/* /var/www/gatitos
+sudo a2ensite gatitos.net
+sudo systemctl reload apache2
+# y en el hosts de Windows: 192.168.56.56  gatitos.net www.gatitos.net</code></pre>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">Quieres servir en la misma IP <code>www.sucursal-zona2.empresa-proyecto.com</code> y <code>sucursal-zona2.empresa-proyecto.com</code> (mismo sitio) y <code>www.empresa-proyecto.panel-de-control.com</code> (otro sitio distinto). ¿Cuántos ficheros de virtualhost usarías?</p>
+      <div class="quiz-opts">
+        <button type="button">Un solo fichero.</button>
+        <button type="button" data-ok>Dos ficheros.</button>
+        <button type="button">No se pueden usar virtualhosts porque los dominios son distintos.</button>
+        <button type="button">La pregunta es incorrecta: las URL no pueden contener guiones.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Dos ficheros</strong>, porque son dos sitios distintos: uno con <code>ServerName</code> + <code>ServerAlias</code> (con y sin www) y otro para el panel. Los dominios sí admiten guiones.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-vh-ip">2.2.- Servidores virtuales basados en IP.</h3>
+  <p>El <code>&lt;VirtualHost&gt;</code> lleva la <strong>IP concreta</strong> de una interfaz del servidor; todas las peticiones que llegan a esa IP van a ese sitio. Ejemplo (buscaminas en PHP y JavaScript, interfaz NAT <code>10.0.2.4</code>):</p>
+<pre><code>&lt;VirtualHost 10.0.2.4:80&gt;
+        DocumentRoot "/var/www/buscaminas"
+        ServerName www.buscaminas.net
+&lt;/VirtualHost&gt;</code></pre>
+<pre><code>$ unzip buscaminas.zip &amp;&amp; cd buscaminas
+$ composer install                               # dependencias PHP
+$ sudo cp -R /home/ubuntu/buscaminas /var/www
+$ sudo chown -R www-data:www-data /var/www/buscaminas   # dueño = usuario de Apache
+$ sudo a2ensite buscaminas.net
+$ sudo systemctl reload apache2</code></pre>
+  <p>No aporta ventajas frente al basado en nombre y es <strong>más difícil de mantener</strong> si cambian las IP. Para no repetir <code>ServerAlias</code> también se puede usar <code>RewriteRule</code> (reescritura de URL).</p>
+
+  <h3 id="t2-directivas">2.3.- Directivas de configuración</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Directiva</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;Directory ruta&gt;…&lt;/Directory&gt;</code></td><td>Aplica configuración solo a un directorio (permisos, opciones…).</td></tr>
+        <tr><td><code>DirectoryIndex</code></td><td>Archivo que se sirve al pedir un directorio (<code>index.html</code>, <code>index.php</code>…).</td></tr>
+        <tr><td><code>Options</code></td><td><code>Indexes</code> (lista los archivos si no hay índice), <code>FollowSymLinks</code> (sigue enlaces simbólicos), <code>MultiViews</code> (si piden <code>contacto</code> sirve <code>contacto.html</code>).</td></tr>
+        <tr><td><code>AllowOverride</code></td><td>Qué se puede cambiar con archivos <strong><code>.htaccess</code></strong>: <code>None</code> (se ignoran), <code>All</code>, <code>AuthConfig</code> (autenticación), <code>FileInfo</code> (tipos, <code>AddType</code>, <code>ForceType</code>…), <code>Indexes</code>, <code>Limit</code>, <code>Options</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code>&lt;VirtualHost *:80&gt;
+        DocumentRoot "/var/www/gatitos"
+        ServerName gatitos.net
+        ServerAlias www.gatitos.net
+        &lt;Directory /var/www/gatitos&gt;
+            DirectoryIndex indice.html
+            Options MultiViews
+            AllowOverride AuthConfig Options
+        &lt;/Directory&gt;
+        &lt;Directory /var/www/gatitos/img&gt;
+            Options Indexes
+        &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</code></pre>
+  <div class="key">
+    <span class="key-title">Concepto clave</span>
+    <p>Un <code>.htaccess</code> es configuración de Apache <strong>dentro de una carpeta</strong>. Solo funciona si <code>AllowOverride</code> lo permite para esa carpeta. Úsalo con cuidado: afecta a la seguridad y al rendimiento.</p>
+  </div>
+
+  <!-- ============ 3 ============ -->
+  <h2 id="t2-modulos">3.- Módulos.</h2>
+  <p>Lo que hace manejable y potente a Apache es que sus funciones se añaden o quitan con <strong>módulos</strong>: ¿necesitas SSL? módulo <code>ssl</code>; ¿PHP? módulo <code>php</code>; ¿LDAP? módulo <code>ldap</code>. Un servidor web debe ser <strong>estable, disponible y escalable</strong>.</p>
+  <ul class="pts">
+    <li><code>a2enmod &lt;módulo&gt;</code>: habilita (crea el enlace en <code>mods-enabled/</code>). Sin parámetro, pregunta cuál.</li>
+    <li><code>a2dismod &lt;módulo&gt;</code>: deshabilita (borra el enlace).</li>
+    <li>Instalar o quitar un módulo <strong>no reinstala Apache</strong> ni pierde su configuración.</li>
+  </ul>
+
+  <h3 id="t2-operaciones-modulos">3.1.- Operaciones sobre módulos.</h3>
+  <p>Un módulo puede estar <strong>instalado pero no habilitado</strong>: hasta que lo habilitas no funciona.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Operación</th><th>Comando</th><th>Ejemplo (SSL)</th></tr></thead>
+      <tbody>
+        <tr><td>Instalar</td><td><code>apt-get install nombre-paquete</code></td><td><code>apt-get install libapache2-mod-gnutls</code></td></tr>
+        <tr><td>Desinstalar</td><td><code>apt-get remove nombre-paquete</code></td><td><code>apt-get remove libapache2-mod-gnutls</code></td></tr>
+        <tr><td>Habilitar</td><td><code>a2enmod módulo</code></td><td><code>a2enmod ssl</code></td></tr>
+        <tr><td>Deshabilitar</td><td><code>a2dismod módulo</code></td><td><code>a2dismod ssl</code></td></tr>
+        <tr><td>Ver módulos estáticos (compilados)</td><td colspan="2"><code>sudo apachectl -l</code></td></tr>
+        <tr><td>Ver módulos dinámicos activos</td><td colspan="2"><code>ls /etc/apache2/mods-enabled</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Después hay que <strong>recargar</strong>: <code>sudo systemctl restart apache2</code> (o <code>reload</code> si no quieres reiniciar). Cada módulo tiene dos archivos: <code>.load</code> (la librería que se carga) y <code>.conf</code> (su configuración).</p>
+  <p>Sin <code>a2enmod</code>, a mano:</p>
+<pre><code>cd /etc/apache2/mods-enabled
+sudo ln -s ../mods-available/ssl.conf ssl.conf
+sudo ln -s ../mods-available/ssl.load ssl.load
+sudo systemctl restart apache2
+# Deshabilitar: sudo rm -f /etc/apache2/mods-enabled/ssl.*  y reiniciar</code></pre>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Los apuntes se sitúan en <code>mods-available</code> y escriben <code>ln -s ../mods-enabled/ssl.conf ./ssl.conf</code>: así el enlace queda <strong>al revés</strong> (en <code>mods-available</code>, apuntando a un archivo que no existe). El enlace se crea <strong>en <code>mods-enabled</code></strong> y apunta a <code>../mods-available/…</code>, como en el código de arriba (o, más fácil, <code>a2enmod ssl</code>).</p>
+  </div>
+
+  <!-- ============ 4 ============ -->
+  <h2 id="t2-seguras">4.- Acceso a carpetas seguras.</h2>
+  <p>No toda la información tiene que ser pública ni viajar sin cifrar. Cifrar gasta más recursos del servidor, así que se cifra lo que lo necesita. HTTPS usa <strong>cifrado de clave pública o asimétrico</strong>:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Clave</th><th>Quién la tiene</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pública</strong> (kpub)</td><td>Cualquiera: interesa publicarla.</td></tr>
+        <tr><td><strong>Privada</strong> (kpriv)</td><td>Solo su dueño.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Lo que se cifra con una solo se descifra con la otra. El navegador (A) cifra con la <strong>clave pública del servidor</strong> (B), que obtiene de su <strong>certificado digital</strong>, y solo B puede descifrarlo con su <strong>clave privada</strong>: <strong>confidencialidad</strong>. Para fiarte de que B es quien dice ser (<strong>autenticidad</strong>), su certificado debe estar firmado por una <strong>autoridad de certificación (AC/CA)</strong> de confianza (p. ej. Verisign, Thawte). Si Apache se firma su propio certificado, el navegador avisa de peligro; puedes aceptarlo si el sitio es privado o sabes el riesgo.</p>
+
+  <h3 id="t2-certificados">4.1.- Certificados digitales, AC y PKI.</h3>
+  <ul class="pts">
+    <li><strong>Certificado digital</strong>: documento electrónico que <strong>asocia una clave pública con la identidad</strong> de su dueño (persona o servidor), firmado digitalmente por una AC.</li>
+    <li><strong>TTP</strong> (Tercera Parte Confiable): alguien en quien confían los dos extremos y que avala al otro. La TTP que firma certificados es la <strong>AC</strong>.</li>
+    <li><strong>PKI / ICP</strong> (Infraestructura de Clave Pública): protocolos, servicios y estándares basados en ese modelo de confianza.</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Servicios de una PKI</th><th>Componentes de una PKI</th></tr></thead>
+      <tbody>
+        <tr><td>Registro de claves (emitir certificado) · Revocación · Selección de claves (publicar las públicas) · Evaluación de la confianza · Recuperación de claves</td><td><strong>AC</strong>: firma los certificados y gestiona la lista de revocados.<br><strong>AR</strong> (Autoridad de Registro): recibe las solicitudes, comprueba los datos del solicitante y las pasa a la AC.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Formato más usado: <strong>X.509</strong> (de la UIT-T). Campos: versión, nº de serie, algoritmo de firma, emisor, periodo de validez, sujeto, clave pública del sujeto, identificadores únicos de emisor y sujeto, extensiones.</p>
+
+  <h3 id="t2-ssl">4.2.- Módulo ssl para Apache.</h3>
+  <p>El módulo <code>ssl</code> cifra la comunicación navegador-servidor con SSL/TLS (se apoya en <strong>OpenSSL</strong>). No viene activado: <code>a2enmod ssl</code>.</p>
+  <h4>Cómo funciona TLS</h4>
+  <ol class="pts">
+    <li><strong>Inicio</strong>: cliente y servidor empiezan el <em>handshake</em> ("apretón de manos").</li>
+    <li><strong>Negociación</strong>: versión de TLS y algoritmos: cifrado simétrico (AES), intercambio de claves (RSA, Diffie-Hellman) y <em>hash</em>.</li>
+    <li><strong>Intercambio de claves</strong>: con la clave pública del servidor se acuerda una <strong>clave de sesión</strong> sin enviarla en claro.</li>
+    <li><strong>Autenticación del servidor</strong>: presenta su certificado firmado por una CA; el cliente lo verifica (evita intermediarios maliciosos).</li>
+    <li><strong>Cifrado</strong>: todo se cifra con la clave de sesión (simétrica, más rápida) y se protege la integridad con <strong>MAC</strong>.</li>
+    <li><strong>Comunicación segura</strong>.</li>
+    <li><strong>Cierre</strong> seguro de la conexión.</li>
+  </ol>
+  <div class="key">
+    <span class="key-title">Pista · ejercicio resuelto</span>
+    <p>Deshabilitar SSL en Ubuntu: <code>a2dismod ssl</code> y recargar Apache. Sin ese comando: borrar los enlaces <code>ssl.conf</code> y <code>ssl.load</code> de <code>/etc/apache2/mods-enabled/</code> y recargar.</p>
+  </div>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Dicen que el módulo proporciona "SSL v2/v3 y TLS v1". Eso está <strong>anticuado</strong>: SSLv2, SSLv3 y TLS 1.0/1.1 son inseguros y están desactivados. Hoy Apache usa <strong>TLS 1.2 y TLS 1.3</strong>. Por costumbre se sigue diciendo "SSL", pero lo que se usa es TLS.</p>
+  </div>
+
+  <h3 id="t2-vh-seguro">4.3.- Crear un servidor virtual seguro en Apache.</h3>
+  <p>Apache trae <code>/etc/apache2/sites-available/default-ssl.conf</code> con:</p>
+<pre><code>SSLEngine on                                                # activa SSL
+SSLCertificateFile /etc/ssl/certs/ssl-cert-snakeoil.pem       # certificado del servidor
+SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key  # clave privada</code></pre>
+  <p>Es un certificado <strong>autofirmado</strong> (Apache actúa como su propia AC). Al entrar por HTTPS, Firefox muestra un aviso (<code>sec_error_untrusted_issuer</code>): puedes <strong>añadir una excepción</strong> (tras revisar el certificado) o salir.</p>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Dicen que la negociación SSL depende de la IP y que "no puedes servir distintos certificados en una misma IP". Eso era así antes, pero hoy existe <strong>SNI</strong> (<em>Server Name Indication</em>): el navegador indica el dominio al iniciar TLS y Apache puede tener <strong>varios virtualhosts HTTPS, cada uno con su certificado, en la misma IP</strong>.</p>
+  </div>
+
+  <h3 id="t2-vh-seguro-crear">4.3.1.- Crear un servidor virtual seguro en Apache.</h3>
+  <p>Crear un certificado autofirmado para <code>www.dawdistancia.net</code> (los navegadores lo seguirán marcando como "no seguro"):</p>
+<pre><code>$ sudo apt-get install openssl            # ya viene en Ubuntu 22.04
+$ sudo mkdir /etc/apache2/tus-ssl/ &amp;&amp; cd /etc/apache2/tus-ssl/
+$ sudo openssl genrsa -out seguro.key 4096                    # 1. clave privada
+$ sudo openssl req -new -key seguro.key -out seguro.csr       # 2. solicitud de certificado (CSR)
+$ sudo openssl x509 -req -days 365 -in seguro.csr -signkey seguro.key -out seguro.crt   # 3. autofirmarlo</code></pre>
+  <p>En <code>default-ssl.conf</code> (o en el virtualhost del sitio en el puerto 443):</p>
+<pre><code>SSLEngine On
+SSLCertificateFile /etc/apache2/tus-ssl/seguro.crt
+SSLCertificateKeyFile /etc/apache2/tus-ssl/seguro.key</code></pre>
+<pre><code># ports.conf debe incluir: Listen 443
+$ sudo a2enmod ssl
+$ sudo a2ensite default-ssl
+$ sudo systemctl restart apache2
+# Probar: https://www.dawdistancia.net  → aceptar la excepción de seguridad</code></pre>
+  <div class="key">
+    <span class="key-title">Pista · HTTPS en tu propio virtualhost (tarea DAW02)</span>
+    <p>Crea un segundo bloque <code>&lt;VirtualHost *:443&gt;</code> con el mismo <code>ServerName</code>, <code>ServerAlias</code> y <code>DocumentRoot</code> que el del puerto 80, más <code>SSLEngine on</code>, <code>SSLCertificateFile</code> y <code>SSLCertificateKeyFile</code>. En un <code>.csr</code>, el <strong>Common Name</strong> debe ser el dominio del sitio.</p>
+  </div>
+
+  <h3 id="t2-comprobar">4.4.- Comprobar el acceso seguro al servidor.</h3>
+  <ul class="pts">
+    <li>Si el certificado no se admite, <strong>revisa sus campos</strong> antes de crear la excepción.</li>
+    <li>Comprueba que el <strong>dominio del certificado</strong> es el de la página que visitas.</li>
+    <li>Busca el <strong>candado</strong> en la barra de direcciones (estás en HTTPS).</li>
+    <li>Revisa en el navegador la <strong>lista de certificados admitidos</strong> y la de <strong>revocados</strong>.</li>
+    <li>Los certificados se pueden <strong>importar/exportar</strong> para usarlos en otras máquinas.</li>
+  </ul>
+
+  <!-- ============ 5 ============ -->
+  <h2 id="t2-logs">5.- Monitorización del acceso: Archivos de registro (logs).</h2>
+  <p>Los <strong>logs</strong> permiten saber qué ha pasado en el servidor (quién, qué, cuándo). La <strong>LSSI-CE</strong> obliga a guardarlos <strong>al menos 1 año</strong> (por si los pide un juez). Apache los guarda por defecto en formato <strong>CLF</strong>: una línea por petición, campos separados por espacios y un guion (<code>-</code>) si un campo está vacío.</p>
+<pre><code>192.168.200.100 - - [05/May/2020:17:19:18 +0200] "GET /index.html HTTP/1.1" 200 20</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Campo</th><th>Especificador</th><th>Significado</th><th>En el ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>host</td><td><code>%h</code></td><td>IP del cliente</td><td><code>192.168.200.100</code></td></tr>
+        <tr><td>ident</td><td><code>%l</code></td><td>Identidad del cliente (identd); casi siempre <code>-</code></td><td><code>-</code></td></tr>
+        <tr><td>authuser</td><td><code>%u</code></td><td>Usuario, si la URL pide autenticación</td><td><code>-</code></td></tr>
+        <tr><td>date</td><td><code>%t</code></td><td>Fecha y hora, entre corchetes</td><td><code>[05/May/2020:17:19:18 +0200]</code></td></tr>
+        <tr><td>request</td><td><code>%r</code></td><td>Petición del cliente</td><td><code>GET /index.html HTTP/1.1</code></td></tr>
+        <tr><td>status</td><td><code>%s</code> / <code>%&gt;s</code></td><td>Código de estado HTTP</td><td><code>200</code></td></tr>
+        <tr><td>bytes</td><td><code>%b</code></td><td>Bytes enviados (sin cabeceras)</td><td><code>20</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Los apuntes dicen "CLF (Common <strong>Logon</strong> Format)". Es <strong>Common Log Format</strong>.</p>
+  </div>
+
+  <h3 id="t2-directivas-logs">5.1.- Directivas para archivos de registro.</h3>
+  <p>Se pueden usar en la configuración principal o dentro de cada virtualhost.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Directiva</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>LogFormat</code></td><td>Define un formato y le da un <strong>nombre (alias)</strong>.</td><td><code>LogFormat "%h %l %u [%t] \"%r\" %&gt;s %b" common</code></td></tr>
+        <tr><td><code>TransferLog</code></td><td>Archivo (o programa, con <code>|</code>) donde se escribe el log, con el último <code>LogFormat</code>.</td><td><code>TransferLog /var/log/apache2/access_log</code></td></tr>
+        <tr><td><code>CustomLog</code></td><td>Como <code>TransferLog</code>, pero indicando el formato.</td><td><code>CustomLog "/var/log/apache2/access.log" common</code></td></tr>
+        <tr><td><code>ErrorLog</code></td><td>Archivo (o syslog) para los <strong>errores</strong>.</td><td><code>ErrorLog "/var/log/apache2/error.log"</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code>LogFormat "%h %l %u %t \"%r\" %&gt;s %b \"%{Referer}i\" \"%{User-Agent}i\"" miFormatoPersonalizado
+&lt;VirtualHost *:80&gt;
+        DocumentRoot "/var/www/gatitos"
+        ServerName gatitos.net
+        ServerAlias www.gatitos.net
+        CustomLog /var/log/apache2/gatitos.net-access.log miFormatoPersonalizado
+        ErrorLog /var/log/apache2/gatitos.net-error.log
+&lt;/VirtualHost&gt;</code></pre>
+  <p><code>%{Referer}i</code> = página desde la que se llegó; <code>%{User-Agent}i</code> = navegador del cliente. Para ver el log en tiempo real: <code>tail -f archivo.log</code>.</p>
+
+  <h3 id="t2-rotacion">5.2.- Rotación de los archivos de registro (I).</h3>
+  <p>Los logs crecen sin parar, así que hay que <strong>rotarlos</strong>: cerrar el actual, empezar uno nuevo, comprimir y guardar los viejos (al menos 1 año). Dos opciones: <strong><code>rotatelogs</code></strong> (de Apache) o <strong><code>logrotate</code></strong> (del sistema).</p>
+<pre><code># rotatelogs: CustomLog "|ruta_rotatelogs ruta_log segundos|tamañoM" alias
+CustomLog "|/usr/sbin/rotatelogs /var/log/apache2/access.log 86400" common   # cada 24 h
+CustomLog "|/usr/sbin/rotatelogs /var/log/apache2/access.log 5M" common      # cada 5 MB
+ErrorLog  "|/usr/sbin/rotatelogs /var/log/apache2/error.%Y-%m-%d-%H_%M_%S 5M"  # con fecha en el nombre</code></pre>
+  <ul class="pts">
+    <li>Por tiempo, solo rota si en ese intervalo hay datos nuevos.</li>
+    <li>Sin formato <code>%</code>, se añade al nombre un sufijo de 10 cifras con la hora de inicio del fichero.</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Alias predefinido (apache2.conf)</th><th>Formato</th></tr></thead>
+      <tbody>
+        <tr><td><code>vhost_combined</code></td><td><code>%v:%p %h %l %u %t "%r" %&gt;s %O "%{Referer}i" "%{User-Agent}i"</code></td></tr>
+        <tr><td><code>combined</code></td><td><code>%h %l %u %t "%r" %&gt;s %O "%{Referer}i" "%{User-Agent}i"</code></td></tr>
+        <tr><td><code>common</code></td><td><code>%h %l %u %t "%r" %&gt;s %O</code></td></tr>
+        <tr><td><code>referer</code></td><td><code>%{Referer}i -&gt; %U</code></td></tr>
+        <tr><td><code>agent</code></td><td><code>%{User-agent}i</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <ul class="pts">
+      <li>El ejemplo de <code>ErrorLog</code> termina en <code>common</code>, pero <code>ErrorLog</code> <strong>no admite formato</strong>: ese <code>common</code> sobra (daría error). Algunos ejemplos usan <code>/var/logs/</code>; la ruta real es <code>/var/log/</code>.</li>
+      <li>El sufijo de 10 cifras no son "segundos desde medianoche", sino el <strong>tiempo Unix</strong> (segundos desde el 1-1-1970) del inicio del fichero.</li>
+    </ul>
+  </div>
+
+  <h3 id="t2-logrotate">5.2.1.- Rotación de los archivos de registro (II).</h3>
+  <p><code>logrotate</code> rota, comprime y envía logs a diario, semanal, mensual o por tamaño. Suele ejecutarse a diario con <strong>cron</strong> (el programador de tareas de Linux).</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Archivo / comando</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>/etc/logrotate.conf</code></td><td>Parámetros globales por defecto.</td></tr>
+        <tr><td><code>/etc/logrotate.d/apache2</code></td><td>Rotación de Apache (lo que no ponga aquí lo toma del global).</td></tr>
+        <tr><td><code>logrotate -d /etc/logrotate.d/apache2</code></td><td>Comprobar la configuración (modo prueba).</td></tr>
+        <tr><td><code>logrotate -f /etc/logrotate.conf</code></td><td>Forzar la rotación.</td></tr>
+        <tr><td><code>/etc/cron.daily/logrotate</code></td><td>Script que lo ejecuta cada día.</td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code># crontab: rotar los logs a las 3:00 cada día
+0 03 * * * root /usr/sbin/logrotate /etc/logrotate.conf &gt; /dev/null 2&gt;&amp;1</code></pre>
+
+  <!-- ============ 6 ============ -->
+  <h2 id="t2-autenticacion">6.- Autenticación y control de acceso.</h2>
+  <p>Sirve para que solo ciertos usuarios entren en ciertas páginas. Los usuarios pueden estar en ficheros, bases de datos SQL o <strong>LDAP</strong> (p. ej. OpenLDAP). En el caso práctico: fichero de usuarios para pruebas y LDAP para la versión definitiva.</p>
+  <h4>Autenticación HTTP Basic</h4>
+  <p>El navegador muestra un diálogo de usuario y contraseña y los envía <strong>en texto claro</strong> → combínala siempre con <strong>HTTPS</strong>.</p>
+<pre><code># 1. Crear el fichero de usuarios (-c solo la primera vez; si no, lo machaca)
+sudo htpasswd -c /etc/apache2/.htpasswdgatitos admin
+sudo htpasswd /etc/apache2/.htpasswdgatitos otro_usuario</code></pre>
+  <p><strong>Opción A: en el virtualhost</strong></p>
+<pre><code>&lt;VirtualHost *:80&gt;
+        DocumentRoot "/var/www/gatitos"
+        ServerName gatitos.net
+        ServerAlias www.gatitos.net
+        &lt;Directory "/var/www/gatitos"&gt;
+           AuthType Basic
+           AuthName "Mensaje de autenticacion"
+           AuthUserFile /etc/apache2/.htpasswdgatitos
+           Require valid-user
+        &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</code></pre>
+  <p><strong>Opción B: en un <code>.htaccess</code></strong> dentro de la carpeta (y en el virtualhost, <code>AllowOverride AuthConfig</code> o <code>All</code> para esa carpeta):</p>
+<pre><code># /var/www/gatitos/.htaccess
+AuthType Basic
+AuthName "Área restringida"
+AuthUserFile /etc/apache2/.htpasswdgatitos
+Require valid-user</code></pre>
+  <p>Después: <code>sudo systemctl reload apache2</code>.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Directiva</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><code>AuthType Basic</code></td><td>Tipo de autenticación.</td></tr>
+        <tr><td><code>AuthName</code></td><td>Mensaje del cuadro de diálogo.</td></tr>
+        <tr><td><code>AuthUserFile</code></td><td>Ruta del fichero creado con <code>htpasswd</code> (mejor <strong>fuera</strong> del <code>DocumentRoot</code>).</td></tr>
+        <tr><td><code>Require valid-user</code></td><td>Entra cualquier usuario del fichero. <code>Require user admin</code> = solo ese usuario.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Control de acceso en Apache 2.4</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Directiva</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><code>Require all granted</code> / <code>all denied</code></td><td>Todos pueden / nadie puede.</td></tr>
+        <tr><td><code>Require user</code> / <code>group</code></td><td>Solo ese usuario / ese grupo.</td></tr>
+        <tr><td><code>Require ip 192.168.1.0/24</code></td><td>Solo desde esa IP o red.</td></tr>
+        <tr><td><code>&lt;RequireAll&gt;</code></td><td>Se tienen que cumplir <strong>todas</strong> las condiciones.</td></tr>
+        <tr><td><code>&lt;RequireAny&gt;</code></td><td>Basta con <strong>una</strong>.</td></tr>
+        <tr><td><code>&lt;RequireNone&gt;</code></td><td>Se <strong>deniega</strong> si se cumple alguna.</td></tr>
+        <tr><td><code>Order</code>, <code>Allow</code>, <code>Deny</code></td><td>Sintaxis de Apache 2.2, <strong>desaconsejada</strong> en 2.4.</td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code>&lt;RequireAll&gt;
+    Require ip 192.168.1.0/24
+    Require not ip 192.168.1.5     # toda la red menos el .5
+&lt;/RequireAll&gt;
+
+&lt;Files "contacto.html"&gt;
+    Require ip 192.168.56.1        # solo el cliente de pruebas ve contacto.html
+&lt;/Files&gt;</code></pre>
+  <div class="key">
+    <span class="key-title">Pista · tarea DAW02 ("solo el rol admin")</span>
+    <p>Con HTTP Basic, el "rol" se suele hacer con un <strong>grupo</strong>: un fichero de grupos (<code>AuthGroupFile</code>, línea <code>admin: usuario1 usuario2</code>) y <code>Require group admin</code> (módulo <code>authz_groupfile</code>: <code>a2enmod authz_groupfile</code>). Otra opción más sencilla: <code>Require user admin</code>.</p>
+  </div>
+
+  <h3 id="t2-ldap">6.1.- Autenticar usuarios en apache mediante LDAP.</h3>
+  <p>Se hace con los módulos <code>ldap</code> y <code>authnz_ldap</code> (suponiendo OpenLDAP ya instalado):</p>
+<pre><code>$ sudo a2enmod authnz_ldap
+$ sudo systemctl restart apache2</code></pre>
+<pre><code>&lt;VirtualHost *:80&gt;
+    DocumentRoot "/var/www/autenticacion-ldap"
+    ServerName www.empresa-proyecto.panel-de-control.com
+    ServerAlias www.autenticacion-ldap.empresa-proyecto.com
+    &lt;Directory "/var/www/autenticacion-ldap"&gt;
+        AllowOverride All          # para que lea el .htaccess
+    &lt;/Directory&gt;
+    ErrorLog /var/log/apache2/error-autenticacion-ldap.log
+    LogLevel warn
+    CustomLog /var/log/apache2/access-autenticacion-ldap.log combined
+&lt;/VirtualHost&gt;</code></pre>
+<pre><code># /var/www/autenticacion-ldap/.htaccess
+AuthName "Autenticacion por LDAP"
+AuthType Basic
+AuthBasicProvider ldap
+AuthLDAPUrl ldap://127.0.0.1/ou=usuarios,dc=proyecto,dc=com?uid
+Require ldap-user user1LDAP      # solo entra user1LDAP</code></pre>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>El <code>.htaccess</code> de los apuntes incluye <code>AuthzLDAPAuthoritative on</code>: es una directiva de <strong>Apache 2.2</strong> que ya no existe en 2.4 y daría error 500. Por eso no está arriba. Además el texto dice "<code>Require ldap-user admin</code>", pero el código usa <code>user1LDAP</code>: el que vale es el del código.</p>
+  </div>
+
+  <!-- ============ 7 ============ -->
+  <h2 id="t2-despliegue">7.- Despliegue de aplicaciones sobre servidores Web.</h2>
+  <p>Para una tienda online se puede usar software libre ya hecho (<strong>OpenCart</strong>, <strong>Magento</strong>, <strong>osCommerce</strong>; también WordPress): más barato y rápido que programarla. Estas aplicaciones suelen necesitar <strong>PHP</strong> en el servidor web y un servidor <strong>SQL</strong> (en el mismo equipo o en otro); es decir, un servidor <strong>LAMP</strong> (o XAMPP).</p>
+  <ol class="pts">
+    <li>Descargar la aplicación.</li>
+    <li>Hacerla visible a través del servidor web (copiarla y crear su virtualhost).</li>
+    <li>Abrir su página de instalación, que comprueba los requisitos.</li>
+    <li>Conectar con el servidor SQL con un usuario que pueda crear/modificar la base de datos (a veces hay que crearla antes).</li>
+    <li>Crear el usuario y la contraseña de administración de la aplicación.</li>
+    <li>Fin de la instalación.</li>
+  </ol>
+
+  <!-- ============ Errores ============ -->
+  <h2 id="t2-errores">Errores comunes del tema</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th class="bad">❌ Error</th><th class="good">✅ Corrección</th></tr></thead>
+      <tbody>
+        <tr><td>"Si la página se actualiza, ya no es estática."</td><td>Estática = no ejecuta código ni en servidor ni en cliente para mostrarse, aunque la actualices.</td></tr>
+        <tr><td>Crear el <code>.conf</code> del virtualhost y probar directamente.</td><td><code>a2ensite sitio</code> + <code>systemctl reload apache2</code> + entrada en el <strong>hosts</strong> del cliente.</td></tr>
+        <tr><td>Escribir <code>a2ensite gatitos.net.conf</code>.</td><td>Se pone el nombre <strong>sin</strong> <code>.conf</code>: <code>a2ensite gatitos.net</code>.</td></tr>
+        <tr><td>Un virtualhost para <code>www.x.com</code> y otro para <code>x.com</code>.</td><td>Es el mismo sitio: <code>ServerName x.com</code> + <code>ServerAlias www.x.com</code>.</td></tr>
+        <tr><td>Usar <code>DefaultType</code> para forzar el tipo de un directorio.</td><td><code>DefaultType</code> está deshabilitada desde 2.3; se usa <code>ForceType</code>.</td></tr>
+        <tr><td>Crear un <code>.htaccess</code> y que Apache lo ignore.</td><td>Falta <code>AllowOverride AuthConfig</code> (o <code>All</code>) en el <code>&lt;Directory&gt;</code>.</td></tr>
+        <tr><td><code>htpasswd -c</code> para añadir el segundo usuario.</td><td><code>-c</code> crea el fichero de cero y <strong>borra</strong> los usuarios anteriores; para añadir, sin <code>-c</code>.</td></tr>
+        <tr><td>Autenticación Basic sin HTTPS "porque ya pide contraseña".</td><td>La contraseña viaja en claro: hay que combinarla con HTTPS.</td></tr>
+        <tr><td>Activar HTTPS solo con <code>a2enmod ssl</code>.</td><td>Hace falta además un virtualhost en <code>*:443</code> con <code>SSLEngine on</code>, certificado y clave, y <code>Listen 443</code>.</td></tr>
+        <tr><td>Pensar que un certificado autofirmado no cifra.</td><td>Cifra igual; lo que no da es <strong>confianza</strong> (no lo firma una AC conocida).</td></tr>
+        <tr><td>Usar <code>Order/Allow/Deny</code> en Apache 2.4.</td><td>Se usa <code>Require</code> (<code>all granted</code>, <code>ip</code>, <code>user</code>…).</td></tr>
+        <tr><td>Poner un formato al final de <code>ErrorLog</code>.</td><td>Solo <code>CustomLog</code> lleva formato/alias.</td></tr>
+        <tr><td>Borrar los logs para ahorrar espacio.</td><td>Hay que rotarlos y guardarlos al menos 1 año (LSSI-CE).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+
+<!-- Añadir aquí: Tema 3 (data-num="3"), ejercicios y anexos (antes de las tareas) -->
 
 <!-- =====================================================
      TAREA 1
@@ -1393,7 +2260,7 @@ sudo cp -p sample.war /opt/tomcat/webapps    <span class="c"># Tomcat lo desplie
       a.addEventListener('click',()=>body.classList.remove('menu-open'));
       sub.appendChild(a);
     });
-    btn.addEventListener('click',()=>show(t.id,true));
+    btn.addEventListener('click',()=>{ if(btn.getAttribute('aria-current')==='true'){ sub.hidden=!sub.hidden; return; } show(t.id,true); });
     li.append(btn,sub); return li;
   }
 
@@ -1427,10 +2294,27 @@ sudo cp -p sample.war /opt/tomcat/webapps    <span class="c"># Tomcat lo desplie
       b.setAttribute('aria-current',on?'true':'false');
       b.nextElementSibling.hidden=!on;
     });
-    if(scroll) window.scrollTo(0,0);
+    temaActual=id;
+    if(scroll){ window.scrollTo(0,0); guardaPos(); }
   }
-  const fromHash=location.hash && document.querySelector(location.hash);
-  show(fromHash ? fromHash.closest('.tema').id : temas[0].id,false);
+  // Al recargar, volver al mismo tema y a la misma altura (salvo que se llegue con un enlace #apartado distinto)
+  var POS_KEY='daw-pos-'+location.pathname.split('/').pop(), temaActual=null;
+  function guardaPos(){ try{ if(temaActual) localStorage.setItem(POS_KEY,JSON.stringify({id:temaActual,y:Math.round(window.scrollY),hash:location.hash})); }catch(e){} }
+  let fromHash=null;
+  try{ fromHash=location.hash && document.querySelector(location.hash); }catch(e){}
+  let pos=null; try{ pos=JSON.parse(localStorage.getItem(POS_KEY)||'null'); }catch(e){}
+  if(pos && pos.id && document.getElementById(pos.id) && (!location.hash || location.hash===pos.hash)){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    show(pos.id,false);
+    let tocado=false; const marca=()=>{ tocado=true; };
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,marca,{once:true,passive:true}));
+    const ir=()=>{ if(!tocado) window.scrollTo(0,pos.y); };
+    ir(); requestAnimationFrame(ir); window.addEventListener('load',ir); setTimeout(ir,300); setTimeout(ir,900);
+  } else show(fromHash && fromHash.closest('.tema') ? fromHash.closest('.tema').id : temas[0].id,false);
+  let tPos=null;
+  window.addEventListener('scroll',()=>{ clearTimeout(tPos); tPos=setTimeout(guardaPos,200); },{passive:true});
+  window.addEventListener('pagehide',guardaPos);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) guardaPos(); });
 
   // Resaltar apartado visible
   const links=()=>[...list.querySelectorAll('.sub a')];
@@ -2107,6 +2991,38 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 })();
 </script>
 <!-- daw-menu:fin -->
+<!-- daw-volver:inicio · Pestaña «⌂ Inicio» fija en la esquina superior izquierda (app DAW) -->
+<style id="daw-volver-css">
+aside .back-home{display:none!important}
+.daw-casa{position:fixed;top:0;left:0;z-index:60;display:inline-flex;align-items:center;gap:.5rem;
+  padding:calc(.55rem + env(safe-area-inset-top,0px)) 1.1rem .6rem calc(.75rem + env(safe-area-inset-left,0px));
+  border-radius:0 0 18px 0;background:var(--side);color:var(--side-strong,var(--side-ink));text-decoration:none;
+  font-family:inherit;font-size:.92rem;font-weight:700;line-height:1;letter-spacing:.01em;
+  box-shadow:0 2px 0 rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent;transition:padding .18s,box-shadow .18s}
+.daw-casa .ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:color-mix(in srgb,var(--side-strong,var(--side-ink)) 12%,transparent)}
+.daw-casa .ico svg{width:1.05rem;height:1.05rem}
+.daw-casa .fl{display:inline-block;transition:transform .18s;opacity:.7}
+.daw-casa:hover{padding-right:1.35rem;box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.22)}
+.daw-casa:hover .fl{transform:translateX(-4px);opacity:1}
+.daw-casa:active{filter:brightness(.95)}
+aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
+.menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+@media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
+@media print{ .daw-casa{display:none} }
+</style>
+<script id="daw-volver-js">
+(function(){
+  var orig=document.querySelector('aside .back-home');
+  var a=document.createElement('a');
+  a.className='daw-casa'; a.href=orig?orig.getAttribute('href'):'../index.html';
+  a.title='Volver al inicio'; a.setAttribute('aria-label','Volver al inicio');
+  a.innerHTML='<span class="fl" aria-hidden="true">←</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5V14h4v5.5h4.5V10"/></svg></span>Inicio';
+  document.body.appendChild(a);
+})();
+</script>
+<!-- daw-volver:fin -->
 <!-- daw-claude:inicio · Botón "Preguntar a Claude" (app DAW) -->
 <style id="daw-claude-css">
 .daw-ask-fila{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}
@@ -2192,6 +3108,44 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 .hl-tip{border-radius:12px!important;box-shadow:0 8px 24px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-sub{background:#4a3c00!important;color:#fff3bf!important}
   :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-nota{background:#14401f!important;color:#d3f9d8!important} }
+/* ===== Barra flotante en bolas: Subrayar grande, Claude y Nota pequeñas (solo icono; el nombre sale al pasar por encima) ===== */
+.hl-bar{align-items:center!important;gap:.5rem!important}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:relative;width:2.1rem;height:2.1rem!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;
+  border:2px solid transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;overflow:visible}
+.hl-bar > button.dk-sub{width:3.6rem;height:3.6rem!important}
+.hl-bar .dk-ico{width:100%;height:100%;border-radius:50%}
+.hl-bar .dk-ico svg{width:.95rem;height:.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.55rem;height:1.55rem}
+.hl-bar .dk-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after,.hl-bar button.dk-sub::after{content:attr(data-atajo)!important;display:block!important;
+  position:absolute;left:-.35rem;bottom:-.25rem;margin:0!important;padding:.05rem .3rem!important;border-radius:999px!important;font:700 .6rem/1.3 system-ui,sans-serif!important;
+  background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
+.hl-bar button.dk-sub::after{font-size:.68rem!important}
+/* Sin mensajes de ayuda ni «Quitar todos»: solo las bolas (cada subrayado se quita pulsándolo) */
+.hl-bar .hl-tip,.hl-bar .hl-clear{display:none!important}
+.hl-bar > button.dk-claude:hover,.hl-bar > button.dk-nota:hover,.hl-bar > button.dk-sub:hover{transform:scale(1.08)}
+/* Activado (subrayando o escribiendo nota): anillo de color alrededor de la bola */
+.hl-bar > button[aria-pressed="true"].dk-sub{background:transparent!important;border-color:#fab005!important;box-shadow:0 0 0 4px rgba(250,176,5,.35),0 2px 8px rgba(0,0,0,.18)!important}
+.hl-bar > button[aria-pressed="true"].dk-nota{background:transparent!important;border-color:#2f9e44!important;box-shadow:0 0 0 4px rgba(47,158,68,.3),0 2px 8px rgba(0,0,0,.18)!important}
+/* ===== Barra flotante compacta: cápsula vertical (Claude · Nota · Subrayar ⌘B) ===== */
+.hl-bar{display:flex!important;flex-direction:column;align-items:center;gap:.4rem!important;width:auto;height:auto;padding:.4rem;border-radius:999px;
+  right:calc(.75rem + env(safe-area-inset-right,0px))!important;bottom:calc(.75rem + env(safe-area-inset-bottom,0px))!important;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.92;transition:opacity .15s}
+.hl-bar:hover{opacity:1}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:static!important;width:2.15rem;height:2.15rem!important;box-shadow:none!important;border-width:2px!important}
+.hl-bar > button.dk-sub{order:3;width:2.95rem;height:auto!important;border-radius:999px!important;padding:0 0 .2rem!important;flex-direction:column;background:none!important}
+.hl-bar > button.dk-sub .dk-ico{width:2.95rem;height:2.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.45rem;height:1.45rem}
+.hl-bar .dk-ico svg{width:1.05rem;height:1.05rem}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after{display:none!important}
+.hl-bar button.dk-sub::after{position:static!important;transform:none!important;display:block!important;margin-top:.15rem!important;padding:0!important;border:0!important;
+  box-shadow:none!important;background:none!important;color:var(--muted)!important;font:700 .7rem/1 system-ui,sans-serif!important}
+.hl-bar > button[aria-pressed="true"].dk-sub{border-color:transparent!important;box-shadow:none!important}
+.hl-bar > button[aria-pressed="true"].dk-sub .dk-ico{box-shadow:0 0 0 3px #fab005,0 0 0 6px rgba(250,176,5,.3)}
+.hl-bar > button[aria-pressed="true"].dk-nota{box-shadow:0 0 0 3px rgba(47,158,68,.35)!important}
 </style>
 <script id="daw-claude-js">
 (function(){
@@ -2440,6 +3394,9 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
     var html='<span class="dk-ico" aria-hidden="true">'+SVG[tipo]+'</span><span class="dk-txt">'+txt+'</span>';
     if(b.innerHTML!==html) b.innerHTML=html;
     b.classList.add('dk-'+tipo);
+    var at=tecla(tipo==='sub'?'B':tipo==='nota'?'E':'K');
+    if(b.dataset.atajo!==at) b.dataset.atajo=at;
+    if(b.title!==txt+' · '+at) b.title=txt+' · '+at;
   }
   function pintarBarra(){
     var bar=document.querySelector('.hl-bar'); if(!bar) return;

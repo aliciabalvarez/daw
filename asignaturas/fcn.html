@@ -2063,7 +2063,7 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
       a.addEventListener('click',()=>body.classList.remove('menu-open'));
       sub.appendChild(a);
     });
-    btn.addEventListener('click',()=>show(t.id,true));
+    btn.addEventListener('click',()=>{ if(btn.getAttribute('aria-current')==='true'){ sub.hidden=!sub.hidden; return; } show(t.id,true); });
     li.append(btn,sub); return li;
   }
 
@@ -2097,10 +2097,27 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
       b.setAttribute('aria-current',on?'true':'false');
       b.nextElementSibling.hidden=!on;
     });
-    if(scroll) window.scrollTo(0,0);
+    temaActual=id;
+    if(scroll){ window.scrollTo(0,0); guardaPos(); }
   }
-  const fromHash=location.hash && document.querySelector(location.hash);
-  show(fromHash ? fromHash.closest('.tema').id : temas[0].id,false);
+  // Al recargar, volver al mismo tema y a la misma altura (salvo que se llegue con un enlace #apartado distinto)
+  var POS_KEY='daw-pos-'+location.pathname.split('/').pop(), temaActual=null;
+  function guardaPos(){ try{ if(temaActual) localStorage.setItem(POS_KEY,JSON.stringify({id:temaActual,y:Math.round(window.scrollY),hash:location.hash})); }catch(e){} }
+  let fromHash=null;
+  try{ fromHash=location.hash && document.querySelector(location.hash); }catch(e){}
+  let pos=null; try{ pos=JSON.parse(localStorage.getItem(POS_KEY)||'null'); }catch(e){}
+  if(pos && pos.id && document.getElementById(pos.id) && (!location.hash || location.hash===pos.hash)){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    show(pos.id,false);
+    let tocado=false; const marca=()=>{ tocado=true; };
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,marca,{once:true,passive:true}));
+    const ir=()=>{ if(!tocado) window.scrollTo(0,pos.y); };
+    ir(); requestAnimationFrame(ir); window.addEventListener('load',ir); setTimeout(ir,300); setTimeout(ir,900);
+  } else show(fromHash && fromHash.closest('.tema') ? fromHash.closest('.tema').id : temas[0].id,false);
+  let tPos=null;
+  window.addEventListener('scroll',()=>{ clearTimeout(tPos); tPos=setTimeout(guardaPos,200); },{passive:true});
+  window.addEventListener('pagehide',guardaPos);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) guardaPos(); });
 
   // Resaltar apartado visible
   const links=()=>[...list.querySelectorAll('.sub a')];
@@ -2150,48 +2167,48 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
     secs:[
       {t:'Actividad 1. Desarrollo crítico: principios de facturación en la nube', items:[
         {k:'1.1', q:'¿En qué consiste el modelo de pago por uso y en qué se diferencia del modelo tradicional (CAPEX vs OPEX)?',
-         a:'El modelo de pago por uso es, básicamente, pagar solo por lo que usas. Si enciendes una máquina virtual durante 10 horas, pagas esas 10 horas y no el mes entero, y si la apagas, deja de costar. El precio por hora es más alto que si te comprometes con una reserva o si usas instancias spot, pero a cambio no tienes ningún compromiso y pagas solo lo que necesitas. Por eso es lo ideal para hacer pruebas, para estudiantes o para proyectos que sabes que van a terminar pronto.<br><br>Para mí es como la factura de la luz de casa: cuanta más potencia tengas contratada, o más luces tengas encendidas durante más tiempo, más pagas. Y si te vas de vacaciones y lo apagas todo, la factura baja. En la nube pasa lo mismo con las máquinas, el almacenamiento o el tráfico de red: cada cosa tiene su unidad de cobro (horas, GB al mes, GB que salen, número de peticiones…) y al final de mes se suma todo lo que has consumido.<br><br>El modelo tradicional es el <b>CAPEX</b> (<i>capital expenditure</i>, o gasto de capital). Es el modelo en el que una empresa compra todos los recursos antes de empezar a utilizarlos: los servidores, las licencias, el espacio donde ponerlos, la refrigeración, los SAI… Lo tienes todo tú y lo gestionas todo tú, así que tienes todo el control, pero tienes que asumir al principio un coste muy alto. Además, como tienes que comprar pensando en lo máximo que vas a llegar a necesitar, lo más probable es que gran parte del tiempo no gastes todos los recursos que tienes, y aun así sigues pagando la luz, el mantenimiento y el personal que los cuida.<br><br>El modelo de la nube es el <b>OPEX</b> (<i>operational expenditure</i>, o gasto operativo). Aquí no hay una inversión grande al principio, sino un gasto que se va pagando cada mes según lo que consumes. Pagas por lo que realmente necesitas y se desperdicia mucho menos. Si un mes necesitas más, lo amplías en minutos, y si necesitas menos, lo reduces y pagas menos.<br><br>En resumen, el CAPEX te da control total pero te ata a una inversión muy grande y poco flexible, y el OPEX te deja empezar con poco y crecer al ritmo del proyecto. Eso sí, en el OPEX hay que vigilar bien el consumo, porque si te dejas cosas encendidas que no usas, la factura sube igual que la de la luz si te dejas las luces puestas.'},
+         a:'El modelo de pago por uso es cuando pagas por lo que usas. El coste es mayor que en una suscripción o en un spot, pero pagas solo por lo que necesitas. Es lo ideal para hacer pruebas, para estudiantes o para proyectos que sabes que tienen un fin temprano. Es como la factura de la luz de casa: a más potencia contratada, o cuantas más luces tengas encendidas durante más tiempo, más pagarás.<br><br>El modelo tradicional, CAPEX frente a OPEX, es el modelo en el que una empresa compra todos los recursos antes de empezar a utilizarlos. Lo tienes todo tú y lo gestionas todo tú. Tienes todo el control, pero tienes que asumir al principio un coste muy amplio. Y muy probablemente no gastes todos los recursos que tienes; por eso es mejor un modelo OPEX, en el que pagas por lo que realmente necesitas y se desperdicia menos.'},
         {k:'1.2', q:'Ventajas que este sistema aporta a las pequeñas y medianas empresas.',
-         a:'Para las pequeñas y medianas empresas las ventajas son prácticamente todas. La principal es que no tienen que asumir un coste elevado al principio. Una pyme normalmente no tiene decenas de miles de euros para comprar servidores antes de saber si su proyecto va a funcionar, y con el pago por uso puede empezar con muy poco. Además, va ganando con lo que genera y con eso paga lo que ha usado, así que el gasto crece a la vez que el negocio.<br><br>Otras ventajas que veo son:<br><br><b>Menos riesgo.</b> Si el proyecto no sale bien, apagas los recursos y dejas de pagar. No te quedas con unos servidores comprados que ya no sirven para nada.<br><br><b>Crecer cuando hace falta.</b> Si un día tienen muchas más visitas (por ejemplo, una tienda online en el Black Friday), pueden ampliar recursos en minutos y luego volver a bajarlos. Con equipos propios tendrían que comprar para ese pico y el resto del año estarían casi sin usar.<br><br><b>No necesitan un equipo de sistemas grande.</b> El proveedor se encarga del hardware, de la electricidad, de las averías y de gran parte del mantenimiento, así que la empresa puede dedicar su gente a lo que de verdad le da dinero.<br><br><b>Acceso a tecnología de empresa grande.</b> Con muy poco dinero pueden usar bases de datos gestionadas, copias de seguridad automáticas, servicios de inteligencia artificial o distribución de contenido por todo el mundo, cosas que antes solo podían permitirse las grandes.<br><br><b>Probar gratis.</b> Casi todos los proveedores tienen un nivel gratuito o créditos para empezar, así que pueden hacer pruebas sin gastar nada.<br><br>La única pega que le veo es que, al ser tan fácil crear cosas, también es fácil que el gasto se descontrole si nadie lo vigila. Por eso es importante poner presupuestos y alertas desde el principio.'},
+         a:'Las ventajas para las pequeñas y medianas empresas, pues, son todas: no tienen que asumir un coste elevado al principio, y también ganan lo que generen y con eso pagan lo que han usado.'},
         {k:'1.3', q:'Ejemplos de servicios de pago por uso en AWS, Azure o Google Cloud.',
-         a:'Un ejemplo muy actual es el uso de la inteligencia artificial por tokens. Pagas lo que consumes: cuanto más texto le mandas al modelo y más texto te devuelve, más pagas. Los tres proveedores lo tienen: <b>Amazon Bedrock</b> en AWS, <b>Azure OpenAI</b> en Azure y <b>Vertex AI</b> en Google Cloud cobran por cada millón de tokens de entrada y de salida.<br><br>Otros ejemplos que he encontrado:<br><br><b>AWS</b><br>- <b>Amazon EC2</b>: máquinas virtuales bajo demanda que se cobran por segundo o por hora mientras están encendidas.<br>- <b>Amazon S3</b>: almacenamiento de archivos que se cobra por GB al mes, por las peticiones y por los datos que salen.<br>- <b>AWS Lambda</b>: funciones serverless que se cobran por número de ejecuciones y por los milisegundos que tarda cada una. Si no se ejecuta, no pagas nada.<br><br><b>Azure</b><br>- <b>Azure Virtual Machines</b>: igual que EC2, pagas por el tiempo que la máquina está encendida.<br>- <b>Azure Functions</b>: el equivalente a Lambda, se paga por ejecuciones y tiempo.<br>- <b>Azure Blob Storage</b>: almacenamiento por GB al mes.<br><br><b>Google Cloud</b><br>- <b>Compute Engine</b>: máquinas virtuales por segundo de uso.<br>- <b>Cloud Run</b>: ejecuta contenedores y solo cobra mientras están atendiendo peticiones.<br>- <b>BigQuery</b>: en su modalidad bajo demanda cobra por la cantidad de datos que lee cada consulta.<br><br>Fuera de la nube, la idea es la misma que la energía de una casa, la factura de la luz o la del gas: pagas según lo que gastas cada mes.'}
+         a:'Servicios de pago por uso: por ejemplo, el uso de la IA por tokens. Pagas lo que consumes. La energía de una casa, la factura de la luz o el gas.'}
       ]},
       {t:'Actividad 2. Aplicación práctica: cálculo del Coste Total de la Propiedad (TCO)', items:[
         {k:'2.1', q:'¿Qué se entiende por TCO en proyectos cloud?',
-         a:'El <b>TCO</b> (<i>Total Cost of Ownership</i>, o Coste Total de la Propiedad) es el coste total de un servicio en la nube durante toda su vida, no solo lo que te cobra el proveedor cada mes. Incluye tanto los gastos fijos y fácilmente visibles, que son los <b>directos</b>, como por ejemplo el almacenamiento que necesitas, las máquinas o la velocidad y el tráfico de red, como también los gastos de gestión y mantenimiento, que son los <b>indirectos</b>.<br><br>Es decir, la factura del proveedor es solo una parte. Detrás hay personas que configuran y vigilan los servicios, formación, migraciones, integraciones con otros programas… y todo eso también cuesta dinero aunque no aparezca en la factura de AWS, Azure o Google Cloud.<br><br>Por ejemplo, una máquina virtual puede costar 30 € al mes, pero si sumas las horas del técnico que la mantiene, las copias de seguridad, el soporte y la formación, el coste real puede pasar de 70 € al mes. Ese coste real es el TCO.<br><br>Sirve sobre todo para comparar opciones de forma realista (por ejemplo, seguir con servidores propios o pasarse a la nube, o elegir entre dos proveedores) y para no llevarse sorpresas con gastos que no se habían previsto.'},
+         a:'El TCO es el coste total de un servicio en la nube. Incluye tanto los gastos fijos y fácilmente visibles, que son los directos, como por ejemplo el almacenamiento que necesitas, la velocidad…, como también los gastos de gestión y mantenimiento, que son los gastos indirectos.'},
         {k:'2.2', q:'Desglose de costes directos e indirectos (licencias, soporte, tiempo técnico, migración…).',
-         a:'<b>Costes directos</b><br>Son los que factura el proveedor y salen en la factura de cada mes, así que son fáciles de ver y de medir:<br>- <b>Instancias o máquinas virtuales</b>: por ejemplo, una EC2 t3.medium a unos 0,0416 $ la hora.<br>- <b>Almacenamiento</b>: por ejemplo, 200 GB en S3 a 0,023 $ el GB al mes.<br>- <b>Tráfico de red saliente</b>: lo que se descargan los usuarios, por ejemplo a 0,09 $ el GB.<br>- <b>Licencias contratadas con el proveedor</b>: una máquina con Windows Server o con SQL Server cuesta más que una con Linux porque lleva la licencia incluida.<br>- <b>Servicios gestionados</b>: bases de datos, balanceadores de carga, CDN, funciones serverless…<br>- <b>Plan de soporte del proveedor</b>: si contratas un plan de pago, también viene en la factura.<br>- <b>Copias de seguridad y cifrado</b>: los snapshots y las claves de cifrado también se cobran.<br><br><b>Costes indirectos</b><br>Son los que no salen en la factura del proveedor, pero que existen igual. Casi siempre son tiempo de personas y procesos:<br>- <b>Tiempo técnico</b>: las horas que alguien dedica a configurar, revisar alertas, actualizar y resolver incidencias.<br>- <b>Formación</b>: preparar al equipo en AWS, Azure, Terraform, Kubernetes… Una certificación de AWS puede costar entre 150 y 600 € por persona, más las horas de estudio.<br>- <b>Migración</b>: pasar los datos y aplicaciones del sistema antiguo, hacer pruebas y comprobar que todo funciona. Se hace una vez, pero es cara.<br>- <b>Integración</b>: conectar la nube con otros programas de la empresa (un ERP, una base de datos local, APIs de terceros).<br>- <b>Soporte externo</b>: consultores o empresas que ayudan y que no entran en el plan del proveedor.<br>- <b>Tiempo de gestión</b>: revisar la factura, analizar el consumo y optimizar. No lo cobra nadie aparte, pero es tiempo de trabajo.<br>- <b>Energía</b>: si parte del sistema sigue en servidores propios (modelo híbrido), la luz y la refrigeración siguen ahí.<br><br><b>Un ejemplo</b><br>Me he imaginado una tienda online pequeña con una máquina encendida todo el mes, 200 GB de almacenamiento y 50 GB de tráfico saliente:<br>- Máquina t3.medium 24/7: 730 h × 0,0416 $ = unos 30,37 $.<br>- Almacenamiento S3: 200 GB × 0,023 $ = 4,60 $.<br>- Tráfico saliente: 50 GB × 0,09 $ = 4,50 $.<br>- Total de la factura del proveedor: unos 39,47 $ al mes.<br><br>Pero luego, si un técnico dedica unas 2 horas a la semana (unas 8 horas al mes) y su hora cuesta 25 €, ya son 200 € al mes solo en tiempo técnico. Si además hay que migrar la tienda antigua (unas 20 horas, 500 € una sola vez) y formar a una persona (unos 300 €), el primer año el coste real está muy por encima de los 40 $ al mes que pone la factura.'},
+         a:'Los costes directos son los que te cobra el proveedor y salen en la factura cada mes, así que son fáciles de ver: las máquinas virtuales, el almacenamiento, las bases de datos…<br><br>Los costes indirectos son los que no salen en la factura, pero que también pagas: las licencias de los programas, el soporte, el tiempo del técnico que lo configura y lo mantiene, la formación del equipo. Son más difíciles de ver, pero a la larga pueden costar incluso más que la propia factura.'},
         {k:'2.3', q:'¿Cómo puede cambiar la decisión de un proyecto al tener en cuenta el TCO y no solo la factura mensual?',
-         a:'Puede cambiar mucho, porque si solo miras la factura mensual te quedas con la opción que parece más barata, y no siempre lo es.<br><br>Un ejemplo es elegir entre montar tú mismo la base de datos en una máquina virtual o usar una base de datos gestionada por el proveedor (como Amazon RDS). En la factura, la máquina virtual sale más barata. Pero si la montas tú, alguien tiene que instalarla, actualizarla, hacer las copias de seguridad y arreglarla cuando falla, y eso son muchas horas de técnico. La gestionada cuesta más al mes, pero todo eso lo hace el proveedor. Si sumas el tiempo técnico, muchas veces la gestionada es la opción más barata de verdad.<br><br>Otro caso es el de una empresa que piensa "mi servidor local es más barato porque ya está pagado". Si solo miras la factura, parece que no cuesta nada, pero sigue gastando luz, necesita mantenimiento, actualizaciones, copias de seguridad, horas de personal, y además se puede averiar o quedarse viejo. Con el TCO delante, a lo mejor pasarse a la nube sale más rentable.<br><br>También puede pasar al revés. A lo mejor la nube parece baratísima, pero hay que migrar muchos datos, formar a todo el equipo e integrarla con programas antiguos, y el primer año sale bastante caro. Con el TCO puedes decidir hacerlo poco a poco o calcular en cuánto tiempo se recupera esa inversión.<br><br>Por último, el TCO ayuda a ver el largo plazo. Por ejemplo, si una máquina va a estar encendida todo el año, con el TCO te das cuenta de que te compensa reservarla en vez de pagarla bajo demanda.<br><br>En resumen, la factura mensual dice lo que pagas al proveedor, pero el TCO dice lo que te cuesta realmente el proyecto, y la decisión debería tomarse con el TCO.'}
+         a:'Si solo miras la factura mensual, puedes elegir la opción que parece más barata y que luego no lo es, porque no estás contando el tiempo del técnico, la formación o el soporte. Con el TCO ves lo que de verdad te cuesta el proyecto.<br><br>Es como comprarte un coche: no solo pagas el coche, también la gasolina, el seguro, el taller…'}
       ]},
       {t:'Actividad 3. Comparación analítica: infraestructura local vs. nube pública', items:[
         {k:'3.1', q:'Cuadro comparativo.', tabla:{cols:['Aspecto','Infraestructura local','Nube pública'],
           rows:['Coste inicial','Coste operativo','Escalabilidad','Mantenimiento','Seguridad','Flexibilidad','Tiempo de despliegue'],
           a:[
-            ['Muy alto. Hay que comprar servidores, red, licencias, SAI y preparar la sala antes de empezar (CAPEX).','Bajo o casi nulo. Creas la cuenta y empiezas a usar recursos, incluso con el nivel gratuito (OPEX).'],
-            ['Constante aunque no se use: luz, refrigeración, mantenimiento, reparaciones y personal.','Variable según el consumo real de cada mes. Hay que vigilarlo para que no se dispare.'],
-            ['Limitada al hardware que tengas. Para crecer hay que comprar más y esperar a que llegue.','Muy alta. Se amplía o se reduce en minutos, incluso de forma automática (autoescalado).'],
-            ['Todo es cosa de la empresa: hardware, actualizaciones, averías y copias de seguridad.','El proveedor se encarga del hardware y la infraestructura; la empresa, de lo que configura encima.'],
-            ['Control total, también del acceso físico, pero depende de lo bueno que sea el equipo propio.','Compartida: el proveedor protege la infraestructura (con certificaciones) y el cliente, sus datos, accesos y configuración.'],
-            ['Baja. Cambiar de tecnología suele significar comprar hardware nuevo.','Alta. Se pueden probar servicios nuevos (bases de datos, IA, CDN…) y quitarlos si no sirven.'],
-            ['Lento: días o semanas entre comprar, recibir, instalar y configurar.','Rápido: minutos u horas.']
+            ['Muy alto, hay que comprarlo todo antes de empezar (CAPEX).','Bajo, empiezas sin comprar nada (OPEX).'],
+            ['Fijo, pagas luz, mantenimiento y personal aunque no lo uses.','Variable, pagas según lo que consumes cada mes.'],
+            ['Limitada, para crecer tienes que comprar más hardware.','Muy alta, amplías o reduces en minutos.'],
+            ['Todo lo haces tú: averías, actualizaciones, copias de seguridad…','El hardware lo mantiene el proveedor.'],
+            ['Tienes todo el control, pero también toda la responsabilidad.','Compartida: el proveedor protege la infraestructura y tú, tus datos y accesos.'],
+            ['Poca, cambiar algo suele significar comprar equipos nuevos.','Mucha, puedes probar servicios y quitarlos si no te sirven.'],
+            ['Lento, días o semanas.','Rápido, minutos.']
           ]}},
         {k:'3.2', q:'¿Qué modelo conviene a una startup tecnológica? Justificación con argumentos económicos y técnicos.',
-         a:'Yo lo tengo bastante claro: a una startup tecnológica le conviene la <b>nube pública</b>, sobre todo al principio.<br><br><b>Argumentos económicos</b><br>Una startup suele tener poco dinero y mucha incertidumbre. No sabe si en seis meses tendrá cien usuarios o cien mil. Con infraestructura local tendría que gastarse de golpe una gran parte de su dinero en servidores, y ese dinero ya no lo puede usar para desarrollar el producto, contratar gente o hacer marketing. En la nube no hay inversión inicial: paga por lo que usa y el gasto crece al ritmo de sus clientes, así que lo paga con lo que va generando.<br><br>Además, si el proyecto no funciona o hay que cambiar de idea (algo muy normal en una startup), apaga los recursos y deja de pagar. Con servidores comprados se quedaría con un gasto que ya no puede recuperar. También hay programas de los propios proveedores para startups que dan créditos gratis para empezar, y eso es un ahorro muy grande en los primeros meses.<br><br><b>Argumentos técnicos</b><br>- <b>Velocidad</b>: puede tener su aplicación en marcha en horas, no en semanas. Para una startup llegar antes al mercado es muy importante.<br>- <b>Escalabilidad</b>: si de repente tiene un pico de usuarios (por ejemplo, porque sale en las noticias), la nube aguanta ampliando recursos de forma automática. Con un servidor propio, la web se caería.<br>- <b>No necesita un equipo de sistemas</b>: el proveedor se encarga del hardware y de gran parte del mantenimiento, y el equipo, que normalmente es pequeño, se centra en programar el producto.<br>- <b>Servicios ya hechos</b>: bases de datos gestionadas, autenticación, colas, IA, CDN… No hay que montarlo todo desde cero.<br>- <b>Acceso global</b>: puede tener usuarios en otros países desde el primer día eligiendo regiones cercanas a ellos.<br><br><b>Lo que hay que vigilar</b><br>No todo son ventajas. Hay que controlar el gasto con presupuestos y alertas, porque es fácil dejarse cosas encendidas. También hay que tener cuidado con depender demasiado de un único proveedor (lo que se llama <i>vendor lock-in</i>) y configurar bien la seguridad, porque en la nube es compartida.<br><br>Creo que la infraestructura local solo tendría sentido para una startup que trabaje con datos muy sensibles y con normativas muy estrictas, o más adelante, cuando ya tenga un consumo muy estable y grande. Incluso en ese caso, lo normal sería pasar parte de las máquinas a instancias reservadas, o montar un modelo híbrido, más que volver a comprarlo todo.'}
+         a:'A una startup le conviene la nube pública. Al principio tiene poco dinero y no sabe si el proyecto va a funcionar, así que no tiene sentido gastarse mucho en servidores. Con la nube empieza pagando poco, y si sale mal, lo apaga todo y deja de pagar.<br><br>Además, puede tenerlo todo funcionando en minutos y crecer rápido si de repente tiene muchos usuarios, sin necesitar a nadie que le mantenga los servidores.'}
       ]},
       {t:'Actividad 4. Caso práctico: empresa de e-learning', intro:'Una empresa de e-learning tiene picos de usuarios en época de exámenes y necesita controlar sus costes cloud. Actualmente usan instancias bajo demanda 24/7, sin optimización.', items:[
         {k:'4.1', q:'¿Qué modelo de precios recomendarías (bajo demanda, reservadas, spot o combinadas) y por qué?',
-         a:'Yo les recomendaría un modelo <b>combinado</b>, porque su uso no es igual todo el año y cada tipo de carga encaja mejor con un modelo distinto.<br><br>Ahora mismo lo tienen todo bajo demanda y encendido 24/7, que es justo lo más caro. El bajo demanda está pensado para cosas temporales o imprevisibles, no para máquinas que están siempre encendidas. Si una instancia está encendida más del 70–80 % del tiempo, casi siempre sale más barato reservarla.<br><br>Lo dividiría así:<br><br><b>Instancias reservadas para la parte fija.</b> Hay una parte de la plataforma que siempre tiene que estar funcionando, aunque sea agosto: la base de datos, el servidor web mínimo, el sistema de usuarios… Esa parte es estable y previsible, así que la reservaría a 1 o 3 años. Con eso pueden ahorrar entre un 30 y un 70 % frente al bajo demanda, sin perder disponibilidad.<br><br><b>Bajo demanda con autoescalado para los picos.</b> En época de exámenes entran muchos más alumnos a la vez. Para eso usaría instancias bajo demanda que se añaden solas cuando sube la carga y se quitan cuando baja. Así pagan esos recursos extra solo las semanas que los necesitan, y no todo el año.<br><br><b>Spot para las tareas que no son críticas.</b> Hay trabajos que no pasa nada si se interrumpen y se vuelven a lanzar, como convertir los vídeos de las clases, generar informes o estadísticas por la noche o hacer pruebas. Para eso usaría instancias spot, que pueden ser hasta un 90 % más baratas. Nunca las usaría para la plataforma de los exámenes, porque el proveedor las puede quitar con muy poco aviso.<br><br>Con esta combinación tienen la base asegurada y más barata, aguantan los picos sin pagar todo el año por ellos y ahorran todavía más en las tareas secundarias.'},
+         a:'Un modelo combinado. Ahora lo tienen todo bajo demanda y encendido 24/7, que es lo más caro. Para lo que está siempre encendido, instancias reservadas, que salen mucho más baratas porque te comprometes a uno o tres años. Para los picos de exámenes, bajo demanda, y así solo pagan esas semanas. Y para tareas que se pueden parar, spot.'},
         {k:'4.2', q:'¿Qué herramientas de monitorización de costes y presupuestos podría usar para evitar sobrecostes?',
-         a:'Depende del proveedor que usen, pero los tres grandes tienen herramientas muy parecidas:<br><br>- <b>AWS</b>: <b>AWS Cost Explorer</b> para ver el gasto por día, por servicio o por cuenta, ver previsiones y recibir recomendaciones de ahorro (por ejemplo, qué instancias conviene reservar), y <b>AWS Budgets</b> para crear presupuestos con alertas.<br>- <b>Azure</b>: <b>Azure Cost Management + Billing</b> con sus presupuestos, que permite seguir el gasto por recurso y por etiquetas y se integra con Power BI para hacer informes.<br>- <b>Google Cloud</b>: los <b>informes de facturación</b> (<i>Billing Reports</i>) y los <b>presupuestos y alertas</b> (<i>Budgets &amp; Alerts</i>), que muestran el gasto por proyecto y permiten simular costes futuros.<br><br>Lo que yo haría con ellas:<br><br><b>Un presupuesto mensual con alertas</b> al 50 %, al 80 % y al 100 %, que avise por correo a la persona responsable. También se puede poner una alerta sobre la previsión, para que avise si el mes va camino de pasarse aunque todavía no se haya pasado.<br><br><b>Un presupuesto especial para la época de exámenes</b>, porque ese mes el gasto va a ser más alto, y así se distingue un pico normal de un problema.<br><br><b>Etiquetas</b> en todos los recursos (producción, pruebas, vídeos, exámenes…) para saber exactamente en qué se va el dinero.<br><br><b>Revisar las recomendaciones</b> cada mes para detectar máquinas demasiado grandes o recursos olvidados (instancias encendidas sin uso, discos sueltos, copias antiguas), que es de donde sale mucho gasto inútil.<br><br>Hay que tener en cuenta que las alertas avisan, pero no paran el gasto solas. Alguien tiene que actuar, o hay que configurar acciones automáticas para que, por ejemplo, se apaguen los entornos de pruebas si se supera el presupuesto.'},
+         a:'Depende del proveedor, pero los tres tienen herramientas parecidas:<br>- AWS: AWS Cost Explorer y AWS Budgets.<br>- Azure: Azure Cost Management + Billing.<br>- Google Cloud: Cloud Billing, con presupuestos y alertas.<br><br>Lo importante es poner un presupuesto y que te avise cuando te acerques al límite.'},
         {k:'4.3', q:'¿Qué plan de soporte técnico (gratuito, estándar o premium) se ajusta mejor a esta empresa y por qué?',
-         a:'Creo que el que mejor le encaja es el <b>estándar o empresarial</b> (en AWS sería el plan <i>Business</i>).<br><br>El <b>gratuito</b> no me parece suficiente. Solo da acceso a documentación y foros, y no hay técnicos ni tiempos de respuesta garantizados. Para una empresa de e-learning, que la plataforma se caiga en plena semana de exámenes es lo peor que le puede pasar: miles de alumnos sin poder hacer el examen, quejas y mala imagen. En ese momento no pueden quedarse esperando a que alguien conteste en un foro.<br><br>El <b>estándar o empresarial</b> sí da acceso a técnicos 24/7 por ticket, chat o teléfono, con tiempos de respuesta de alrededor de una hora cuando el sistema de producción está caído. Además, el precio va según el consumo, así que es razonable para una empresa de su tamaño.<br><br>El <b>premium o enterprise</b> sería demasiado para ellos. Incluye un gestor técnico asignado (TAM), revisiones de la arquitectura y tiempos de respuesta de minutos, pero es mucho más caro y está pensado para sistemas muy críticos como bancos, hospitales o plataformas de pago. Una empresa de e-learning es importante, pero no tanto como para pagar ese nivel.<br><br>Una idea que me parece interesante es que el soporte también se pueda ajustar: si el proveedor lo permite, se podría subir de nivel justo en los meses de exámenes y bajarlo el resto del año, igual que hacen con las máquinas.'},
+         a:'El estándar. El gratuito se queda corto, porque solo tienes documentación y foros, y si la plataforma se cae en plena época de exámenes no puedes esperar a que te contesten en un foro. El premium es para empresas muy grandes y es muy caro.'},
         {k:'4.4', q:'Propón al menos dos estrategias de optimización de costes para reducir su factura mensual sin afectar la disponibilidad.',
-         a:'<b>1. Autoescalado en lugar de máquinas encendidas 24/7 para el máximo</b><br>Ahora mismo tienen las máquinas encendidas todo el día, todo el año, seguramente preparadas para aguantar el pico de exámenes. Con autoescalado se deja un número mínimo de instancias (las que hacen falta un día normal) y se añaden más solas cuando sube la carga. Cuando pasan los exámenes, se quitan. La disponibilidad no baja, porque cuando hay alumnos hay máquinas, pero dejan de pagar por recursos parados la mayor parte del año.<br><br><b>2. Reservar la parte fija</b><br>Las máquinas que siempre van a estar encendidas (base de datos, servidor web mínimo) deberían pasar de bajo demanda a instancias reservadas o a un plan de ahorro por compromiso. Son las mismas máquinas, con el mismo rendimiento y disponibilidad, pero pueden costar entre un 30 y un 70 % menos.<br><br><b>3. Ajustar el tamaño de las máquinas</b><br>Como no han optimizado nada, es muy probable que tengan máquinas más grandes de lo que necesitan. Con las recomendaciones de herramientas como Cost Explorer se puede ver qué instancias tienen la CPU casi siempre baja y pasarlas a un tamaño menor.<br><br><b>4. Apagar lo que no se usa fuera de horario</b><br>Los entornos de desarrollo y de pruebas no tienen por qué estar encendidos por la noche ni el fin de semana. Programando que se apaguen y se enciendan solos se ahorra casi dos tercios de su coste, y no afecta a los alumnos porque la plataforma de producción sigue igual.<br><br><b>5. Spot para las tareas secundarias</b><br>Convertir vídeos, generar informes o hacer copias y pruebas se puede hacer con instancias spot, mucho más baratas. Si una se interrumpe, la tarea se vuelve a lanzar y los alumnos ni se enteran.<br><br><b>6. Limpiar y ordenar el almacenamiento</b><br>Los vídeos de cursos antiguos que casi nadie ve se pueden mover a un tipo de almacenamiento más barato, y hay que borrar discos sueltos, copias viejas y recursos olvidados. Además, usar una CDN para servir los vídeos reduce la carga de los servidores.<br><br>Yo empezaría por las dos primeras, que son las que más ahorro dan, y vigilaría el resultado con los presupuestos y alertas de la pregunta anterior.'}
+         a:'1. Autoescalado: dejar encendido lo mínimo para un día normal y que se añadan máquinas solas cuando entran más alumnos en exámenes.<br><br>2. Apagar lo que no se usa, como los entornos de pruebas por la noche y los fines de semana.'}
       ]}
     ]
   };
-  const BOX='tarea2-doc', LS='fcn-tarea2', LSH='fcn-tarea2-historial', DBK='fcn-tarea2', PDF='AliciaBarroso_IFC_FCN02_Tarea.pdf';
+  const BOX='tarea2-doc', LS='fcn-tarea2-v5', LSH='fcn-tarea2-v5-historial', DBK='fcn-tarea2-v5', PDF='AliciaBarroso_IFC_FCN02_Tarea.pdf';
   const box=document.getElementById(BOX); if(!box) return;
   const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
   box.append(el('p','td-title',T.title), el('p','td-meta',T.meta));
@@ -2210,6 +2227,7 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
       const take = tb>ta || (tb===ta && txtOf(vb).length>txtOf(va).length) || (!txtOf(va) && txtOf(vb) && !(ta>tb));
       if(take){ out.answers[k]=vb; out.times[k]=tb; }
     }); return out; };
+  try{ if(!localStorage.getItem(LS)){ const o=JSON.parse(localStorage.getItem('fcn-tarea2-v4')||'null'); if(o&&o.answers){ const a={},t={}; ['1.1','1.2','1.3','2.1'].forEach(k=>{ if(o.answers[k]!=null){ a[k]=o.answers[k]; t[k]=(o.times||{})[k]||0; } }); localStorage.setItem(LS,JSON.stringify({answers:a,times:t})); } } }catch(e){}
   ({answers:ans,times}=readLocal());
   // Texto inicial de cada recuadro (se usa mientras no se haya escrito nada en él)
   const DEF={}; T.secs.forEach(s=>s.items.forEach(it=>{ if(it.tabla) (it.tabla.a||[]).forEach((r,ri)=>r.forEach((c,ci)=>{ DEF[it.k+'|'+ri+'|'+ci]=c; })); else if(it.a) DEF[it.k]=it.a; }));
@@ -2296,13 +2314,14 @@ terraform apply   <span class="c"># crea los recursos</span></code></pre>
 
   // Guardado a prueba de fallos: cada segundo (y al salir de un recuadro, cambiar de pestaña o cerrar) guarda si algo ha cambiado
   const valOf=({f})=>f.tagName==='TEXTAREA'?f.value:clean(f);
-  const sweep=()=>{ let changed=false; fields.forEach(x=>{ const v=valOf(x); if((ans[x.k]||'')!==v){ ans[x.k]=v; times[x.k]=Date.now(); changed=true; } }); if(changed) persist(); };
+  const sweep=()=>{ let changed=false; fields.forEach(x=>{ const v=valOf(x); if((ans[x.k]!=null?ans[x.k]:x.base)!==v){ ans[x.k]=v; times[x.k]=Date.now(); changed=true; } }); if(changed) persist(); };
+  fields.forEach(x=>{ x.base=valOf(x); });
   setInterval(sweep,1000);
   fields.forEach(({f})=>{ ['keyup','blur','paste','cut','drop'].forEach(ev=>f.addEventListener(ev,()=>setTimeout(sweep,0))); });
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ sweep(); clearTimeout(timer); backup(); pushRemote(); } });
   window.addEventListener('pagehide',()=>{ sweep(); try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){} });
   const growAll=()=>fields.forEach(({f})=>grow(f));
-  const fillAll=()=>fields.forEach(({k,f})=>{ if(document.activeElement===f) return; if(f.tagName==='TEXTAREA'){ f.value=val(k); grow(f); } else f.innerHTML=toHtml(val(k)); });
+  const fillAll=()=>fields.forEach(x=>{ const {k,f}=x; if(document.activeElement===f) return; if(f.tagName==='TEXTAREA'){ f.value=val(k); grow(f); } else f.innerHTML=toHtml(val(k)); if(ans[k]==null) x.base=valOf(x); });
   requestAnimationFrame(growAll);
   document.querySelectorAll('.tema-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(growAll,50)));
   window.addEventListener('hashchange',()=>setTimeout(growAll,50));
@@ -2857,6 +2876,38 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 })();
 </script>
 <!-- daw-menu:fin -->
+<!-- daw-volver:inicio · Pestaña «⌂ Inicio» fija en la esquina superior izquierda (app DAW) -->
+<style id="daw-volver-css">
+aside .back-home{display:none!important}
+.daw-casa{position:fixed;top:0;left:0;z-index:60;display:inline-flex;align-items:center;gap:.5rem;
+  padding:calc(.55rem + env(safe-area-inset-top,0px)) 1.1rem .6rem calc(.75rem + env(safe-area-inset-left,0px));
+  border-radius:0 0 18px 0;background:var(--side);color:var(--side-strong,var(--side-ink));text-decoration:none;
+  font-family:inherit;font-size:.92rem;font-weight:700;line-height:1;letter-spacing:.01em;
+  box-shadow:0 2px 0 rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent;transition:padding .18s,box-shadow .18s}
+.daw-casa .ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:color-mix(in srgb,var(--side-strong,var(--side-ink)) 12%,transparent)}
+.daw-casa .ico svg{width:1.05rem;height:1.05rem}
+.daw-casa .fl{display:inline-block;transition:transform .18s;opacity:.7}
+.daw-casa:hover{padding-right:1.35rem;box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.22)}
+.daw-casa:hover .fl{transform:translateX(-4px);opacity:1}
+.daw-casa:active{filter:brightness(.95)}
+aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
+.menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+@media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
+@media print{ .daw-casa{display:none} }
+</style>
+<script id="daw-volver-js">
+(function(){
+  var orig=document.querySelector('aside .back-home');
+  var a=document.createElement('a');
+  a.className='daw-casa'; a.href=orig?orig.getAttribute('href'):'../index.html';
+  a.title='Volver al inicio'; a.setAttribute('aria-label','Volver al inicio');
+  a.innerHTML='<span class="fl" aria-hidden="true">←</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5V14h4v5.5h4.5V10"/></svg></span>Inicio';
+  document.body.appendChild(a);
+})();
+</script>
+<!-- daw-volver:fin -->
 <!-- daw-claude:inicio · Botón "Preguntar a Claude" (app DAW) -->
 <style id="daw-claude-css">
 .daw-ask-fila{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}
@@ -2942,6 +2993,44 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 .hl-tip{border-radius:12px!important;box-shadow:0 8px 24px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-sub{background:#4a3c00!important;color:#fff3bf!important}
   :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-nota{background:#14401f!important;color:#d3f9d8!important} }
+/* ===== Barra flotante en bolas: Subrayar grande, Claude y Nota pequeñas (solo icono; el nombre sale al pasar por encima) ===== */
+.hl-bar{align-items:center!important;gap:.5rem!important}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:relative;width:2.1rem;height:2.1rem!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;
+  border:2px solid transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;overflow:visible}
+.hl-bar > button.dk-sub{width:3.6rem;height:3.6rem!important}
+.hl-bar .dk-ico{width:100%;height:100%;border-radius:50%}
+.hl-bar .dk-ico svg{width:.95rem;height:.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.55rem;height:1.55rem}
+.hl-bar .dk-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after,.hl-bar button.dk-sub::after{content:attr(data-atajo)!important;display:block!important;
+  position:absolute;left:-.35rem;bottom:-.25rem;margin:0!important;padding:.05rem .3rem!important;border-radius:999px!important;font:700 .6rem/1.3 system-ui,sans-serif!important;
+  background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
+.hl-bar button.dk-sub::after{font-size:.68rem!important}
+/* Sin mensajes de ayuda ni «Quitar todos»: solo las bolas (cada subrayado se quita pulsándolo) */
+.hl-bar .hl-tip,.hl-bar .hl-clear{display:none!important}
+.hl-bar > button.dk-claude:hover,.hl-bar > button.dk-nota:hover,.hl-bar > button.dk-sub:hover{transform:scale(1.08)}
+/* Activado (subrayando o escribiendo nota): anillo de color alrededor de la bola */
+.hl-bar > button[aria-pressed="true"].dk-sub{background:transparent!important;border-color:#fab005!important;box-shadow:0 0 0 4px rgba(250,176,5,.35),0 2px 8px rgba(0,0,0,.18)!important}
+.hl-bar > button[aria-pressed="true"].dk-nota{background:transparent!important;border-color:#2f9e44!important;box-shadow:0 0 0 4px rgba(47,158,68,.3),0 2px 8px rgba(0,0,0,.18)!important}
+/* ===== Barra flotante compacta: cápsula vertical (Claude · Nota · Subrayar ⌘B) ===== */
+.hl-bar{display:flex!important;flex-direction:column;align-items:center;gap:.4rem!important;width:auto;height:auto;padding:.4rem;border-radius:999px;
+  right:calc(.75rem + env(safe-area-inset-right,0px))!important;bottom:calc(.75rem + env(safe-area-inset-bottom,0px))!important;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.92;transition:opacity .15s}
+.hl-bar:hover{opacity:1}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:static!important;width:2.15rem;height:2.15rem!important;box-shadow:none!important;border-width:2px!important}
+.hl-bar > button.dk-sub{order:3;width:2.95rem;height:auto!important;border-radius:999px!important;padding:0 0 .2rem!important;flex-direction:column;background:none!important}
+.hl-bar > button.dk-sub .dk-ico{width:2.95rem;height:2.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.45rem;height:1.45rem}
+.hl-bar .dk-ico svg{width:1.05rem;height:1.05rem}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after{display:none!important}
+.hl-bar button.dk-sub::after{position:static!important;transform:none!important;display:block!important;margin-top:.15rem!important;padding:0!important;border:0!important;
+  box-shadow:none!important;background:none!important;color:var(--muted)!important;font:700 .7rem/1 system-ui,sans-serif!important}
+.hl-bar > button[aria-pressed="true"].dk-sub{border-color:transparent!important;box-shadow:none!important}
+.hl-bar > button[aria-pressed="true"].dk-sub .dk-ico{box-shadow:0 0 0 3px #fab005,0 0 0 6px rgba(250,176,5,.3)}
+.hl-bar > button[aria-pressed="true"].dk-nota{box-shadow:0 0 0 3px rgba(47,158,68,.35)!important}
 </style>
 <script id="daw-claude-js">
 (function(){
@@ -3190,6 +3279,9 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
     var html='<span class="dk-ico" aria-hidden="true">'+SVG[tipo]+'</span><span class="dk-txt">'+txt+'</span>';
     if(b.innerHTML!==html) b.innerHTML=html;
     b.classList.add('dk-'+tipo);
+    var at=tecla(tipo==='sub'?'B':tipo==='nota'?'E':'K');
+    if(b.dataset.atajo!==at) b.dataset.atajo=at;
+    if(b.title!==txt+' · '+at) b.title=txt+' · '+at;
   }
   function pintarBarra(){
     var bar=document.querySelector('.hl-bar'); if(!bar) return;

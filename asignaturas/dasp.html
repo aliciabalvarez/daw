@@ -110,6 +110,56 @@ pre code{background:none;padding:0;font-size:inherit}
 .layers div:first-child{background:var(--side-active);color:#2a2300}
 .layers span{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
 .btn-pdf{display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:var(--bg);padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem}
+td.good{color:var(--ok)} td.bad{color:var(--bad)}
+td.good strong,td.bad strong{color:var(--ink)}
+
+/* Autoevaluaciones */
+.q-mark{display:inline-block;margin-left:.35rem;font-size:.7rem;line-height:1;padding:.1rem .3rem;border-radius:4px;background:var(--side-tint);color:var(--side-strong);vertical-align:.1em}
+.quiz{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin:1.5rem 0;background:var(--code-bg)}
+.quiz-title{margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.quiz-item+.quiz-item{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.quiz-q{margin:0 0 .6rem;font-weight:600}
+.quiz-opts{display:flex;flex-direction:column;gap:.4rem}
+.quiz-opts button{text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem;cursor:pointer}
+.quiz-opts button:hover{border-color:var(--blue)}
+.quiz-opts button.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.quiz-opts button.ok::before{content:"✅ "}
+.quiz-opts button.ko{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.quiz-opts button.ko::before{content:"❌ "}
+.quiz-fb{display:none;margin:.6rem 0 0;font-size:.95rem}
+.quiz-item.done .quiz-fb{display:block}
+.quiz-sol{margin-top:.5rem;background:none;border:0;padding:0;font:inherit;font-size:.85rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+/* Documento de la tarea (rellenable y exportable a PDF) */
+.ej-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.ej-actions button{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--blue);border-radius:999px;padding:.45rem 1rem;background:var(--bg);color:var(--blue);cursor:pointer}
+.ej-actions button[hidden]{display:none}
+.tarea-pdf-msg{font-size:.8rem;color:var(--muted)}
+.td-state{font-size:.8rem;color:var(--muted);margin-left:auto}
+.tarea-doc{background:#fff;color:#1a1a1a;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:2.2rem 2.4rem;margin:1rem 0 2rem;font-size:.95rem;line-height:1.6}
+.tarea-doc .td-title{font-size:1.35rem;font-weight:700;margin:0 0 .3rem;color:#1a1a1a}
+.tarea-doc .td-meta{margin:0 0 1.6rem;color:#555;font-size:.88rem;border-bottom:2px solid #1a1a1a;padding-bottom:.8rem}
+.tarea-doc .td-sec{font-size:1.08rem;font-weight:700;color:#3f4752;margin:2rem 0 .2rem}
+.tarea-doc .td-q{font-weight:700;margin:1.1rem 0 .4rem;color:#1a1a1a}
+.tarea-doc .td-input{display:block;width:100%;box-sizing:border-box;min-height:3.2em;margin:.2rem 0 .4rem;padding:.55rem .7rem;font:inherit;font-size:.95rem;line-height:1.6;color:#1a1a1a;background:#fbfaf3;border:1px dashed #c9c3a6;border-radius:6px;resize:none;overflow:hidden}
+.tarea-doc .td-input:focus{outline:none;border:1px solid #3f4752;background:#fff}
+.tarea-doc .td-input::placeholder{color:#aaa;font-style:italic}
+.tarea-doc .td-rich{min-height:3.2em;white-space:pre-wrap;word-wrap:break-word;cursor:text}
+.tarea-doc .td-rich:empty::before{content:attr(data-ph);color:#aaa;font-style:italic}
+.tarea-doc .td-rich b{font-weight:700}
+.tarea-doc .td-tbl{overflow-x:auto;margin:.3rem 0 .6rem}
+.tarea-doc .td-tbl table{width:100%;min-width:520px;border-collapse:collapse;font-size:.88rem}
+.tarea-doc .td-tbl th,.tarea-doc .td-tbl td{border:1px solid #d6d6d6;padding:.3rem;vertical-align:top;text-align:left}
+.tarea-doc .td-tbl th{background:#e9eaec;color:#1a1a1a;font-weight:700;padding:.45rem .5rem}
+.tarea-doc .td-tbl th[scope=row]{background:#f4f4f5;width:8%;text-align:center}
+.tarea-doc .td-tbl .td-input{margin:0;min-height:2.6em;font-size:.88rem;line-height:1.45;padding:.35rem .45rem}
+.tarea-doc .td-cap{margin:1.2rem 0 .4rem;padding:.8rem;border:1px dashed #b9bcc2;border-radius:6px;background:#f7f7f8}
+.tarea-doc .td-cap p{margin:0 0 .5rem;font-size:.85rem;color:#555}
+.tarea-doc .td-cap img{display:block;max-width:100%;height:auto;margin:.5rem 0;border:1px solid #d6d6d6;border-radius:4px}
+.tarea-doc .td-cap-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.tarea-doc .td-cap-btns button{font:inherit;font-size:.82rem;font-weight:600;border:1px solid #3f4752;border-radius:999px;padding:.35rem .85rem;background:#fff;color:#3f4752;cursor:pointer}
+.tarea-doc .td-cap-btns button[hidden]{display:none}
+@media (max-width:640px){.tarea-doc{padding:1.3rem 1rem}}
 
 /* Enlace al inicio de la app (añadido para la app DAW) */
 .back-home{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 1.1rem;padding:.3rem .65rem;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;color:inherit;background:rgba(0,0,0,.07)}
@@ -403,7 +453,727 @@ pre code{background:none;padding:0;font-size:inherit}
 </article>
 
 
-<!-- Añadir aquí: <article class="tema" id="tema-2" data-num="2" data-title="..."> ... </article> -->
+<!-- =====================================================
+     TEMA 2
+     ===================================================== -->
+<article class="tema" id="tema-2" data-num="2" data-title="Impulsores de la transformación digital: Caracterización de tecnologías habilitadoras digitales.">
+  <p class="tema-label">Tema 2</p>
+  <h1>Impulsores de la transformación digital: Caracterización de tecnologías habilitadoras digitales.</h1>
+
+  <p class="intro">Qué son las <strong>Tecnologías Habilitadoras Digitales (THD)</strong>, cuáles son las principales (blockchain, IoT, IA y machine learning, Big Data, cloud y ciberseguridad), cómo se usan para crear productos y servicios, qué relación tienen con la sostenibilidad y qué mejoras aportan a los entornos IT y OT. Sigue el caso de <strong>BK Systems</strong>: con IT y OT ya integrados, Juan (CEO) encarga a Laro (IT) y Vindio (OT) elegir las THD que harán crecer a la empresa de forma rentable <em>y</em> sostenible.</p>
+
+  <!-- ===== 1 ===== -->
+  <h2 id="t2-1-introduccion">1.- Introducción a las Tecnologías habilitadoras digitales (THD).</h2>
+  <p>Las THD no son simples herramientas: son los <strong>cimientos</strong> sobre los que las empresas construyen su futuro digital. Cada una puede revolucionar una parte del negocio:</p>
+  <ul class="pts">
+    <li><strong>IA</strong>: decisiones basadas en datos y experiencia de cliente personalizada.</li>
+    <li><strong>IoT</strong>: cadena de suministro más eficiente y transparente.</li>
+    <li><strong>Blockchain</strong>: seguridad y transparencia en las transacciones.</li>
+    <li><strong>Big Data</strong>: sacar <em>insights</em> accionables (conclusiones útiles para actuar) de grandes volúmenes de datos.</li>
+  </ul>
+  <p>En BK Systems, el primer paso es usar <strong>IA para mejorar el servicio al cliente</strong>.</p>
+
+  <h3 id="t2-1-1-definicion">1.1.- Definición y panorama general.</h3>
+  <div class="key">
+    <span class="key-title">Concepto clave</span>
+    <p>Las <strong>THD</strong> son el conjunto de <strong>herramientas tecnológicas avanzadas que facilitan la transformación digital</strong> de empresas y sociedad. Permiten innovar en productos y servicios y cambian la relación con los clientes, la gestión interna y el funcionamiento del mercado.</p>
+  </div>
+  <p>Las más destacadas: <strong>IA</strong>, <strong>IoT</strong>, <strong>Big Data y análisis de datos</strong>, <strong>blockchain</strong>, <strong>realidad aumentada (AR) y virtual (VR)</strong> y <strong>cloud computing</strong>.</p>
+  <ul class="pts">
+    <li>Hoy la digitalización <strong>no es opcional</strong>: es necesaria para sobrevivir y crecer.</li>
+    <li>Afecta a todos los sectores: manufactura, servicios, educación, salud…</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th class="good">✅ Oportunidades</th><th class="bad">⚠️ Desafíos</th></tr></thead>
+      <tbody>
+        <tr><td>IA y datos: conocer mejor al consumidor y personalizar.</td><td>Hacen falta <strong>habilidades especializadas</strong>.</td></tr>
+        <tr><td>IoT: seguimiento y control de productos en tiempo real.</td><td><strong>Inversión</strong> en infraestructura tecnológica.</td></tr>
+        <tr><td>Blockchain: transacciones más seguras y transparentes.</td><td>Gestión de la <strong>seguridad de los datos</strong>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Según los apuntes, las oportunidades <strong>superan ampliamente</strong> a los desafíos.</p>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">Las Tecnologías Habilitadoras Digitales (THD) son únicamente herramientas de automatización que no influyen significativamente en la estrategia de negocio de una empresa.</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero</button>
+        <button type="button" data-ok>Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Van mucho más allá de automatizar: influyen en la estrategia de negocio, la innovación de productos y servicios y la competitividad.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-1-2-importancia">1.2.- Importancia de las THD en la transformación digital.</h3>
+  <p>La transformación digital no es solo "pasarse a plataformas digitales", sino <strong>reinventar cómo opera la empresa y cómo entrega valor</strong>. Las THD son el <strong>catalizador</strong> (lo que acelera y hace posible el cambio). Cumplen cuatro papeles:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Papel</th><th>Qué aportan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Impulsores de la innovación y la competitividad</strong></td><td>Nuevos productos, servicios y modelos de negocio (p. ej., IA en <em>chatbots</em>, IoT en gestión inteligente de activos). Marcan nuevas normas de competencia.</td></tr>
+        <tr><td><strong>Facilitadores de la eficiencia operativa</strong></td><td>Automatizar reduce errores, tiempo y costes. El análisis de datos permite decidir con información precisa y en tiempo real.</td></tr>
+        <tr><td><strong>Promotores de la sostenibilidad</strong></td><td>Cadenas de suministro menos contaminantes, energía inteligente que reduce el consumo.</td></tr>
+        <tr><td><strong>Arquitectos de la resiliencia empresarial</strong></td><td><strong>Resiliencia</strong> = capacidad de adaptarse rápido a cambios inesperados (crisis, pandemia, cambios de demanda) y seguir funcionando gracias a soluciones flexibles y escalables.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">¿Cuál de las siguientes opciones mejor describe la importancia de las THD en la transformación digital de las empresas?</p>
+      <div class="quiz-opts">
+        <button type="button">Son útiles únicamente para automatizar tareas repetitivas y no tienen un impacto significativo en la estrategia global de negocio.</button>
+        <button type="button">Solamente se aplican en el sector tecnológico y no tienen relevancia en industrias tradicionales como la manufactura o la agricultura.</button>
+        <button type="button">Mejoran principalmente la infraestructura de TI, sin influir en la cadena de suministro o la experiencia del cliente.</button>
+        <button type="button" data-ok>Actúan como catalizadores de la innovación, permiten nuevos productos y servicios, redefinen la relación con los clientes y establecen nuevas normas de competitividad.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>La cuarta.</strong> Las THD impulsan la innovación en toda la empresa y se aplican en todos los sectores, no solo en el tecnológico.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2 ===== -->
+  <h2 id="t2-2-principales">2.- Principales Tecnologías habilitadoras digitales.</h2>
+  <p>Cada THD tiene características propias que sirven para resolver problemas concretos. Implantarlas no es solo comprar tecnología: exige también <strong>adaptación cultural y organizativa</strong> (cambia cómo se trabaja, cómo se trata al cliente y el propio modelo de negocio).</p>
+
+  <h3 id="t2-2-1-identificacion">2.1.- Identificación y descripción.</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>THD</th><th>En una frase</th><th>Para qué sirve</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Blockchain</strong></td><td>Registros digitales <strong>inmutables y distribuidos</strong>.</td><td>Transacciones financieras, trazabilidad en la cadena de suministro, gestión de identidades. Elimina intermediarios.</td></tr>
+        <tr><td><strong>IoT</strong></td><td>Dispositivos físicos <strong>conectados a internet</strong> que recogen datos en tiempo real.</td><td>Gestión de activos, eficiencia energética, personalización, mejores decisiones.</td></tr>
+        <tr><td><strong>IA y ML</strong></td><td>Máquinas que <strong>aprenden de los datos</strong> y hacen tareas "humanas".</td><td>Reconocer patrones, decidir, entender lenguaje natural, análisis predictivo, automatización.</td></tr>
+        <tr><td><strong>Big Data</strong></td><td>Procesar volúmenes de datos que <strong>no caben en métodos tradicionales</strong>.</td><td>Descubrir patrones y tendencias, predecir comportamientos, orientar la estrategia.</td></tr>
+        <tr><td><strong>Cloud computing</strong></td><td>Recursos informáticos (servidores, almacenamiento, BD, software) <strong>por internet</strong>.</td><td>Escalar con flexibilidad, colaborar, acceso remoto, menos costes de TI.</td></tr>
+        <tr><td><strong>Ciberseguridad</strong></td><td>Proteger datos, redes y sistemas.</td><td>Integridad, confidencialidad y disponibilidad de la información.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Canales recomendados: TED Talks Technology, MIT Technology Review y Simplilearn.</p>
+
+  <h3 id="t2-2-1-1-blockchain">2.1.1.- Blockchain.</h3>
+  <p>Tecnología de <strong>registro distribuido</strong>: un <strong>libro de contabilidad digital</strong> del que cada participante de la red tiene una copia. Nació como base de la criptomoneda <strong>Bitcoin</strong>, pero hoy se usa en cadena de suministro, salud, inmobiliario, gestión de identidades…</p>
+  <ul class="pts">
+    <li><strong>Descentralizada</strong>: no hace falta una autoridad central ni intermediarios de confianza.</li>
+    <li><strong>Inmutable</strong>: una transacción añadida al libro <strong>no se puede modificar ni borrar</strong>.</li>
+    <li>Funcionamiento: usa <strong>criptografía</strong>; las transacciones se agrupan en <strong>bloques</strong> que se <strong>encadenan</strong> formando un registro inalterable (de ahí el nombre <em>block-chain</em>).</li>
+    <li><strong>Contratos inteligentes (smart contracts)</strong>: acuerdos escritos en código que se <strong>ejecutan solos</strong> cuando se cumplen ciertas condiciones, sin intermediarios.</li>
+    <li><strong>dApps</strong> (aplicaciones descentralizadas): apps que funcionan sobre blockchain (finanzas, seguros, juegos…).</li>
+    <li>Desafíos: <strong>escalabilidad</strong>, <strong>consumo energético</strong> y <strong>privacidad</strong>.</li>
+  </ul>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">¿Cuál de las siguientes afirmaciones sobre blockchain es correcta?</p>
+      <div class="quiz-opts">
+        <button type="button">Blockchain solo puede ser utilizado para transacciones financieras.</button>
+        <button type="button">La tecnología blockchain requiere de una autoridad central para validar transacciones.</button>
+        <button type="button" data-ok>Blockchain facilita transacciones seguras y transparentes a través de una estructura descentralizada.</button>
+        <button type="button">Los datos en un blockchain pueden ser alterados fácilmente para corregir errores.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>La tercera.</strong> Su fortaleza es registrar transacciones de forma segura y transparente sin intermediarios, y se aplica a muchos sectores, no solo al financiero.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-2-1-2-iot">2.1.2.- Internet de las Cosas (IoT).</h3>
+  <p>Red de <strong>dispositivos físicos interconectados</strong> que recogen y comparten datos por internet. No solo electrodomésticos o coches: también maquinaria industrial, infraestructuras urbanas, dispositivos médicos… Les da capacidad de cómputo y los vuelve <strong>"inteligentes"</strong>.</p>
+  <ul class="pts">
+    <li>Los dispositivos se <strong>ajustan solos</strong> a las condiciones, hacen <strong>mantenimiento predictivo</strong> (avisan antes de fallar) y se adaptan al usuario.</li>
+    <li><strong>Agricultura</strong>: sensores de suelo y clima que ajustan riego y fertilización.</li>
+    <li><strong>Ciudades inteligentes</strong>: tráfico, seguridad, iluminación, sostenibilidad.</li>
+    <li>Es la <strong>piedra angular de la cuarta revolución industrial</strong> (Industria 4.0): une el mundo físico con el digital.</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Para profundizar</th><th>Idea</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Arquitectura</strong></td><td>Sensores + actuadores + comunicación + plataformas de análisis de datos.</td></tr>
+        <tr><td><strong>Aplicaciones</strong></td><td>Hogar, agricultura de precisión, ciudades inteligentes, salud conectada.</td></tr>
+        <tr><td><strong>Seguridad y privacidad</strong></td><td>Más dispositivos = más puntos de ataque.</td></tr>
+        <tr><td><strong>Tendencias</strong></td><td><strong>IIoT</strong> (IoT industrial), IoT + IA para predicción, IoT + blockchain para seguridad.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">El Internet de las Cosas (IoT) solo se aplica a dispositivos de alta tecnología y no tiene aplicaciones prácticas en sectores como la agricultura o la gestión de ciudades.</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero</button>
+        <button type="button" data-ok>Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> En agricultura mide humedad y temperatura del suelo para optimizar recursos; en ciudades mejora el tráfico y la iluminación.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-2-1-3-ia-ml">2.1.3.- Inteligencia Artificial (IA) y Machine Learning (ML).</h3>
+  <div class="pair">
+    <div class="key">
+      <span class="key-title">IA · Inteligencia Artificial</span>
+      <p>Campo amplio que permite a las máquinas <strong>simular la inteligencia humana</strong>: razonar, aprender, percibir, entender el lenguaje. Ej.: asistentes virtuales, recomendadores, coches autónomos, robots industriales.</p>
+    </div>
+    <div class="key">
+      <span class="key-title">ML · Machine Learning</span>
+      <p><strong>Subdisciplina de la IA</strong>: algoritmos que <strong>aprenden de los datos</strong>. En vez de programar reglas, se le dan muchos datos y la máquina mejora con la experiencia.</p>
+    </div>
+  </div>
+  <ul class="pts">
+    <li>Aplicaciones: visión por computador, <strong>medicina</strong> (predecir enfermedades), <strong>finanzas</strong> (detectar fraude, <em>trading</em>), <strong>atención al cliente</strong> (<em>chatbots</em>).</li>
+    <li>Tipos de aprendizaje: <strong>supervisado</strong>, <strong>no supervisado</strong> y <strong>por refuerzo</strong>.</li>
+    <li>Desafíos: <strong>ética</strong>, <strong>privacidad</strong>, seguridad de datos y <strong>sesgo algorítmico</strong> (la IA reproduce prejuicios de los datos con que se entrena).</li>
+    <li>Tendencias: IA generativa, procesamiento del lenguaje natural (<strong>NLP</strong>), sistemas autónomos. Canal recomendado: <strong>Dot CSV</strong>.</li>
+  </ul>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">La inteligencia artificial (IA) y el machine learning (ML) solo encuentran aplicaciones prácticas dentro del campo de la tecnología y la computación.</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero</button>
+        <button type="button" data-ok>Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Se usan en salud (diagnóstico, tratamientos personalizados), finanzas (fraude, asesoramiento automático), comercio electrónico…</p>
+    </div>
+  </div>
+
+  <h3 id="t2-2-1-4-big-data">2.1.4.- Big Data y Análisis de Datos.</h3>
+  <ul class="pts">
+    <li><strong>Big Data</strong>: volúmenes de datos tan grandes y complejos que <strong>superan las herramientas tradicionales</strong>. Vienen de redes sociales, comercio electrónico, sensores IoT, registros… Pueden ser <strong>estructurados</strong> (tablas) o <strong>no estructurados</strong> (texto, imágenes, vídeo).</li>
+    <li><strong>Análisis de datos</strong>: técnicas para <strong>inspeccionar, limpiar y modelar</strong> esos datos y sacar conclusiones que apoyen decisiones.</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Las 5 V del Big Data</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Volumen</strong></td><td>Cantidad enorme de datos.</td></tr>
+        <tr><td><strong>2. Velocidad</strong></td><td>Se generan a gran ritmo, cada segundo.</td></tr>
+        <tr><td><strong>3. Variedad</strong></td><td>Muchos formatos: texto, imagen, vídeo, sensores…</td></tr>
+        <tr><td><strong>4. Veracidad</strong></td><td>Calidad y fiabilidad variables: hay que verificarlos.</td></tr>
+        <tr><td><strong>5. Valor</strong></td><td>Lo importante es convertirlos en <em>insights</em> útiles.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Truco para las 5 V: las tres primeras describen <strong>cómo son</strong> los datos (cuántos, qué rápido, qué tipos); las dos últimas, <strong>qué hay que hacer</strong> con ellos (fiarse y sacarles provecho).</p>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Herramienta</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Apache Hadoop</strong></td><td>Plataforma de <strong>procesamiento distribuido</strong>: reparte el trabajo entre muchas máquinas (de una a miles) y analiza en paralelo. Buena con datos no estructurados (logs, textos).</td></tr>
+        <tr><td><strong>Apache Spark</strong></td><td>Procesamiento distribuido <strong>en memoria</strong> → mucho <strong>más rápido que Hadoop MapReduce</strong>. Scala, Python y R; librerías para SQL, ML, grafos y <em>streaming</em> (tiempo real).</td></tr>
+        <tr><td><strong>Bases de datos NoSQL</strong></td><td>MongoDB, Cassandra, Couchbase. Datos no estructurados, <strong>escalan horizontalmente</strong> (añadiendo más máquinas) y aceptan estructuras que cambian.</td></tr>
+        <tr><td><strong>Análisis en la nube</strong></td><td>Google <strong>BigQuery</strong>, Amazon <strong>Redshift</strong>, Microsoft <strong>Azure Synapse Analytics</strong>. Servicios gestionados: sin hardware propio.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">¿Cuál de las siguientes afirmaciones describe mejor el propósito de Apache Spark en el contexto del análisis de Big Data?</p>
+      <div class="quiz-opts">
+        <button type="button">Es una base de datos NoSQL diseñada para el almacenamiento de datos no estructurados.</button>
+        <button type="button" data-ok>Es una plataforma de procesamiento distribuido que permite el análisis de datos en memoria, facilitando el análisis predictivo y en tiempo real de manera más rápida que Hadoop MapReduce.</button>
+        <button type="button">Es una herramienta de visualización de datos para crear dashboards interactivos y reportes.</button>
+        <button type="button">Es un servicio de análisis basado en la nube que elimina la necesidad de infraestructura física.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>La segunda.</strong> NoSQL son MongoDB o Cassandra; para visualizar se usan Tableau o Power BI; y Spark puede ir en la nube o en local (<em>on-premise</em>), no es un servicio cloud en sí.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-2-1-5-cloud">2.1.5.- Cloud Computing.</h3>
+  <p>Servidores, almacenamiento, bases de datos, redes y software ofrecidos <strong>a través de internet</strong> ("la nube"), con <strong>pago por uso</strong> e inversión inicial mínima.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th class="good">✅ Ventajas</th><th class="bad">⚠️ Desafíos</th></tr></thead>
+      <tbody>
+        <tr><td>Menos costes operativos y de capital; sin mantener hardware.</td><td><strong>Seguridad</strong> y <strong>privacidad</strong> de los datos.</td></tr>
+        <tr><td><strong>Escalabilidad</strong>: ampliar o reducir recursos al instante.</td><td><strong>Cumplimiento normativo</strong>.</td></tr>
+        <tr><td>Despliegue rápido, colaboración, acceso desde cualquier sitio (teletrabajo).</td><td><strong>Dependencia del proveedor</strong>.</td></tr>
+        <tr><td>Acceso a IA y análisis avanzados; <strong>democratiza</strong> la tecnología para las pymes.</td><td>Hay que elegir bien al proveedor y aplicar buenas prácticas de seguridad.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="pts">
+    <li>Modelos de servicio: <strong>IaaS</strong> (infraestructura), <strong>PaaS</strong> (plataforma) y <strong>SaaS</strong> (software), de más a menos control para el cliente.</li>
+    <li>Proveedores líderes: <strong>AWS</strong>, <strong>Microsoft Azure</strong> y <strong>Google Cloud Platform (GCP)</strong>.</li>
+  </ul>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">El Cloud Computing ofrece ventajas significativas tanto para grandes corporaciones como para PYMES, incluyendo reducción de costos, escalabilidad y acceso a tecnologías avanzadas sin grandes inversiones en infraestructura propia.</p>
+      <div class="quiz-opts">
+        <button type="button" data-ok>Verdadero</button>
+        <button type="button">Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Verdadero.</strong> Y a las pymes les "nivela el campo de juego": pueden competir con tecnología de vanguardia sin comprar infraestructura.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-2-1-6-ciberseguridad">2.1.6.- Ciberseguridad.</h3>
+  <p>Prácticas, tecnologías y procesos para proteger redes, dispositivos y programas. Su triple objetivo (la <strong>tríada CIA</strong>):</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Objetivo</th><th>Significa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Integridad</strong></td><td>La información es correcta y no se ha alterado.</td></tr>
+        <tr><td><strong>Confidencialidad</strong></td><td>Solo accede quien está autorizado.</td></tr>
+        <tr><td><strong>Disponibilidad</strong></td><td>La información y los recursos están accesibles cuando se necesitan.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>También protege infraestructuras críticas (energía, transporte, finanzas) y evita sanciones por incumplir normativas. Los atacantes evolucionan, así que la seguridad tiene que ser <strong>dinámica, proactiva</strong> y acompañada de <strong>formación</strong>.</p>
+  <h4>Principales amenazas cibernéticas</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Amenaza</th><th>En qué consiste</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Malware</strong></td><td>Software malicioso: <strong>virus, gusanos, troyanos, ransomware</strong> (cifra tus datos y pide rescate).</td></tr>
+        <tr><td><strong>Phishing</strong></td><td>Ingeniería social: correos o webs falsas para robar contraseñas o tarjetas. <strong>Spear phishing</strong> = personalizado para una víctima concreta.</td></tr>
+        <tr><td><strong>DoS / DDoS</strong></td><td>Inundar un sistema de tráfico para dejarlo inaccesible. El DDoS usa <strong>muchos equipos comprometidos</strong> a la vez.</td></tr>
+        <tr><td><strong>Brechas de datos</strong></td><td>Información confidencial expuesta, por ataque externo o negligencia interna.</td></tr>
+        <tr><td><strong>Man-in-the-Middle (MitM)</strong></td><td>Alguien intercepta (y puede alterar) la comunicación entre dos partes. Típico en Wi-Fi públicas.</td></tr>
+        <tr><td><strong>Cryptojacking</strong></td><td>Usar los recursos de la víctima para <strong>minar criptomonedas</strong> sin permiso: ralentiza o daña el equipo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Estrategias de protección</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Medida</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Firewall</strong> (cortafuegos)</td><td>Primera línea de defensa: filtra el tráfico entre la red interna e internet según reglas. Hardware o software.</td></tr>
+        <tr><td><strong>Antivirus</strong></td><td>Escanea y vigila programas para detectar y eliminar malware.</td></tr>
+        <tr><td><strong>Cifrado de datos</strong></td><td>Hace los datos ilegibles sin la clave, tanto <strong>en tránsito</strong> como <strong>en reposo</strong>.</td></tr>
+        <tr><td><strong>2FA</strong> (doble factor)</td><td>Dos pruebas de identidad: algo que <strong>sabes</strong> (contraseña), que <strong>tienes</strong> (móvil) o que <strong>eres</strong> (huella).</td></tr>
+        <tr><td><strong>VPN</strong></td><td>Conexión segura y cifrada a otra red a través de internet; clave en Wi-Fi públicas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Además: cumplir la normativa (<strong>RGPD/GDPR</strong> en Europa) y formar a los empleados (p. ej., con los programas del <strong>INCIBE</strong>). Las herramientas solo son tan buenas como las personas que las usan.</p>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">El cifrado de datos es una estrategia crucial de ciberseguridad que convierte la información en un formato ilegible sin la clave adecuada, protegiendo así los datos sensibles tanto en tránsito como en reposo.</p>
+      <div class="quiz-opts">
+        <button type="button" data-ok>Verdadero</button>
+        <button type="button">Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Verdadero.</strong> Solo quien tiene la clave puede descifrar la información, tanto cuando viaja por internet como cuando está guardada.</p>
+    </div>
+  </div>
+
+  <!-- ===== 3 ===== -->
+  <h2 id="t2-3-productos-servicios">3.- Aplicación de THD en el desarrollo de productos y servicios.</h2>
+  <p>Las THD no solo mejoran los procesos internos: cambian <strong>cómo se diseñan y ofrecen</strong> productos y servicios (más inteligentes, conectados y personalizados). En BK Systems:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Quién</th><th>Propuesta</th><th>THD</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Juan</strong> (CEO)</td><td>Línea de productos inteligentes con experiencia personalizada.</td><td>IoT</td></tr>
+        <tr><td><strong>Laro</strong> (IT)</td><td>Analizar datos de los dispositivos en tiempo real para ajustar el producto y <strong>predecir fallos</strong>.</td><td>Big Data + ML</td></tr>
+        <tr><td><strong>Vindio</strong> (OT)</td><td>Seguridad integrada <strong>desde el diseño</strong>: cifrado y protocolos seguros.</td><td>Ciberseguridad</td></tr>
+        <tr><td>Todo el equipo</td><td>Desarrollar colaborando con los clientes.</td><td>Cloud</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="t2-3-1-innovacion">3.1.- Innovación impulsada por THD.</h3>
+  <ul class="pts">
+    <li><strong>IA y ML</strong>: anticipan las necesidades del mercado y personalizan experiencias.</li>
+    <li><strong>IoT</strong>: red de dispositivos (<em>wearables</em>, hogares, ciudades) que recoge datos y permite interactuar con el entorno de formas nuevas.</li>
+    <li><strong>Cloud</strong>: la infraestructura para almacenar y procesar todos esos datos, con flexibilidad y sin infraestructura cara.</li>
+    <li><strong>Ciberseguridad</strong>: "un gran poder conlleva una gran responsabilidad" (tío Ben, Spiderman). La seguridad se integra <strong>desde el principio</strong> del desarrollo.</li>
+  </ul>
+  <div class="key">
+    <span class="key-title">Concepto clave</span>
+    <p>Las THD no deben verse como piezas aisladas, sino como <strong>un todo integrado</strong>: juntas aportan más que la suma de sus partes (sinergia), siempre dentro de una estrategia de ciberseguridad.</p>
+  </div>
+
+  <h3 id="t2-3-2-casos">3.2.- Casos de estudio: Éxitos y desafíos.</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Caso</th><th>Qué pasó</th><th>Lección / reto</th></tr></thead>
+      <tbody>
+        <tr><td class="good">✅ <strong>IA en el diagnóstico médico</strong></td><td>Sistemas que detectan patologías en imágenes médicas con precisión igual o mayor que especialistas; acercan la sanidad a zonas remotas.</td><td>Integrarlos en los sistemas de salud, proteger los datos del paciente y lograr que los médicos los acepten.</td></tr>
+        <tr><td class="bad">⚠️ <strong>Seguridad en el IoT</strong></td><td>Ataque <strong>DDoS</strong> lanzado con dispositivos IoT comprometidos.</td><td>Los dispositivos conectados son vulnerables: hacen falta estándares de seguridad robustos.</td></tr>
+        <tr><td class="good">✅ <strong>Cloud en una startup</strong></td><td>Escaló su infraestructura para un crecimiento exponencial de usuarios sin comprar hardware.</td><td>Dependencia del proveedor: control de los datos y continuidad si el servicio se cae.</td></tr>
+        <tr><td class="bad">⚠️ <strong>Ética y sesgo en la IA</strong></td><td>Algoritmos de contratación que perpetuaban sesgos y hacían el proceso injusto.</td><td>Desarrollar IA ética y transparente, con mecanismos para detectar y corregir sesgos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>El ataque DDoS con IoT del que hablan los apuntes es el de la <strong>botnet Mirai</strong> (2016): infectó cámaras y routers con contraseñas por defecto y tumbó servicios como Twitter o Netflix. Un buen ejemplo para la tarea.</p>
+  </div>
+  <p>Sobre el sesgo: el más peligroso, según los apuntes, es el de la <strong>"estandarización"</strong> (dar siempre la respuesta más probable). Si las nuevas IA se entrenan con contenido generado por otras IA, acumulan errores casi imperceptibles.</p>
+
+  <h3 id="t2-3-3-sostenibilidad">3.3.- Sostenibilidad y eficiencia operativa.</h3>
+  <p>Para las empresas modernas, la sostenibilidad y la eficiencia son <strong>imperativos estratégicos</strong>, no solo deseos.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>THD</th><th>Cómo ayuda a la sostenibilidad y la eficiencia</th></tr></thead>
+      <tbody>
+        <tr><td><strong>IA y ML</strong></td><td>Automatización inteligente y decisiones con datos: más productividad, menos costes y <strong>menos desperdicio</strong>.</td></tr>
+        <tr><td><strong>IoT</strong></td><td>Monitorizar activos en tiempo real (logística, gestión energética de edificios): menos huella ambiental.</td></tr>
+        <tr><td><strong>Cloud</strong></td><td>Escalar sin comprar hardware de más: menos consumo energético.</td></tr>
+        <tr><td><strong>Ciberseguridad</strong></td><td>Sigue siendo el gran reto: garantiza la continuidad del negocio y la confianza.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Concepto clave</span>
+    <p>Peter Drucker: <strong>"La eficiencia es hacer las cosas bien; la efectividad es hacer las cosas correctas."</strong> Eficiencia = cómo (gastar pocos recursos). Efectividad = qué (que lo que hagas sirva al objetivo, también al del planeta).</p>
+  </div>
+  <p>Ejemplo citado: la región de <strong>Google Cloud en España</strong> y sus servicios para reducir la huella de carbono ("Una nube más sostenible").</p>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">La adopción de Tecnologías Habilitadoras Digitales (THD) por parte de las organizaciones modernas es una opción, no un imperativo estratégico.</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero</button>
+        <button type="button" data-ok>Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Es un imperativo estratégico para prosperar en un mundo digitalizado y sostenible, integrando sostenibilidad y seguridad en la estrategia.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-3-4-impacto">3.4.- Impacto ambiental y social de las THD.</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th class="good">✅ Impacto positivo</th><th class="bad">⚠️ Impacto negativo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ambiental</strong></td><td>IoT optimiza el consumo energético de edificios; Big Data hace más verde la cadena de suministro; la nube concentra la computación en centros más eficientes y quizá con renovables.</td><td>Los <strong>centros de datos</strong> consumen mucha energía (servidores y refrigeración); fabricar dispositivos agota recursos no renovables y genera <strong>residuos electrónicos</strong> difíciles de reciclar.</td></tr>
+        <tr><td><strong>Social</strong></td><td>Acceso a información y conectividad que empodera a comunidades.</td><td><strong>Brecha digital</strong>: barreras económicas, falta de infraestructura y de formación dejan atrás a parte de la población.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Por eso las empresas deben diseñar con <strong>eficiencia energética y mínimos residuos</strong> y promover la <strong>inclusión digital</strong>. Recomendación: el movimiento <strong>"Reparar en vez de tirar"</strong> (documental <em>Residuos electrónicos: contra el modelo de usar y tirar</em>).</p>
+
+  <!-- ===== 4 ===== -->
+  <h2 id="t2-4-transversales">4.- Aplicaciones y beneficios transversales de las THD.</h2>
+  <p><strong>Transversal</strong> = que sirve para varias áreas a la vez. En BK Systems, el IoT de fabricación pasa a gestionar la energía de las instalaciones, y la IA del servicio al cliente pasa a predecir tendencias y optimizar la cadena de suministro. El tema repasa: nuevos mercados, integración IT/OT, beneficios de implantar THD y cómo hacer informes.</p>
+
+  <h3 id="t2-4-1-mercados">4.1.- Nuevos mercados y oportunidades.</h3>
+  <h4>Exploración de nuevos mercados con Big Data e IA (3 pasos)</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Paso</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Recolección y análisis de datos masivos</strong></td><td><strong>Netflix</strong> analiza qué ve la gente para decidir qué series producir o comprar.</td></tr>
+        <tr><td><strong>2. Algoritmos de IA para descubrir insights</strong></td><td><strong>Spotify</strong> personaliza recomendaciones y detecta géneros o artistas emergentes.</td></tr>
+        <tr><td><strong>3. Productos y servicios personalizados</strong></td><td><strong>Amazon</strong> recomienda productos según tu historial de compras y navegación.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Innovación en productos y servicios con IoT</h4>
+  <p>Productos que se adaptan al usuario, ahorran energía y predicen fallos. Ejemplos: <strong>edificios inteligentes</strong> (luz, temperatura y seguridad automáticas) y <strong>agricultura de precisión</strong>. Abre fuentes de ingresos nuevas.</p>
+  <h4>Transformación digital con Cloud Computing</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Empresa</th><th>Ventaja del cloud</th><th>Qué consiguió</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dropbox</strong></td><td>Escalabilidad</td><td>Atender a millones de usuarios sin centros de datos propios.</td></tr>
+        <tr><td><strong>Netflix</strong></td><td>Flexibilidad</td><td>Emitir a todo el mundo y lanzar funciones nuevas rápido.</td></tr>
+        <tr><td><strong>Zara</strong></td><td>Innovación</td><td>Datos en tiempo real para ajustar producción y distribución (<em>fast fashion</em>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Ciberseguridad como servicio</h4>
+  <p>Contratar la seguridad a un proveedor externo. Se basa en: <strong>accesibilidad</strong> (herramientas y expertos sin infraestructura propia), <strong>actualización continua</strong> y <strong>coste-efectividad</strong> (pago por uso). Ejemplos: <strong>CrowdStrike</strong> (protección de <em>endpoints</em>, plataforma Falcon), <strong>Zscaler</strong> (conexión segura usuario-aplicación, ideal para teletrabajo) y <strong>Mimecast</strong> (seguridad del correo: phishing, malware).</p>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Los apuntes llaman a la ciberseguridad como servicio "Security as a Service, <strong>SaaS</strong>". Pero SaaS es <strong>Software as a Service</strong>. Para la seguridad como servicio se usa <strong>SECaaS</strong> (o SaaS de ciberseguridad, que es lo que son CrowdStrike, Zscaler y Mimecast). Si sale en el examen, ten en cuenta que puede venir escrito como en los apuntes.</p>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">El Internet de las Cosas (IoT) solo ofrece mejoras en la eficiencia operativa de las empresas y no tiene un impacto significativo en la creación de nuevos productos y mercados.</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero</button>
+        <button type="button" data-ok>Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Además de eficiencia, permite productos inteligentes y servicios personalizados, abre nichos de mercado y nuevas fuentes de ingresos.</p>
+    </div>
+  </div>
+
+  <h3 id="t2-4-2-it-ot">4.2.- Integración de IT y OT: Mejoras operativas y competitivas.</h3>
+  <p>Unir <strong>IT</strong> (datos e información) con <strong>OT</strong> (control físico de máquinas y procesos) crea una sinergia en toda la cadena de valor.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Mejoras operativas</th><th>Mejoras competitivas</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Visibilidad mejorada</strong>: visión unificada, detectar problemas pronto.</td><td><strong>Personalización</strong> de productos y servicios con datos en tiempo real.</td></tr>
+        <tr><td><strong>2. Más eficiencia en producción</strong>: automatización y control en tiempo real, menos errores y desperdicio.</td><td><strong>Respuesta rápida al mercado</strong>.</td></tr>
+        <tr><td><strong>3. Mantenimiento predictivo</strong>: datos IT + sensores OT para prever fallos.</td><td><strong>Innovación en productos</strong>.</td></tr>
+        <tr><td><strong>4. Gestión de la cadena de suministro</strong>: inventario, demanda y entregas más ágiles.</td><td><strong>Mejor experiencia del cliente</strong> y fidelización.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Beneficios de implantar THD</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Beneficio</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Optimización de procesos</strong></td><td>Automatizar tareas repetitivas, inventario visible en tiempo real, ahorro energético.</td></tr>
+        <tr><td><strong>Mejor toma de decisiones</strong></td><td>Análisis <strong>predictivo</strong> (qué pasará) y <strong>prescriptivo</strong> (qué conviene hacer).</td></tr>
+        <tr><td><strong>Innovación</strong></td><td>Productos personalizados, modelos de negocio disruptivos.</td></tr>
+        <tr><td><strong>Competitividad</strong></td><td>Adoptar pronto tecnologías emergentes, interfaces intuitivas.</td></tr>
+        <tr><td><strong>Sostenibilidad y responsabilidad social</strong></td><td>Economía circular, transparencia y trazabilidad.</td></tr>
+        <tr><td><strong>Seguridad y confiabilidad</strong></td><td>Protección frente a ciberataques, recuperación ante desastres, redundancia.</td></tr>
+        <tr><td><strong>Nuevos mercados</strong></td><td>Expansión global, nichos y clientes antes inalcanzables.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Ejercicio resuelto: "Merch Innovations"</h4>
+  <p>Empresa de merchandising personalizado con producción ineficiente: los pedidos (IT) no están sincronizados con la fabricación (OT).</p>
+  <ul class="pts">
+    <li><strong>Paso 1</strong>: sensores IoT en la maquinaria (datos de estado y rendimiento).</li>
+    <li><strong>Paso 2</strong>: sistema IT de pedidos personalizados online conectado directamente con producción (OT).</li>
+    <li><strong>Paso 3</strong>: analizar datos de sensores + pedidos para planificar producción e inventario.</li>
+  </ul>
+  <p><strong>Resultado.</strong> Operativas: eficiencia, mantenimiento predictivo, inventario optimizado. Competitivas: personalización a gran escala, agilidad de mercado, innovación en productos.</p>
+
+  <h3 id="t2-4-3-informes">4.3.- Elaboración de informes: Metodología y análisis de casos.</h3>
+  <p>Un informe muestra el impacto de una implantación de THD y ayuda a decidir. Metodología en <strong>6 pasos</strong> (ejemplo: empresa de logística que ha puesto IoT en su flota):</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Paso</th><th>Tarea</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Definición de objetivos</strong></td><td>Qué quiero medir (eficiencia, competitividad, sostenibilidad).</td><td>% de reducción de combustible y mejora de tiempos de entrega.</td></tr>
+        <tr><td><strong>2. Recolección de datos</strong></td><td>Datos de IT, OT y opiniones de clientes.</td><td>Rutas, velocidades, paradas + gasto en combustible + feedback.</td></tr>
+        <tr><td><strong>3. Análisis de datos</strong></td><td>Estadística y Big Data (SPSS, Python, Hadoop).</td><td><strong>Regresión</strong> (relación IoT ↔ ahorro) y <strong>clúster</strong> (agrupar patrones de entregas).</td></tr>
+        <tr><td><strong>4. Evaluación de resultados</strong></td><td>Comparar con los objetivos.</td><td>Datos antes y después del IoT.</td></tr>
+        <tr><td><strong>5. Recomendaciones</strong></td><td>Acciones concretas de mejora.</td><td>Ajustar rutas con análisis predictivo, formar a conductores.</td></tr>
+        <tr><td><strong>6. Presentación de informes</strong></td><td>Formato claro con gráficos y comparativas antes/después.</td><td><strong>Dashboard</strong> interactivo (p. ej., con Google Data Studio).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Orden de los pasos: <strong>Objetivos → Datos → Análisis → Evaluación → Recomendaciones → Presentación</strong>. Primero se decide <em>qué</em> medir y luego se recogen los datos (lo pregunta la autoevaluación).</p>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Caso real</th><th>THD</th><th>Resultado del informe</th></tr></thead>
+      <tbody>
+        <tr><td>Empresa de manufactura</td><td>IoT + análisis de datos</td><td><strong>−20 %</strong> inactividad de máquinas, <strong>+15 %</strong> eficiencia. Recomienda extender el IoT.</td></tr>
+        <tr><td>Atención al cliente</td><td>IA</td><td><strong>+30 %</strong> satisfacción, <strong>+25 %</strong> retención. Recomienda invertir más en IA.</td></tr>
+        <tr><td>Retailer online</td><td>Big Data</td><td><strong>−40 %</strong> costes logísticos. Recomienda mejorar los algoritmos de predicción de demanda.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">La primera tarea en la elaboración de un informe sobre la implementación de tecnologías habilitadoras digitales (THD) es la recolección de datos desde diversas fuentes.</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero</button>
+        <button type="button" data-ok>Falso</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Lo primero es la <strong>definición de objetivos</strong>. La recolección de datos va después.</p>
+    </div>
+  </div>
+
+  <!-- ===== 5 ===== -->
+  <h2 id="t2-5-desafios">5.- Desafíos futuros y preparación estratégica.</h2>
+  <h4>Desafíos futuros en la transformación digital</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Desafío</th><th>Por qué</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seguridad cibernética y protección de datos</strong></td><td>Más dispositivos y datos conectados (CRM, RRHH, cadena de suministro) = más <strong>superficie de ataque</strong>. El teletrabajo añade riesgos.</td><td>"E-Shop Global": brecha de datos de millones de usuarios. "HealthTech Innovations": seguridad en capas con cifrado y control de acceso.</td></tr>
+        <tr><td><strong>Brecha de habilidades digitales</strong></td><td>Faltan profesionales en ciberseguridad, datos, IA y desarrollo.</td><td>"DataTech Solutions", "SecureNet Inc.", "AI Innovations": frenadas por no encontrar talento.</td></tr>
+        <tr><td><strong>Sostenibilidad y ética</strong></td><td>Energía, residuos electrónicos y acceso equitativo; lo exigen los <em>stakeholders</em> (todas las partes interesadas: clientes, empleados, inversores, sociedad).</td><td>"EcoTech" (<em>Green Computing</em>), "CircularTech" (reciclaje y reacondicionamiento), "Access4All" (inclusión digital).</td></tr>
+        <tr><td><strong>Integración de tecnologías avanzadas</strong></td><td>IA + IoT + Big Data + Cloud juntos dan mucho valor, pero exigen estrategia y cuidar la privacidad.</td><td>Retail que personaliza ofertas con IA; banco que detecta fraude en la nube.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Preparación estratégica para la era digital</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Estrategia</th><th>Cómo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fortalecer la ciberseguridad</strong></td><td>Soluciones avanzadas, cultura de seguridad, cifrado y el modelo <strong>Zero Trust</strong>.</td></tr>
+        <tr><td><strong>Desarrollo de talento y capacitación continua</strong></td><td>Formación, alianzas con centros educativos, programas de aprendizaje.</td></tr>
+        <tr><td><strong>Prácticas sostenibles y éticas</strong></td><td>En todo el ciclo de vida del producto; reducir el impacto ambiental y promover el acceso equitativo.</td></tr>
+        <tr><td><strong>Planificación estratégica de la integración</strong></td><td>Evaluar necesidades, objetivos claros y sistemas que integren bien las nuevas tecnologías.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Concepto clave · Zero Trust</span>
+    <p><strong>"Nunca confiar, siempre verificar."</strong> No se confía automáticamente en <strong>ningún</strong> usuario ni dispositivo, ni de dentro ni de fuera de la red: todos se verifican antes de acceder.</p>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">¿Cuál de las siguientes afirmaciones describe mejor el enfoque Zero Trust en la ciberseguridad?</p>
+      <div class="quiz-opts">
+        <button type="button">Confía en todos los dispositivos dentro de la red corporativa, pero verifica la identidad de los dispositivos fuera de ella.</button>
+        <button type="button">No requiere verificación de identidad para usuarios dentro de la red corporativa, pero sí para aquellos que acceden desde el exterior.</button>
+        <button type="button" data-ok>No confía automáticamente en ningún usuario o dispositivo, ya sea dentro o fuera de la red corporativa, sin verificar primero su identidad y autorización.</button>
+        <button type="button">Solo aplica políticas estrictas a dispositivos desconocidos o nuevos, permitiendo acceso total a los previamente autorizados.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>La tercera.</strong> Zero Trust asume que las amenazas pueden venir de dentro o de fuera, así que verifica siempre a todos.</p>
+    </div>
+  </div>
+
+  <h2 id="t2-errores">Errores comunes del tema</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th class="bad">❌ Error</th><th class="good">✅ Corrección</th></tr></thead>
+      <tbody>
+        <tr><td>Las THD solo sirven para automatizar tareas.</td><td>Cambian la estrategia, la innovación, la relación con el cliente y la competitividad.</td></tr>
+        <tr><td>Las THD son cosa del sector tecnológico.</td><td>Se aplican en todos: agricultura, salud, manufactura, moda, finanzas…</td></tr>
+        <tr><td>Blockchain = criptomonedas.</td><td>Nació con Bitcoin, pero sirve para trazabilidad, salud, identidad, contratos inteligentes…</td></tr>
+        <tr><td>En blockchain se pueden corregir los datos si hay un error.</td><td>Es <strong>inmutable</strong>: lo registrado no se modifica ni se borra.</td></tr>
+        <tr><td>IA y Machine Learning son lo mismo.</td><td>El ML es una <strong>parte</strong> de la IA: la que aprende de los datos.</td></tr>
+        <tr><td>Spark es una base de datos / una herramienta de gráficos / un servicio cloud.</td><td>Es una plataforma de <strong>procesamiento distribuido en memoria</strong>, más rápida que Hadoop MapReduce.</td></tr>
+        <tr><td>Las 5 V son volumen, velocidad, variedad, <strong>visualización</strong> y valor.</td><td>La cuarta es <strong>veracidad</strong> (fiabilidad de los datos).</td></tr>
+        <tr><td>Un informe empieza recogiendo datos.</td><td>Empieza <strong>definiendo objetivos</strong>.</td></tr>
+        <tr><td>Zero Trust confía en lo que está dentro de la red.</td><td>No confía en <strong>nadie</strong> por defecto, esté dentro o fuera.</td></tr>
+        <tr><td>Las THD siempre son buenas para el medio ambiente.</td><td>También tienen impacto negativo: consumo de los centros de datos, residuos electrónicos, brecha digital.</td></tr>
+        <tr><td>SaaS = seguridad como servicio.</td><td>SaaS es <strong>Software</strong> as a Service; la seguridad como servicio es <strong>SECaaS</strong>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+
+<!-- Añadir aquí: Tema 3 (data-num="3"), ejercicios (E0, E1…) y anexos (A, B…) -->
+
+<!-- =====================================================
+     TAREAS
+     ===================================================== -->
+<article class="tema" id="tarea-1" data-num="T1" data-title="Tarea para DASP01.">
+  <p class="tema-label">Tarea</p>
+  <h1>Tarea para DASP01.</h1>
+
+  <h2 id="tarea-1-1-descripcion-de-la-tarea">1.- Descripción de la tarea</h2>
+  <p>En BK Systems, Juan (CEO) reúne a Laro (IT) y Vindio (OT) para evaluar cómo la digitalización está afectando a las operaciones y a la estructura organizativa, y asegurar que la integración de IT y OT está optimizada.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Apartado</th><th>Qué hay que hacer</th><th>Puntos</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Apartado 1</strong><br>Conceptos y relación con la organización</td>
+          <td>
+            <ul class="pts">
+              <li>Definir el concepto de <strong>digitalización</strong> y explicar su importancia en el contexto empresarial actual.</li>
+              <li>Describir cómo la tecnología digital puede <strong>transformar la estructura organizativa</strong> de una empresa, con un <strong>ejemplo concreto</strong>.</li>
+              <li>Establecer las <strong>diferencias y similitudes</strong> entre los entornos <strong>IT y OT</strong>.</li>
+            </ul>
+          </td>
+          <td>2 + 2 + 1</td>
+        </tr>
+        <tr>
+          <td><strong>Apartado 2</strong><br>Aplicaciones prácticas y análisis de ventajas</td>
+          <td>
+            <ul class="pts">
+              <li>Identificar los <strong>departamentos típicos</strong> que pueden constituir entornos IT y seleccionar las <strong>tecnologías de digitalización</strong> adecuadas para la <strong>planta</strong> y el <strong>negocio</strong>.</li>
+              <li>Analizar la importancia de la <strong>conexión entre IT y OT</strong> y describir las <strong>ventajas</strong> de digitalizar una empresa industrial <strong>de extremo a extremo</strong>.</li>
+            </ul>
+          </td>
+          <td>2,5 + 2,5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="pts">
+    <li>Todas las respuestas tienen que ser <strong>motivadas</strong> (razonadas); se valora la precisión y la claridad.</li>
+    <li>Se resta <strong>0,1 puntos</strong> por cada falta de ortografía o expresión incorrecta.</li>
+    <li>⚠️ Los apartados que no tengan <strong>de fondo el aula virtual con tu usuario y tu foto de perfil</strong> no se corrigen.</li>
+    <li><strong>Nombre del archivo:</strong> <code>Apellido1_Apellido2_Nombre_DASP_Tarea01</code> → <code>Barroso_Alvarez_Alicia_DASP_Tarea01</code>.</li>
+  </ul>
+  <div class="key">
+    <span class="key-title">Estado en el aula</span>
+    <p>El plazo terminó y la entrega "Entrega UT1" ya no deja subir archivos. En el aula está publicada la solución del profesor (<strong>DASP SolucionTarea01</strong>): te sirve para repasar el tema 1.</p>
+  </div>
+</article>
+
+<article class="tema" id="tarea-2" data-num="T2" data-title="Tarea para DASP02.">
+  <p class="tema-label">Tarea</p>
+  <h1>Tarea para DASP02.</h1>
+
+  <h2 id="tarea-2-1-descripcion-de-la-tarea">1.- Descripción de la tarea</h2>
+  <p>Mismo caso de BK Systems, ahora con las tecnologías habilitadoras digitales (tema 2).</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Apartado</th><th>Qué hay que hacer</th><th>Puntos</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Apartado 1</strong><br>Análisis y aplicación de THD</td>
+          <td>
+            <ul class="pts">
+              <li>Identificar y describir brevemente <strong>cinco THD clave</strong> y su aplicación en la industria. <em>(1 p.)</em></li>
+              <li>Explicar cómo las THD impulsan el <strong>desarrollo de nuevos productos y servicios</strong>, con un <strong>ejemplo concreto</strong>. <em>(1 p.)</em></li>
+              <li>Describir la relación entre las THD y una <strong>economía sostenible y eficiente</strong>, con un <strong>ejemplo</strong>. <em>(1 p.)</em></li>
+              <li>Identificar <strong>dos nuevos mercados</strong> surgidos gracias a las THD y describir su impacto. <em>(1 p.)</em></li>
+              <li>Analizar cómo afectan las THD a la parte de <strong>negocio</strong> y a la parte de <strong>planta</strong> de una empresa manufacturera. <em>(0,5 p.)</em></li>
+              <li>Describir <strong>dos mejoras concretas</strong> en los entornos <strong>IT y OT</strong> por implantar THD. <em>(0,5 p.)</em></li>
+            </ul>
+          </td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td><strong>Apartado 2</strong><br>Informe sobre THD en una empresa industrial</td>
+          <td>
+            <p>Informe que relacione las THD con sus características y áreas de aplicación en una <strong>empresa industrial ficticia</strong>. Debe incluir:</p>
+            <ul class="pts">
+              <li><strong>Introducción</strong>: breve descripción de la empresa y objetivos del informe.</li>
+              <li><strong>Identificación de tecnologías</strong>: al menos <strong>cinco THD</strong> relevantes para la empresa.</li>
+              <li><strong>Aplicaciones y beneficios</strong>: cómo se aplica cada una y qué aporta.</li>
+              <li><strong>Impacto en IT y OT</strong>: cómo mejoran ambos entornos.</li>
+              <li><strong>Conclusiones</strong>: resumen y recomendaciones para futuras implantaciones.</li>
+            </ul>
+          </td>
+          <td>5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tarea-2-2-detalles-de-entrega">2.- Detalles de entrega</h2>
+  <ul class="pts">
+    <li><strong>Fecha límite:</strong> 4 de diciembre de 2026 (actividad "Entrega UT2" del aula virtual).</li>
+    <li><strong>Nombre del archivo:</strong> <code>Apellido1_Apellido2_Nombre_DASP_Tarea02</code> → <code>Barroso_Alvarez_Alicia_DASP_Tarea02</code>.</li>
+    <li>Todas las respuestas tienen que ser <strong>motivadas</strong>; se valora la precisión y la claridad.</li>
+    <li>Se resta <strong>0,1 puntos</strong> por cada falta de ortografía o expresión incorrecta.</li>
+    <li>⚠️ Los apartados que no tengan <strong>de fondo el aula virtual con tu usuario y tu foto de perfil</strong> no se corrigen.</li>
+    <li>Antes de hacerla, el aula recomienda hacer el <strong>examen online de la unidad</strong> (DASP02 Examen).</li>
+  </ul>
+
+  <h2 id="tarea-2-3-resultado">3.- Resultado</h2>
+  <p>Escribe tus respuestas en cada recuadro: se guardan solas. Al final de cada apartado puedes añadir la <strong>captura del aula virtual con tu foto de perfil</strong>, que la rúbrica exige; sale en el PDF debajo de ese apartado. Cuando termines, descarga el PDF (<code>Barroso_Alvarez_Alicia_DASP_Tarea02.pdf</code>).</p>
+  <div class="key">
+    <span class="key-title">Pista: la captura</span>
+    <p>Abre el aula virtual con tu foto de perfil visible y pon encima el documento o la respuesta. En el iPad: botón de encendido + subir volumen, y luego "Añadir captura" → Fototeca. Las capturas se guardan solo en ese dispositivo (no se sincronizan), así que añádelas en el mismo dispositivo desde el que descargues el PDF.</p>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista: ideas para la empresa ficticia</span>
+    <p>Puedes reutilizar los casos del tema: sensores IoT y mantenimiento predictivo (Merch Innovations), Big Data + IA para prever la demanda, cloud para escalar, ciberseguridad con cifrado y Zero Trust, blockchain para la trazabilidad de las materias primas. Para el impacto IT/OT usa la tabla del apartado 4.2.</p>
+  </div>
+  <div class="ej-actions"><button type="button" class="tarea-pdf">⬇ Descargar PDF</button><span class="tarea-pdf-msg"></span></div>
+  <div class="tarea-doc" id="tarea2-doc"></div>
+</article>
+
+
+<!-- Añadir aquí: tareas siguientes (T3…) -->
 </main>
 </div>
 <script src="../data/guardado.js"></script>
@@ -434,10 +1204,13 @@ pre code{background:none;padding:0;font-size:inherit}
       const a=document.createElement('a');
       a.href='#'+h.id; a.textContent=h.textContent;
       if(h.tagName==='H3') a.className='l2';
+      let el=h.nextElementSibling, hasQuiz=false;
+      while(el && !/^H[23]$/.test(el.tagName)){ if(el.classList.contains('quiz')) hasQuiz=true; el=el.nextElementSibling; }
+      if(hasQuiz){ const m=document.createElement('span'); m.className='q-mark'; m.textContent='✎'; m.title='Tiene autoevaluación'; a.appendChild(m); }
       a.addEventListener('click',()=>body.classList.remove('menu-open'));
       sub.appendChild(a);
     });
-    btn.addEventListener('click',()=>show(t.id,true));
+    btn.addEventListener('click',()=>{ if(btn.getAttribute('aria-current')==='true'){ sub.hidden=!sub.hidden; return; } show(t.id,true); });
     li.append(btn,sub); return li;
   }
 
@@ -471,10 +1244,27 @@ pre code{background:none;padding:0;font-size:inherit}
       b.setAttribute('aria-current',on?'true':'false');
       b.nextElementSibling.hidden=!on;
     });
-    if(scroll) window.scrollTo(0,0);
+    temaActual=id;
+    if(scroll){ window.scrollTo(0,0); guardaPos(); }
   }
-  const fromHash=location.hash && document.querySelector(location.hash);
-  show(fromHash ? fromHash.closest('.tema').id : temas[0].id,false);
+  // Al recargar, volver al mismo tema y a la misma altura (salvo que se llegue con un enlace #apartado distinto)
+  var POS_KEY='daw-pos-'+location.pathname.split('/').pop(), temaActual=null;
+  function guardaPos(){ try{ if(temaActual) localStorage.setItem(POS_KEY,JSON.stringify({id:temaActual,y:Math.round(window.scrollY),hash:location.hash})); }catch(e){} }
+  let fromHash=null;
+  try{ fromHash=location.hash && document.querySelector(location.hash); }catch(e){}
+  let pos=null; try{ pos=JSON.parse(localStorage.getItem(POS_KEY)||'null'); }catch(e){}
+  if(pos && pos.id && document.getElementById(pos.id) && (!location.hash || location.hash===pos.hash)){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    show(pos.id,false);
+    let tocado=false; const marca=()=>{ tocado=true; };
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,marca,{once:true,passive:true}));
+    const ir=()=>{ if(!tocado) window.scrollTo(0,pos.y); };
+    ir(); requestAnimationFrame(ir); window.addEventListener('load',ir); setTimeout(ir,300); setTimeout(ir,900);
+  } else show(fromHash && fromHash.closest('.tema') ? fromHash.closest('.tema').id : temas[0].id,false);
+  let tPos=null;
+  window.addEventListener('scroll',()=>{ clearTimeout(tPos); tPos=setTimeout(guardaPos,200); },{passive:true});
+  window.addEventListener('pagehide',guardaPos);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) guardaPos(); });
 
   // Resaltar apartado visible
   const links=()=>[...list.querySelectorAll('.sub a')];
@@ -488,6 +1278,306 @@ pre code{background:none;padding:0;font-size:inherit}
   toggle.addEventListener('click',()=>{
     const open=body.classList.toggle('menu-open');
     toggle.setAttribute('aria-expanded',open);
+  });
+
+  /* Autoevaluación */
+  document.querySelectorAll('.quiz-item').forEach(it=>{
+    const btns=[...it.querySelectorAll('.quiz-opts button')];
+    const clear=()=>{ btns.forEach(x=>x.classList.remove('ok','ko')); it.classList.remove('done'); };
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      if(b.classList.contains('ok')||b.classList.contains('ko')){ clear(); return; }
+      clear();
+      if(b.hasAttribute('data-ok')){ b.classList.add('ok'); it.classList.add('done'); }
+      else b.classList.add('ko');
+    }));
+    const sol=it.querySelector('.quiz-sol');
+    if(sol){
+      const reset=document.createElement('button');
+      reset.type='button'; reset.className='quiz-sol'; reset.textContent='Reiniciar';
+      reset.style.marginLeft='.9rem';
+      reset.addEventListener('click',clear);
+      sol.after(reset);
+      sol.addEventListener('click',()=>{
+        it.classList.add('done');
+        const ok=it.querySelector('.quiz-opts [data-ok]'); if(ok) ok.classList.add('ok');
+      });
+    }
+  });
+})();
+</script>
+<script id="dasp-tarea2-js">
+/* ===== Tarea DASP02: documento rellenable (se guarda solo), capturas por apartado y PDF ===== */
+(function(){
+  const T={
+    title:'Tarea DASP02 – Tecnologías habilitadoras digitales',
+    meta:'Digitalización aplicada a los sectores productivos (DASP) · Curso 2026/27 · Alicia Barroso Álvarez',
+    secs:[
+      {t:'Apartado 1. Análisis y aplicación de THD', cap:true, items:[
+        {k:'1.1', q:'Identifica y describe brevemente cinco tecnologías habilitadoras digitales clave y su aplicación en la industria.',
+         tabla:{cols:['Nº','Tecnología','Descripción breve','Aplicación en la industria'], rows:['1','2','3','4','5'], w0:0.07}},
+        {k:'1.2', q:'Explica cómo las tecnologías habilitadoras digitales pueden impulsar el desarrollo de nuevos productos y servicios en una empresa. Proporciona un ejemplo concreto.'},
+        {k:'1.3', q:'Describe la relación entre las tecnologías habilitadoras digitales y una economía sostenible y eficiente. Proporciona un ejemplo.'},
+        {k:'1.4', q:'Identifica dos nuevos mercados que han surgido gracias a las tecnologías habilitadoras digitales y describe brevemente su impacto.'},
+        {k:'1.5', q:'Analiza cómo la implementación de THD afecta tanto a la parte de negocio como a la parte de planta de una empresa manufacturera.'},
+        {k:'1.6', q:'Describe dos mejoras específicas en los entornos IT y OT debido a la implantación de tecnologías habilitadoras digitales.'}
+      ]},
+      {t:'Apartado 2. Informe sobre THD en una empresa industrial', cap:true, items:[
+        {k:'2.1', q:'Introducción: breve descripción de la empresa y objetivos del informe.'},
+        {k:'2.2', q:'Identificación de tecnologías: descripción de al menos cinco THD relevantes para la empresa.',
+         tabla:{cols:['Nº','Tecnología','Características','Área de aplicación en la empresa'], rows:['1','2','3','4','5'], w0:0.07}},
+        {k:'2.3', q:'Aplicaciones y beneficios: cómo se aplica cada tecnología en la empresa y beneficios obtenidos.'},
+        {k:'2.4', q:'Impacto en IT y OT: análisis de cómo estas tecnologías mejoran los entornos IT y OT.'},
+        {k:'2.5', q:'Conclusiones: resumen de los hallazgos y recomendaciones para futuras implementaciones.'}
+      ]}
+    ]
+  };
+  const BOX='tarea2-doc', LS='dasp-tarea2-v1', LSH='dasp-tarea2-v1-historial', LSI='dasp-tarea2-v1-captura-', DBK='dasp-tarea2-v1', PDF='Barroso_Alvarez_Alicia_DASP_Tarea02.pdf';
+  const box=document.getElementById(BOX); if(!box) return;
+  const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  box.append(el('p','td-title',T.title), el('p','td-meta',T.meta));
+
+  // Guardado: cada recuadro guarda su texto y su hora; al juntar versiones gana, recuadro a recuadro, la más nueva
+  let ans={}, times={}; let docRef=null, saving=Promise.resolve(), timer=null, retry=null;
+  const txtOf=v=>String(v||'').replace(/<[^>]+>/g,'').trim();
+  const hasText=o=>Object.values(o||{}).some(v=>txtOf(v));
+  const readLocal=()=>{ try{ const raw=JSON.parse(localStorage.getItem(LS)||'{}')||{}; return {answers:raw.answers||{},times:raw.times||{}}; }catch(e){ return {answers:{},times:{}}; } };
+  const merge=(A,B)=>{
+    const out={answers:Object.assign({},A.answers),times:Object.assign({},A.times)};
+    Object.keys(B.answers||{}).forEach(k=>{
+      const ta=out.times[k]||0, tb=(B.times||{})[k]||0, va=out.answers[k], vb=B.answers[k];
+      const take = tb>ta || (tb===ta && txtOf(vb).length>txtOf(va).length) || (!txtOf(va) && txtOf(vb) && !(ta>tb));
+      if(take){ out.answers[k]=vb; out.times[k]=tb; }
+    }); return out; };
+  ({answers:ans,times}=readLocal());
+  const val=k=>ans[k]!=null?ans[k]:'';
+  // Rescate desde las copias de seguridad si un recuadro sin hora está vacío
+  try{ const h=JSON.parse(localStorage.getItem(LSH)||'[]'); for(let j=h.length-1;j>=0;j--){ const snap=JSON.parse(h[j].s); Object.keys(snap).forEach(k=>{ if(!(times[k]>0) && txtOf(snap[k]).length>txtOf(ans[k]).length){ ans[k]=snap[k]; } }); } }catch(e){}
+  const state=el('span','td-state');
+  const backup=()=>{ try{ if(!hasText(ans)) return; const h=JSON.parse(localStorage.getItem(LSH)||'[]'); const last=h[h.length-1]; const snap=JSON.stringify(ans);
+    if(!last||last.s!==snap){ h.push({t:Date.now(),s:snap}); while(h.length>50) h.shift(); localStorage.setItem(LSH,JSON.stringify(h)); } }catch(e){} };
+  const saveLocal=()=>{ ({answers:ans,times}=merge(merge({answers:ans,times},readLocal()),{answers:ans,times})); try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){} };
+  const pushRemote=(tries=0)=>{
+    if(!docRef){ state.textContent='✅ Guardado en este navegador'; return; }
+    saving=saving.then(async()=>{
+      const snap=await docRef.get(); const r=snap.exists?snap.data():null;
+      const remote=r?{answers:r.answers||{},times:r.times||{}}:{answers:{},times:{}};
+      const m=merge({answers:ans,times},remote); ans=m.answers; times=m.times;
+      await docRef.set({answers:Object.assign({},ans),times:Object.assign({},times)});
+      try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){}
+      fillAll(); state.textContent='✅ Guardado en tu cuenta';
+    }).catch(()=>{
+      state.textContent='⚠️ Reintentando guardar en tu cuenta…';
+      clearTimeout(retry); if(tries<8) retry=setTimeout(()=>pushRemote(tries+1),3000*(tries+1)); else state.textContent='⚠️ No se pudo guardar en tu cuenta (está en este navegador)';
+    });
+  };
+  const persist=k=>{ if(k!=null) times[k]=Date.now(); saveLocal(); state.textContent='Guardando…'; clearTimeout(timer); timer=setTimeout(()=>{ backup(); pushRemote(); },800); };
+  window.addEventListener('storage',ev=>{ if(ev.key!==LS) return; const m=merge({answers:ans,times},readLocal()); ans=m.answers; times=m.times; fillAll(); });
+
+  const grow=ta=>{ if(ta.tagName!=='TEXTAREA') return; ta.style.height='auto'; ta.style.height=(ta.scrollHeight+2)+'px'; };
+  const escH=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const toHtml=v=>!v?'':(/<(b|strong|i|em|br|div|p)\b/i.test(v)?v:escH(v).replace(/\n/g,'<br>'));
+  // Limpieza: solo negrita, cursiva y saltos de línea
+  const clean=root=>{
+    const out=document.createElement('div');
+    const walk=(node,into)=>{
+      node.childNodes.forEach(n=>{
+        if(n.nodeType===3){ into.appendChild(document.createTextNode(n.data)); return; }
+        if(n.nodeType!==1) return;
+        const t=n.tagName;
+        if(t==='BR'){ into.appendChild(document.createElement('br')); return; }
+        if(t==='B'||t==='STRONG'||(n.style&&(n.style.fontWeight==='bold'||+n.style.fontWeight>=600))){ const b=document.createElement('b'); walk(n,b); into.appendChild(b); return; }
+        if(t==='I'||t==='EM'){ const i=document.createElement('i'); walk(n,i); into.appendChild(i); return; }
+        if(t==='DIV'||t==='P'){ if(into.lastChild && !(into.lastChild.nodeName==='BR')) into.appendChild(document.createElement('br')); walk(n,into); return; }
+        walk(n,into);
+      });
+    };
+    walk(root,out);
+    return out.innerHTML.replace(/(<br>)+$/,'');
+  };
+
+  // Recuadros: texto con formato (rich) o celdas de tabla (texto simple)
+  const fields=[]; // {k, f}
+  const rich=k=>{
+    const f=document.createElement('div'); f.className='td-input td-rich'; f.contentEditable='true'; f.spellcheck=true; f.dataset.ph='Escribe aquí tu respuesta… (Cmd + B para negrita)';
+    f.innerHTML=toHtml(val(k));
+    f.addEventListener('input',()=>{ ans[k]=clean(f); if(!f.textContent.trim()&&!f.querySelector('br,b,i')) f.innerHTML=''; persist(k); });
+    f.addEventListener('keydown',ev=>{
+      if((ev.metaKey||ev.ctrlKey)&&!ev.shiftKey&&!ev.altKey&&['b','i'].includes(ev.key.toLowerCase())){ ev.preventDefault(); document.execCommand(ev.key.toLowerCase()==='b'?'bold':'italic'); ans[k]=clean(f); persist(k); }
+    });
+    f.addEventListener('paste',ev=>{ ev.preventDefault(); document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain')); });
+    fields.push({k,f}); return f;
+  };
+  const cell=(k,ph)=>{
+    const f=document.createElement('textarea'); f.className='td-input'; f.rows=2; f.placeholder=ph;
+    f.value=val(k);
+    f.addEventListener('input',()=>{ ans[k]=f.value; grow(f); persist(k); });
+    fields.push({k,f}); return f;
+  };
+
+  // Capturas (una por apartado): se reducen y se guardan solo en este dispositivo
+  const caps={};
+  const readCap=i=>{ try{ return JSON.parse(localStorage.getItem(LSI+i)||'null'); }catch(e){ return null; } };
+  const capBox=i=>{
+    const wrap=el('div','td-cap');
+    wrap.append(el('p',null,'📷 Captura del aula virtual con tu foto de perfil (sale en el PDF al final de este apartado; solo se guarda en este dispositivo).'));
+    const img=document.createElement('img'); img.alt='Captura del apartado '+(i+1);
+    const btns=el('div','td-cap-btns'), add=el('button',null,'Añadir captura'), del=el('button',null,'Quitar');
+    add.type='button'; del.type='button';
+    const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.hidden=true;
+    const paint=()=>{ const c=caps[i]; img.hidden=!c; if(c) img.src=c.src; add.textContent=c?'Cambiar captura':'Añadir captura'; del.hidden=!c; };
+    add.addEventListener('click',()=>inp.click());
+    del.addEventListener('click',()=>{ delete caps[i]; try{ localStorage.removeItem(LSI+i); }catch(e){} paint(); });
+    inp.addEventListener('change',()=>{
+      const file=inp.files&&inp.files[0]; inp.value=''; if(!file) return;
+      const fr=new FileReader();
+      fr.onload=()=>{ const im=new Image(); im.onload=()=>{
+        const MAX=1600, s=Math.min(1,MAX/Math.max(im.width,im.height)), w=Math.round(im.width*s), h=Math.round(im.height*s);
+        const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0,w,h);
+        caps[i]={src:cv.toDataURL('image/jpeg',0.82),w,h};
+        try{ localStorage.setItem(LSI+i,JSON.stringify(caps[i])); }catch(e){ msg.textContent='⚠️ La captura no cabe en el almacenamiento del navegador; saldrá en el PDF solo mientras no recargues.'; }
+        paint(); }; im.src=fr.result; };
+      fr.readAsDataURL(file);
+    });
+    caps[i]=readCap(i)||undefined; if(!caps[i]) delete caps[i];
+    btns.append(add,del); wrap.append(img,btns,inp); paint(); return wrap;
+  };
+
+  T.secs.forEach((s,si)=>{
+    box.append(el('p','td-sec',s.t));
+    s.items.forEach(it=>{
+      box.append(el('p','td-q',it.k+'. '+it.q));
+      if(it.tabla){
+        const wrap=el('div','td-tbl'), tb=document.createElement('table'), hr=document.createElement('tr');
+        it.tabla.cols.forEach(c=>hr.append(el('th',null,c))); const th=document.createElement('thead'); th.append(hr); tb.append(th);
+        const bd=document.createElement('tbody');
+        it.tabla.rows.forEach((r,ri)=>{ const tr=document.createElement('tr'); const h=el('th',null,r); h.scope='row'; tr.append(h);
+          it.tabla.cols.slice(1).forEach((c,ci)=>{ const td=document.createElement('td'); td.append(cell(it.k+'|'+ri+'|'+ci,c+'…')); tr.append(td); });
+          bd.append(tr); });
+        tb.append(bd); wrap.append(tb); box.append(wrap);
+      } else box.append(rich(it.k));
+    });
+    if(s.cap) box.append(capBox(si));
+  });
+
+  // Guardado a prueba de fallos: cada segundo (y al salir de un recuadro, cambiar de pestaña o cerrar) guarda si algo ha cambiado
+  const valOf=({f})=>f.tagName==='TEXTAREA'?f.value:clean(f);
+  const sweep=()=>{ let changed=false; fields.forEach(x=>{ const v=valOf(x); if((ans[x.k]!=null?ans[x.k]:x.base)!==v){ ans[x.k]=v; times[x.k]=Date.now(); changed=true; } }); if(changed) persist(); };
+  fields.forEach(x=>{ x.base=valOf(x); });
+  setInterval(sweep,1000);
+  fields.forEach(({f})=>{ ['keyup','blur','paste','cut','drop'].forEach(ev=>f.addEventListener(ev,()=>setTimeout(sweep,0))); });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ sweep(); clearTimeout(timer); backup(); pushRemote(); } });
+  window.addEventListener('pagehide',()=>{ sweep(); try{ localStorage.setItem(LS,JSON.stringify({answers:ans,times})); }catch(e){} });
+  const growAll=()=>fields.forEach(({f})=>grow(f));
+  const fillAll=()=>fields.forEach(x=>{ const {k,f}=x; if(document.activeElement===f) return; if(f.tagName==='TEXTAREA'){ f.value=val(k); grow(f); } else f.innerHTML=toHtml(val(k)); if(ans[k]==null) x.base=valOf(x); });
+  requestAnimationFrame(growAll);
+  document.querySelectorAll('.tema-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(growAll,50)));
+  window.addEventListener('hashchange',()=>setTimeout(growAll,50));
+  window.addEventListener('resize',()=>setTimeout(growAll,50));
+  const useCap=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  Promise.all([useCap('db'),useCap('user')]).then(async([d,u])=>{
+    if(!d||!u) return; const id=await u.id().catch(()=>null); if(!id) return;
+    docRef=d.doc('data/users/'+id+'/'+DBK);
+    backup(); pushRemote();
+  });
+
+  // PDF
+  const art=box.closest('article'), btn=art.querySelector('.tarea-pdf'), msg=art.querySelector('.tarea-pdf-msg');
+  btn.parentElement.appendChild(state);
+  const dlP=((window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null)).then(d=>d||{save:async({filename,data})=>{ const u=URL.createObjectURL(data), a=document.createElement('a'); a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }});
+  const loadPdf=()=>new Promise((ok,ko)=>{ if(window.jspdf) return ok(window.jspdf); const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload=()=>ok(window.jspdf); sc.onerror=ko; document.head.appendChild(sc); });
+  btn.addEventListener('click',async()=>{
+    sweep();
+    const dl=await dlP;
+    msg.textContent='Preparando el PDF…';
+    try{
+      const {jsPDF}=await loadPdf();
+      const doc=new jsPDF({unit:'mm',format:'a4'}); const W=210, M=20, CW=W-2*M; let y=M;
+      const need=h=>{ if(y+h>297-M){ doc.addPage(); y=M; } };
+      let IND=0, BAR=false; const ACOL=[30,60,110], BCOL=[63,71,82], SCOL=[63,71,82];
+      const bar=lh=>{ if(!BAR) return; doc.setFillColor(...BCOL); doc.rect(M+1.5,y,0.9,lh,'F'); };
+      const write=(txt,font,style,size,gap,color)=>{
+        doc.setFont(font,style); doc.setFontSize(size);
+        const lines=doc.splitTextToSize(txt,CW-IND); const lh=size*0.42;
+        lines.forEach(l=>{ need(lh); bar(lh); doc.setTextColor(...(color||[26,26,26])); doc.text(l,M+IND,y+lh*0.8); y+=lh; }); y+=gap;
+      };
+      const richParas=node=>{
+        const paras=[[]]; const walk=(n,b,it)=>{ n.childNodes.forEach(c=>{
+          if(c.nodeType===3){ paras[paras.length-1].push({t:c.data,b,i:it}); return; }
+          if(c.nodeType!==1) return;
+          if(c.tagName==='BR'){ paras.push([]); return; }
+          const isB=b||c.tagName==='B'||c.tagName==='STRONG', isI=it||c.tagName==='I'||c.tagName==='EM';
+          if(c.tagName==='DIV'||c.tagName==='P'){ if(paras[paras.length-1].length) paras.push([]); walk(c,isB,isI); paras.push([]); return; }
+          walk(c,isB,isI); }); };
+        walk(node,false,false); return paras;
+      };
+      const writeRich=(paras,size)=>{
+        const lh=size*0.42; doc.setFontSize(size);
+        const fontOf=r=>r.b&&r.i?'bolditalic':r.b?'bold':r.i?'italic':'normal';
+        paras.forEach(runs=>{
+          const words=[]; runs.forEach(r=>r.t.split(/(\s+)/).forEach(w=>{ if(w) words.push({t:w,st:fontOf(r)}); }));
+          let line=[], lw=0;
+          const flush=()=>{ while(line.length&&/^\s+$/.test(line[line.length-1].t)) line.pop(); need(lh); bar(lh); doc.setTextColor(...ACOL); let x=M+IND; line.forEach(w=>{ doc.setFont('helvetica',w.st); doc.text(w.t,x,y+lh*0.8); x+=doc.getTextWidth(w.t); }); y+=lh; line=[]; lw=0; };
+          if(!words.length){ need(lh); bar(lh); y+=lh; return; }
+          words.forEach(w=>{ doc.setFont('helvetica',w.st); const ww=doc.getTextWidth(w.t);
+            if(/^\s+$/.test(w.t)){ if(line.length){ line.push(w); lw+=ww; } return; }
+            if(lw+ww>CW-IND && line.length) flush();
+            line.push(w); lw+=ww; });
+          if(line.length) flush();
+        });
+      };
+      const writeTable=it=>{
+        const size=9.5, lh=size*0.42, pad=1.8, cols=it.tabla.cols.length, w0=it.tabla.w0||0.24;
+        const cw=[CW*w0].concat(Array(cols-1).fill(CW*(1-w0)/(cols-1)));
+        const row=(cells,head)=>{
+          doc.setFontSize(size);
+          const lines=cells.map((c,ci)=>{ doc.setFont('helvetica',(head||ci===0)?'bold':'normal'); return doc.splitTextToSize(c||'',cw[ci]-2*pad); });
+          const h=Math.max(...lines.map(l=>l.length),1)*lh+2*pad;
+          need(h);
+          let x=M;
+          lines.forEach((ls,ci)=>{
+            if(head){ doc.setFillColor(233,234,236); doc.rect(x,y,cw[ci],h,'F'); }
+            else if(ci===0){ doc.setFillColor(244,244,245); doc.rect(x,y,cw[ci],h,'F'); }
+            doc.setDrawColor(200,200,200); doc.setLineWidth(0.2); doc.rect(x,y,cw[ci],h);
+            doc.setFont('helvetica',(head||ci===0)?'bold':'normal');
+            doc.setTextColor(...((head||ci===0)?[26,26,26]:ACOL));
+            ls.forEach((l,li)=>doc.text(l,x+pad,y+pad+lh*(li+0.8)));
+            x+=cw[ci];
+          });
+          y+=h;
+        };
+        row(it.tabla.cols,true);
+        it.tabla.rows.forEach((r,ri)=>row([r].concat(it.tabla.cols.slice(1).map((c,ci)=>val(it.k+'|'+ri+'|'+ci).trim())),false));
+        y+=4;
+      };
+      const writeCap=c=>{
+        const maxH=297-2*M; let w=CW, h=c.h*w/c.w; if(h>maxH){ h=maxH; w=c.w*h/c.h; }
+        need(h+4); y+=2; doc.addImage(c.src,'JPEG',M+(CW-w)/2,y,w,h); doc.setDrawColor(200,200,200); doc.setLineWidth(0.2); doc.rect(M+(CW-w)/2,y,w,h); y+=h+4;
+      };
+      write(T.title,'helvetica','bold',16,2);
+      write(T.meta,'helvetica','normal',10,3,[85,85,85]);
+      doc.setDrawColor(26,26,26); doc.setLineWidth(0.5); doc.line(M,y,W-M,y); y+=6;
+      const byK={}; fields.forEach(x=>{ byK[x.k]=x.f; });
+      T.secs.forEach((s,si)=>{
+        need(20); y+=4; write(s.t,'helvetica','bold',13,2,SCOL);
+        s.items.forEach(it=>{
+          need(14); y+=2; write(it.k+'. '+it.q,'helvetica','bold',11,2.5);
+          if(it.tabla){ writeTable(it); return; }
+          IND=6; BAR=true; y+=1;
+          const paras=richParas(byK[it.k]);
+          if(!paras.some(p=>p.some(r=>r.t.trim()))) write('Respuesta pendiente.','helvetica','italic',10.5,3,[150,150,150]);
+          else { writeRich(paras,10.5); y+=3; }
+          IND=0; BAR=false;
+        });
+        if(s.cap && caps[si]) writeCap(caps[si]);
+      });
+      const pages=doc.getNumberOfPages();
+      if(pages>1){ for(let n=1;n<=pages;n++){ doc.setPage(n); doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(120,120,120); doc.text('Página '+n+' de '+pages,W/2,297-10,{align:'center'}); } }
+      await dl.save({filename:PDF,data:doc.output('blob')});
+      msg.textContent='✅ PDF descargado';
+    }catch(e){
+      if(e&&e.code==='declined'){ msg.textContent=''; return; }
+      msg.textContent='No se pudo generar el PDF'+(e&&e.code?' ('+e.code+')':'')+'. Recarga e inténtalo de nuevo.';
+    }
   });
 })();
 </script>
@@ -937,6 +2027,38 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 })();
 </script>
 <!-- daw-menu:fin -->
+<!-- daw-volver:inicio · Pestaña «⌂ Inicio» fija en la esquina superior izquierda (app DAW) -->
+<style id="daw-volver-css">
+aside .back-home{display:none!important}
+.daw-casa{position:fixed;top:0;left:0;z-index:60;display:inline-flex;align-items:center;gap:.5rem;
+  padding:calc(.55rem + env(safe-area-inset-top,0px)) 1.1rem .6rem calc(.75rem + env(safe-area-inset-left,0px));
+  border-radius:0 0 18px 0;background:var(--side);color:var(--side-strong,var(--side-ink));text-decoration:none;
+  font-family:inherit;font-size:.92rem;font-weight:700;line-height:1;letter-spacing:.01em;
+  box-shadow:0 2px 0 rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent;transition:padding .18s,box-shadow .18s}
+.daw-casa .ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:color-mix(in srgb,var(--side-strong,var(--side-ink)) 12%,transparent)}
+.daw-casa .ico svg{width:1.05rem;height:1.05rem}
+.daw-casa .fl{display:inline-block;transition:transform .18s;opacity:.7}
+.daw-casa:hover{padding-right:1.35rem;box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.22)}
+.daw-casa:hover .fl{transform:translateX(-4px);opacity:1}
+.daw-casa:active{filter:brightness(.95)}
+aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
+.menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+@media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
+@media print{ .daw-casa{display:none} }
+</style>
+<script id="daw-volver-js">
+(function(){
+  var orig=document.querySelector('aside .back-home');
+  var a=document.createElement('a');
+  a.className='daw-casa'; a.href=orig?orig.getAttribute('href'):'../index.html';
+  a.title='Volver al inicio'; a.setAttribute('aria-label','Volver al inicio');
+  a.innerHTML='<span class="fl" aria-hidden="true">←</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5V14h4v5.5h4.5V10"/></svg></span>Inicio';
+  document.body.appendChild(a);
+})();
+</script>
+<!-- daw-volver:fin -->
 <!-- daw-claude:inicio · Botón "Preguntar a Claude" (app DAW) -->
 <style id="daw-claude-css">
 .daw-ask-fila{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}
@@ -1022,6 +2144,44 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 .hl-tip{border-radius:12px!important;box-shadow:0 8px 24px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-sub{background:#4a3c00!important;color:#fff3bf!important}
   :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-nota{background:#14401f!important;color:#d3f9d8!important} }
+/* ===== Barra flotante en bolas: Subrayar grande, Claude y Nota pequeñas (solo icono; el nombre sale al pasar por encima) ===== */
+.hl-bar{align-items:center!important;gap:.5rem!important}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:relative;width:2.1rem;height:2.1rem!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;
+  border:2px solid transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;overflow:visible}
+.hl-bar > button.dk-sub{width:3.6rem;height:3.6rem!important}
+.hl-bar .dk-ico{width:100%;height:100%;border-radius:50%}
+.hl-bar .dk-ico svg{width:.95rem;height:.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.55rem;height:1.55rem}
+.hl-bar .dk-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after,.hl-bar button.dk-sub::after{content:attr(data-atajo)!important;display:block!important;
+  position:absolute;left:-.35rem;bottom:-.25rem;margin:0!important;padding:.05rem .3rem!important;border-radius:999px!important;font:700 .6rem/1.3 system-ui,sans-serif!important;
+  background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
+.hl-bar button.dk-sub::after{font-size:.68rem!important}
+/* Sin mensajes de ayuda ni «Quitar todos»: solo las bolas (cada subrayado se quita pulsándolo) */
+.hl-bar .hl-tip,.hl-bar .hl-clear{display:none!important}
+.hl-bar > button.dk-claude:hover,.hl-bar > button.dk-nota:hover,.hl-bar > button.dk-sub:hover{transform:scale(1.08)}
+/* Activado (subrayando o escribiendo nota): anillo de color alrededor de la bola */
+.hl-bar > button[aria-pressed="true"].dk-sub{background:transparent!important;border-color:#fab005!important;box-shadow:0 0 0 4px rgba(250,176,5,.35),0 2px 8px rgba(0,0,0,.18)!important}
+.hl-bar > button[aria-pressed="true"].dk-nota{background:transparent!important;border-color:#2f9e44!important;box-shadow:0 0 0 4px rgba(47,158,68,.3),0 2px 8px rgba(0,0,0,.18)!important}
+/* ===== Barra flotante compacta: cápsula vertical (Claude · Nota · Subrayar ⌘B) ===== */
+.hl-bar{display:flex!important;flex-direction:column;align-items:center;gap:.4rem!important;width:auto;height:auto;padding:.4rem;border-radius:999px;
+  right:calc(.75rem + env(safe-area-inset-right,0px))!important;bottom:calc(.75rem + env(safe-area-inset-bottom,0px))!important;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.92;transition:opacity .15s}
+.hl-bar:hover{opacity:1}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:static!important;width:2.15rem;height:2.15rem!important;box-shadow:none!important;border-width:2px!important}
+.hl-bar > button.dk-sub{order:3;width:2.95rem;height:auto!important;border-radius:999px!important;padding:0 0 .2rem!important;flex-direction:column;background:none!important}
+.hl-bar > button.dk-sub .dk-ico{width:2.95rem;height:2.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.45rem;height:1.45rem}
+.hl-bar .dk-ico svg{width:1.05rem;height:1.05rem}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after{display:none!important}
+.hl-bar button.dk-sub::after{position:static!important;transform:none!important;display:block!important;margin-top:.15rem!important;padding:0!important;border:0!important;
+  box-shadow:none!important;background:none!important;color:var(--muted)!important;font:700 .7rem/1 system-ui,sans-serif!important}
+.hl-bar > button[aria-pressed="true"].dk-sub{border-color:transparent!important;box-shadow:none!important}
+.hl-bar > button[aria-pressed="true"].dk-sub .dk-ico{box-shadow:0 0 0 3px #fab005,0 0 0 6px rgba(250,176,5,.3)}
+.hl-bar > button[aria-pressed="true"].dk-nota{box-shadow:0 0 0 3px rgba(47,158,68,.35)!important}
 </style>
 <script id="daw-claude-js">
 (function(){
@@ -1270,6 +2430,9 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
     var html='<span class="dk-ico" aria-hidden="true">'+SVG[tipo]+'</span><span class="dk-txt">'+txt+'</span>';
     if(b.innerHTML!==html) b.innerHTML=html;
     b.classList.add('dk-'+tipo);
+    var at=tecla(tipo==='sub'?'B':tipo==='nota'?'E':'K');
+    if(b.dataset.atajo!==at) b.dataset.atajo=at;
+    if(b.title!==txt+' · '+at) b.title=txt+' · '+at;
   }
   function pintarBarra(){
     var bar=document.querySelector('.hl-bar'); if(!bar) return;

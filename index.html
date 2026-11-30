@@ -148,10 +148,10 @@
     </div>
     <div class="chips" id="temFiltro"></div>
     <div class="tbl"><table id="temTabla">
-      <thead><tr><th data-col="asig" aria-sort="none"><button type="button" class="th-sort" data-sort="asig">Asignatura<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="tema" aria-sort="none"><button type="button" class="th-sort" data-sort="tema">Tema<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="titulo" aria-sort="none"><button type="button" class="th-sort" data-sort="titulo">Título<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="inicio" aria-sort="none"><button type="button" class="th-sort" data-sort="inicio">Inicio<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="fin" aria-sort="none"><button type="button" class="th-sort" data-sort="fin">Fin tarea<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="nota" aria-sort="none"><button type="button" class="th-sort" data-sort="nota">Nota<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="tarea" aria-sort="none"><button type="button" class="th-sort" data-sort="tarea">Tarea<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="estado" aria-sort="none"><button type="button" class="th-sort" data-sort="estado">Estado<span class="sort-ic" aria-hidden="true">↕</span></button></th><th></th></tr></thead>
+      <thead><tr><th data-col="asig" aria-sort="none"><button type="button" class="th-sort" data-sort="asig">Asignatura<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="tema" aria-sort="none"><button type="button" class="th-sort" data-sort="tema">Tema<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="titulo" aria-sort="none"><button type="button" class="th-sort" data-sort="titulo">Título<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="inicio" aria-sort="none"><button type="button" class="th-sort" data-sort="inicio">Inicio<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="fin" aria-sort="none"><button type="button" class="th-sort" data-sort="fin">Fin tarea<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="nota" aria-sort="none"><button type="button" class="th-sort" data-sort="nota">Nota<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="tarea" aria-sort="none"><button type="button" class="th-sort" data-sort="tarea">Tarea<span class="sort-ic" aria-hidden="true">↕</span></button></th><th data-col="estado" aria-sort="none"><button type="button" class="th-sort" data-sort="estado">Estado<span class="sort-ic" aria-hidden="true">↕</span></button></th></tr></thead>
       <tbody></tbody>
     </table></div>
-    <p class="tem-nota-pie"><span class="tem-sw ok"></span> Hecho <span class="tem-sw pronto"></span> Caduca en 5 días o menos <span class="tem-sw urg"></span> Fuera de plazo · Pincha en una columna para ordenar.</p>
+    <p class="tem-nota-pie"><span class="tem-sw ok"></span> Hecho <span class="tem-sw pronto"></span> Caduca en 5 días o menos <span class="tem-sw urg"></span> Fuera de plazo · Pincha en el <span class="tit-res-ej">título →</span> para abrir el resumen del tema · Pincha en una columna para ordenar.</p>
   </section>
 
 </main>
@@ -160,7 +160,7 @@
   <form id="tarForm" method="dialog">
     <h3 id="tarDlgT">Completar tarea</h3>
     <p class="dlg-sub" id="tarSub"></p>
-    <label class="dlg-chk"><input type="checkbox" name="hecha" checked> He hecho y entregado la tarea</label>
+    <label><span>Tarea</span> <select name="tarea"><option value="hecha" selected>✓ La he hecho y entregado</option><option value="sin">No tiene tarea</option><option value="caducada">Caducada (no la entrego)</option></select></label>
     <label><span>Nota <small>(si ya la sabes)</small></span> <input name="nota" placeholder="p. ej. 8,5" autocomplete="off"></label>
     <label class="dlg-chk"><input type="checkbox" name="terminado" checked> Marcar el tema como terminado</label>
     <div class="dlg-acc">

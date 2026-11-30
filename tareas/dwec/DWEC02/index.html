@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* Hay que usar los tres tipos de bucles de JavaScript, uno distinto para cada número.
+        Tabla de multiplicar del 7.
+        Tabla de sumar del 8.
+        Tabla de dividir del 9. */
+        const tabla7 = 7;
+        const tabla8 = 8;
+        const tabla9 = 9;
+
+        console.log("UT02 - EJERCICIO 1");
+        console.log("Tabla de multiplicar del 7:");
+        for (let i = 1; i <= 10; i++) {
+            console.log(tabla7 + " x " + i + " = " + (tabla7 * i));
+        }
+        console.log("Tabla de sumar del 8:");
+        let i = 1;
+        while (i <= 10) {
+            console.log(tabla8 + " + " + i + " = " + (tabla8 + i));
+            i++;
+        }
+        console.log("Tabla de dividir del 9:");
+        let j = 1;
+        do {    
+            console.log(tabla9 + " / " + j + " = " + (tabla9 / j));
+            j++;
+        } while (j <= 10);
+
+        /* Ejercicio 2  */
+
+        // La aplicación también debe imprimir el resultado de las siguientes operaciones empleando desplazamiento de bits:
+        // 125 / 8 =
+        // 40 x 4 =
+        // 25 / 2 =
+        // 10 x 16 =
+        
+        console.log("UT02 - EJERCICIO 2");
+        console.log(125 + " / 8 = " + (125 >> 3));
+        console.log(40 + " x 4 = " + (40 << 2));
+        console.log(25 + " / 2 = " + (25 >> 1));
+        console.log(10 + " x 16 = " + (10 << 4));
+
+</script>
+</body>
+</html>

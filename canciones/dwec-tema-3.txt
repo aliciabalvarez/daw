@@ -1,0 +1,153 @@
+[Intro]
+Tema tres, JavaScript,
+objetos predefinidos... ¡vamos!
+
+[Chorus]
+Window, window, arriba del todo,
+de window cuelga todo, ese es el modo:
+navigator, el navegador,
+screen, la pantalla, sí señor,
+document, la página HTML,
+location, la URL,
+history, el historial,
+¡window, window, la principal!
+
+[Verse 1]
+Pestaña o ventana, para JS es igual,
+window, self o nada, ella es la principal.
+Open abre una ventana, guárdala en variable,
+y con su variable, close la cierra, ¡muy amable!
+Closed: ¿se cerró? True o false.
+Name es su nombre, self soy yo,
+opener la ventana que me abrió,
+parent es la madre que me creó.
+Frames guarda los marcos en un array,
+y length te cuenta cuántos hay.
+Status, defaultStatus, la barra de estado,
+ya no funcionan, ¡pero en examen, cuidado!
+
+[Verse 2]
+Alert avisa, Aceptar y ya,
+confirm, true o false te dará,
+prompt te pide un dato: el texto o null,
+focus da el foco y blur te lo quita,
+setInterval repite cada tantos milisegundos,
+clearInterval lo para en un segundo.
+
+[Pre-Chorus]
+Propiedades son datos, sin paréntesis van,
+métodos son funciones, paréntesis llevarán.
+
+[Verse 3]
+Location guarda la URL, toda entera en href,
+protocol el protocolo, con dos puntos después,
+hostname es el dominio, port es el puerto,
+host son los dos juntos, ¡eso es cierto!
+Pathname es la ruta, search desde la interrogación,
+hash desde la almohadilla, el ancla en acción.
+Assign carga otra y puedo volver,
+replace la sustituye, ¡no puedo volver!
+Y reload recarga.
+
+[Verse 4]
+Navigator me cuenta con qué navego yo:
+appName, appCodeName, appVersion, ¡vamos!
+CookieEnabled, ¿hay cookies? Platform, el sistema,
+userAgent lo dice todo, ¡ese es el lema!
+JavaEnabled pregunta por Java,
+y hoy dice false, ya no vale nada.
+
+[Verse 5]
+Document es la página, me da sus arrays:
+anchors son las anclas, links los enlaces,
+forms los formularios, images las imágenes.
+Cookie, domain, referrer, de dónde vengo,
+title es el título, URL completa la tengo.
+getElementById, sin ese: uno nada más,
+getElementsByName, getElementsByTagName, ¡plural, muchos más!
+Open abre, write escribe, writeln con salto, y close al final.
+
+[Chorus]
+Window, window, arriba del todo,
+de window cuelga todo, ese es el modo:
+navigator, el navegador,
+screen, la pantalla, sí señor,
+document, la página HTML,
+location, la URL,
+history, el historial,
+¡window, window, la principal!
+
+[Break]
+Y ahora los nativos, cinco, cuéntalos:
+String, Math, Number, Boolean y Date.
+
+[Verse 6]
+String es texto entre comillas, simples o dobles, igual da,
+invertidas, plantilla.
+Barra ene, nueva línea; barra te, tabulador;
+barra barra, barra invertida; barra comilla, ¡por favor!
+Length es su largo, sin paréntesis va,
+y las posiciones desde cero empezarán.
+CharAt el carácter, charCodeAt su código,
+String punto fromCharCode lo vuelve letra, ¡lógico!
+IndexOf la primera, lastIndexOf la final,
+menos uno si no está.
+Search busca, match coincide, replace cambia, concat une,
+split lo parte en array.
+Slice y substring, de inicio a fin, sin el fin,
+substr, desde inicio, cuántos, y ya está.
+ToUpperCase, mayúsculas; toLowerCase, minúsculas.
+
+[Verse 7]
+Math no se crea, nada de new, se usa tal cual:
+PI, E, SQRT2, LN2 y LN10, LOG2E, LOG10E, ¡constantes al final!
+Abs el absoluto, ceil redondea arriba,
+floor redondea abajo, round al más cercano, ¡viva!
+Max y min, pow la potencia, sqrt la raíz,
+random de cero a uno, sin llegar al uno, ¡feliz!
+Para el dado: floor de random por seis, y más uno,
+seno, coseno, tangente, en radianes.
+
+[Verse 8]
+Number: MAX_VALUE es el más alto,
+MIN_VALUE el positivo más pequeño,
+POSITIVE_INFINITY y NEGATIVE_INFINITY,
+toFixed decimales, toPrecision las cifras, sí,
+toExponential, toString con base, y valueOf,
+pero ojo: toFixed te devuelve texto, ¡no número, no!
+Boolean convierte en true o false:
+cero, vacío, null, undefined y NaN, todos false;
+lo demás es true, y el texto "false" también es true,
+Boolean sin new, que con new todo es true.
+Constructor y prototype: Number, Boolean y Date.
+
+[Verse 9]
+New Date de cuatro formas: ahora, sin nada,
+milisegundos desde el uno de enero del setenta,
+una cadena con la fecha, o año, mes y día,
+¡pero el mes empieza en cero, noviembre es el diez!
+GetDate, el día del mes; getDay, el de la semana,
+y el domingo es el cero cada mañana.
+GetMonth de cero a once, súmale uno al mostrar,
+getFullYear el año, getHours, getMinutes, getSeconds, getMilliseconds,
+getTime milisegundos desde el setenta,
+getTimezoneOffset, la diferencia con GMT en minutos,
+getUTC, hora universal, y los set para cambiar.
+
+[Bridge]
+Fallos de examen, repite conmigo:
+length sin paréntesis, Math sin new,
+onclick sin paréntesis, replace no vuelve atrás,
+getMonth más uno, getDay no es el día del mes,
+getElements en plural, y la barra se escapa dos veces.
+
+[Final Chorus]
+Window, window, arriba del todo,
+de window cuelga todo, ese es el modo:
+navigator, screen, document,
+location, history...
+String, Math, Number, Boolean y Date,
+¡tema tres, ya me lo sé!
+
+[Outro]
+Window... arriba del todo.

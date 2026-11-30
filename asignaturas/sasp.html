@@ -1255,7 +1255,7 @@ pre code{background:none;padding:0;font-size:inherit}
       a.addEventListener('click',()=>body.classList.remove('menu-open'));
       sub.appendChild(a);
     });
-    btn.addEventListener('click',()=>show(t.id,true));
+    btn.addEventListener('click',()=>{ if(btn.getAttribute('aria-current')==='true'){ sub.hidden=!sub.hidden; return; } show(t.id,true); });
     li.append(btn,sub); return li;
   }
   const isTarea=t=>t.dataset.num.startsWith('T');
@@ -1275,11 +1275,27 @@ pre code{background:none;padding:0;font-size:inherit}
       b.setAttribute('aria-current',on?'true':'false');
       b.nextElementSibling.hidden=!on;
     });
-    if(scroll) window.scrollTo(0,0);
+    temaActual=id;
+    if(scroll){ window.scrollTo(0,0); guardaPos(); }
   }
+  // Al recargar, volver al mismo tema y a la misma altura (salvo que se llegue con un enlace #apartado distinto)
+  var POS_KEY='daw-pos-'+location.pathname.split('/').pop(), temaActual=null;
+  function guardaPos(){ try{ if(temaActual) localStorage.setItem(POS_KEY,JSON.stringify({id:temaActual,y:Math.round(window.scrollY),hash:location.hash})); }catch(e){} }
   let fromHash=null;
   try{ fromHash=location.hash && document.querySelector(location.hash); }catch(e){}
-  show(fromHash && fromHash.closest('.tema') ? fromHash.closest('.tema').id : temas[0].id,false);
+  let pos=null; try{ pos=JSON.parse(localStorage.getItem(POS_KEY)||'null'); }catch(e){}
+  if(pos && pos.id && document.getElementById(pos.id) && (!location.hash || location.hash===pos.hash)){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    show(pos.id,false);
+    let tocado=false; const marca=()=>{ tocado=true; };
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,marca,{once:true,passive:true}));
+    const ir=()=>{ if(!tocado) window.scrollTo(0,pos.y); };
+    ir(); requestAnimationFrame(ir); window.addEventListener('load',ir); setTimeout(ir,300); setTimeout(ir,900);
+  } else show(fromHash && fromHash.closest('.tema') ? fromHash.closest('.tema').id : temas[0].id,false);
+  let tPos=null;
+  window.addEventListener('scroll',()=>{ clearTimeout(tPos); tPos=setTimeout(guardaPos,200); },{passive:true});
+  window.addEventListener('pagehide',guardaPos);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) guardaPos(); });
 
   const links=()=>[...list.querySelectorAll('.sub a')];
   const obs=new IntersectionObserver(es=>{
@@ -2072,6 +2088,38 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 })();
 </script>
 <!-- daw-menu:fin -->
+<!-- daw-volver:inicio · Pestaña «⌂ Inicio» fija en la esquina superior izquierda (app DAW) -->
+<style id="daw-volver-css">
+aside .back-home{display:none!important}
+.daw-casa{position:fixed;top:0;left:0;z-index:60;display:inline-flex;align-items:center;gap:.5rem;
+  padding:calc(.55rem + env(safe-area-inset-top,0px)) 1.1rem .6rem calc(.75rem + env(safe-area-inset-left,0px));
+  border-radius:0 0 18px 0;background:var(--side);color:var(--side-strong,var(--side-ink));text-decoration:none;
+  font-family:inherit;font-size:.92rem;font-weight:700;line-height:1;letter-spacing:.01em;
+  box-shadow:0 2px 0 rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent;transition:padding .18s,box-shadow .18s}
+.daw-casa .ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:color-mix(in srgb,var(--side-strong,var(--side-ink)) 12%,transparent)}
+.daw-casa .ico svg{width:1.05rem;height:1.05rem}
+.daw-casa .fl{display:inline-block;transition:transform .18s;opacity:.7}
+.daw-casa:hover{padding-right:1.35rem;box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.22)}
+.daw-casa:hover .fl{transform:translateX(-4px);opacity:1}
+.daw-casa:active{filter:brightness(.95)}
+aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
+.menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+@media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
+@media print{ .daw-casa{display:none} }
+</style>
+<script id="daw-volver-js">
+(function(){
+  var orig=document.querySelector('aside .back-home');
+  var a=document.createElement('a');
+  a.className='daw-casa'; a.href=orig?orig.getAttribute('href'):'../index.html';
+  a.title='Volver al inicio'; a.setAttribute('aria-label','Volver al inicio');
+  a.innerHTML='<span class="fl" aria-hidden="true">←</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5V14h4v5.5h4.5V10"/></svg></span>Inicio';
+  document.body.appendChild(a);
+})();
+</script>
+<!-- daw-volver:fin -->
 <!-- daw-claude:inicio · Botón "Preguntar a Claude" (app DAW) -->
 <style id="daw-claude-css">
 .daw-ask-fila{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}
@@ -2157,6 +2205,44 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 .hl-tip{border-radius:12px!important;box-shadow:0 8px 24px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-sub{background:#4a3c00!important;color:#fff3bf!important}
   :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-nota{background:#14401f!important;color:#d3f9d8!important} }
+/* ===== Barra flotante en bolas: Subrayar grande, Claude y Nota pequeñas (solo icono; el nombre sale al pasar por encima) ===== */
+.hl-bar{align-items:center!important;gap:.5rem!important}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:relative;width:2.1rem;height:2.1rem!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;
+  border:2px solid transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;overflow:visible}
+.hl-bar > button.dk-sub{width:3.6rem;height:3.6rem!important}
+.hl-bar .dk-ico{width:100%;height:100%;border-radius:50%}
+.hl-bar .dk-ico svg{width:.95rem;height:.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.55rem;height:1.55rem}
+.hl-bar .dk-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after,.hl-bar button.dk-sub::after{content:attr(data-atajo)!important;display:block!important;
+  position:absolute;left:-.35rem;bottom:-.25rem;margin:0!important;padding:.05rem .3rem!important;border-radius:999px!important;font:700 .6rem/1.3 system-ui,sans-serif!important;
+  background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
+.hl-bar button.dk-sub::after{font-size:.68rem!important}
+/* Sin mensajes de ayuda ni «Quitar todos»: solo las bolas (cada subrayado se quita pulsándolo) */
+.hl-bar .hl-tip,.hl-bar .hl-clear{display:none!important}
+.hl-bar > button.dk-claude:hover,.hl-bar > button.dk-nota:hover,.hl-bar > button.dk-sub:hover{transform:scale(1.08)}
+/* Activado (subrayando o escribiendo nota): anillo de color alrededor de la bola */
+.hl-bar > button[aria-pressed="true"].dk-sub{background:transparent!important;border-color:#fab005!important;box-shadow:0 0 0 4px rgba(250,176,5,.35),0 2px 8px rgba(0,0,0,.18)!important}
+.hl-bar > button[aria-pressed="true"].dk-nota{background:transparent!important;border-color:#2f9e44!important;box-shadow:0 0 0 4px rgba(47,158,68,.3),0 2px 8px rgba(0,0,0,.18)!important}
+/* ===== Barra flotante compacta: cápsula vertical (Claude · Nota · Subrayar ⌘B) ===== */
+.hl-bar{display:flex!important;flex-direction:column;align-items:center;gap:.4rem!important;width:auto;height:auto;padding:.4rem;border-radius:999px;
+  right:calc(.75rem + env(safe-area-inset-right,0px))!important;bottom:calc(.75rem + env(safe-area-inset-bottom,0px))!important;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.92;transition:opacity .15s}
+.hl-bar:hover{opacity:1}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:static!important;width:2.15rem;height:2.15rem!important;box-shadow:none!important;border-width:2px!important}
+.hl-bar > button.dk-sub{order:3;width:2.95rem;height:auto!important;border-radius:999px!important;padding:0 0 .2rem!important;flex-direction:column;background:none!important}
+.hl-bar > button.dk-sub .dk-ico{width:2.95rem;height:2.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.45rem;height:1.45rem}
+.hl-bar .dk-ico svg{width:1.05rem;height:1.05rem}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after{display:none!important}
+.hl-bar button.dk-sub::after{position:static!important;transform:none!important;display:block!important;margin-top:.15rem!important;padding:0!important;border:0!important;
+  box-shadow:none!important;background:none!important;color:var(--muted)!important;font:700 .7rem/1 system-ui,sans-serif!important}
+.hl-bar > button[aria-pressed="true"].dk-sub{border-color:transparent!important;box-shadow:none!important}
+.hl-bar > button[aria-pressed="true"].dk-sub .dk-ico{box-shadow:0 0 0 3px #fab005,0 0 0 6px rgba(250,176,5,.3)}
+.hl-bar > button[aria-pressed="true"].dk-nota{box-shadow:0 0 0 3px rgba(47,158,68,.35)!important}
 </style>
 <script id="daw-claude-js">
 (function(){
@@ -2405,6 +2491,9 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
     var html='<span class="dk-ico" aria-hidden="true">'+SVG[tipo]+'</span><span class="dk-txt">'+txt+'</span>';
     if(b.innerHTML!==html) b.innerHTML=html;
     b.classList.add('dk-'+tipo);
+    var at=tecla(tipo==='sub'?'B':tipo==='nota'?'E':'K');
+    if(b.dataset.atajo!==at) b.dataset.atajo=at;
+    if(b.title!==txt+' · '+at) b.title=txt+' · '+at;
   }
   function pintarBarra(){
     var bar=document.querySelector('.hl-bar'); if(!bar) return;

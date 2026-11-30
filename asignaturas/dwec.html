@@ -174,6 +174,13 @@ body.hl-on mark.hl:hover{outline:1px dashed currentColor;text-decoration:line-th
 .back-home{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 1.1rem;padding:.3rem .65rem;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;color:inherit;background:rgba(0,0,0,.07)}
 .back-home:hover{background:rgba(0,0,0,.13)}
 @media (prefers-color-scheme:dark){.back-home{background:rgba(255,255,255,.1)}}
+/* Código con colores de VS Code (Dark+) */
+pre.vsc{background:#1e1e1e;color:#d4d4d4;border-color:#1e1e1e}
+pre.vsc code{color:inherit;background:none}
+.vsc .c-com{color:#6a9955}.vsc .c-str{color:#ce9178}.vsc .c-num{color:#b5cea8}
+.vsc .c-kw{color:#569cd6}.vsc .c-ctl{color:#c586c0}.vsc .c-fn{color:#dcdcaa}
+.vsc .c-obj{color:#4ec9b0}.vsc .c-var{color:#9cdcfe}
+.vsc .c-tag{color:#569cd6}.vsc .c-pun{color:#808080}.vsc .c-att{color:#9cdcfe}
 </style>
 </head>
 <body>
@@ -582,6 +589,8 @@ body.hl-on mark.hl:hover{outline:1px dashed currentColor;text-decoration:line-th
   <p class="tema-label">Tema 2</p>
   <h1>Estructura del lenguaje javascript.</h1>
 
+  <p class="tema-extra" style="display:flex;flex-wrap:wrap;gap:.5rem"><a class="btn-pdf" href="#tarea-2-2-mi-entrega">📂 Mi tarea entregada</a></p>
+
   <p>Fundamentos de JavaScript: comentarios, variables y constantes, tipos de datos y sus conversiones, operadores, estructuras de control y bucles. Termina con un primer ejemplo completo.</p>
 
   <!-- ===== 1 ===== -->
@@ -969,6 +978,8 @@ do {
 <article class="tema" id="tema-3" data-num="3" data-title="Modelo de objetos predefinidos en JavaScript.">
   <p class="tema-label">Tema 3</p>
   <h1>Modelo de objetos predefinidos en JavaScript.</h1>
+
+  <p class="tema-extra" style="display:flex;flex-wrap:wrap;gap:.5rem"><a class="btn-pdf" href="#video-3">🎵 Vídeo del tema</a><a class="btn-pdf" href="#tarea-3-2-mi-entrega">📂 Tarea resuelta</a></p>
 
   <p>Dos bloques: los <strong>objetos de más alto nivel</strong> del navegador (<code>window</code>, <code>location</code>, <code>navigator</code>, <code>document</code>), que sirven para manejar ventanas, la URL o el propio documento; y los <strong>objetos nativos</strong> del lenguaje (<code>String</code>, <code>Math</code>, <code>Number</code>, <code>Boolean</code>, <code>Date</code>), que sirven para trabajar con textos, cálculos, números, valores lógicos y fechas.</p>
 
@@ -1496,6 +1507,552 @@ const faltan = Math.ceil((entrega - hoy) / (1000 * 60 * 60 * 24));</code></pre>
   </div>
 </article>
 
+
+<!-- =====================================================
+     TEMA 4
+     ===================================================== -->
+<article class="tema" id="tema-4" data-num="4" data-title="Estructuras definidas por el usuario en JavaScript.">
+  <p class="tema-label">Tema 4</p>
+  <h1>Estructuras definidas por el usuario en JavaScript.</h1>
+
+  <p>Tres bloques: los <strong>arrays</strong> (cómo guardar muchos datos en una sola variable, recorrerlos, añadir y borrar), las <strong>funciones</strong> (crearlas, pasarles parámetros, ámbito de las variables, funciones anidadas y predefinidas) y los <strong>objetos</strong> propios creados con <code>class</code> (propiedades, constructor, métodos y herencia). Al final, lo que se ha ampliado en las tutorías colectivas (<code>map</code>, <code>filter</code>, <code>reduce</code>, copias de arrays y objetos, JSON…).</p>
+
+  <!-- ===== 1 ===== -->
+  <h2 id="t4-1-arrays">1.- Arrays.</h2>
+  <p>Una <strong>estructura de datos</strong> sirve para guardar información más compleja que una variable simple. Hay muchas (listas, pilas, colas, árboles, conjuntos…), pero la más usada es el <strong>array</strong>: una zona de almacenamiento donde caben <strong>varios valores</strong> en lugar de uno. También se llaman <strong>matrices</strong> o <strong>vectores</strong>.</p>
+  <ul class="pts">
+    <li>Cada elemento se localiza por su posición, el <strong>índice</strong>. Los índices son correlativos.</li>
+    <li>JavaScript usa <strong>indexación base cero</strong>: el primer elemento es el <code>[0]</code>.</li>
+    <li>Un array es de una dimensión, pero sus elementos pueden ser otros arrays: eso son los <strong>arrays multidimensionales</strong>. Mejor no pasar de 2 o 3 dimensiones, porque se hacen difíciles de entender.</li>
+    <li>El array es ideal cuando el acceso a los datos es <strong>aleatorio</strong> (a cualquier posición). Si el acceso es secuencial y el tamaño cambia mucho, encaja mejor una <strong>lista</strong>.</li>
+  </ul>
+  <div class="key">
+    <span class="key-title">Para recordar</span>
+    <p>En un array de 4 elementos los índices van del <code>0</code> al <code>3</code>. El último siempre es <code>array[array.length - 1]</code>.</p>
+  </div>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">En JavaScript los índices de los arrays comienzan en 1. ¿Verdadero o falso?</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero.</button>
+        <button type="button" data-ok>Falso.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Los arrays en JavaScript empiezan en el índice 0.</p>
+    </div>
+  </div>
+
+  <h3 id="t4-1-1-trabajando-arrays">1.1.- Trabajando con Arrays.</h3>
+  <p>En JavaScript un array puede mezclar <strong>tipos distintos</strong> (textos, números, booleanos…). Piensa en él como una tabla o una hoja de cálculo. El propio navegador usa arrays internamente: las colecciones del tema anterior (<code>document.links[]</code>, <code>forms[]</code>, <code>images[]</code>, <code>anchors[]</code>) son arrays, y <code>document.links[0]</code> es el primer enlace.</p>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Siempre que unos datos tengan "forma de tabla" (coordenadas de una ruta, notas de alumnos, temperaturas por mes…), un array es buena opción.</p>
+  </div>
+
+  <h4>Creación</h4>
+<pre><code>// Con corchetes (lo habitual)
+let coches = ['Seat', 'Audi', 'BMW', 'Toyota'];
+let numeros = [1, 5, 3, 9, 6, 4];
+let diferentes = ['Pepe', 5, 'Juan', false];   // tipos mezclados
+
+// Con new Array() y asignando por índice
+let coches2 = new Array();
+coches2[0] = 'Seat';
+coches2[1] = 'Audi';
+coches2[2] = 'BMW';
+coches2[3] = 'Toyota';</code></pre>
+  <p>Los apuntes también muestran <strong>arrays asociativos</strong> (clave → valor):</p>
+<pre><code>let edades = new Array();
+edades['Juan'] = 20;
+edades['Ana'] = 18;
+console.log(edades['Juan']);   // 20</code></pre>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>En JavaScript <strong>no existen arrays asociativos</strong> de verdad. <code>edades['Juan'] = 20</code> no añade un elemento al array: crea una <strong>propiedad</strong> en el objeto. Por eso <code>edades.length</code> sigue valiendo <code>0</code> y <code>forEach</code> no las recorre. Para pares clave-valor usa un <strong>objeto</strong> (<code>let edades = { Juan: 20, Ana: 18 }</code>) o un <code>Map</code>.</p>
+  </div>
+
+  <h4>Recorrido</h4>
+<pre><code>let numeros = [1, 5, 3, 9, 6, 4];
+
+// 1. for clásico
+for (let i = 0; i &lt; numeros.length; i++) {
+  console.log(numeros[i]);
+}
+
+// 2. for-in (recorre los ÍNDICES)
+for (let i in numeros) {
+  console.log(numeros[i]);
+}
+
+// 3. forEach (ejecuta una función por cada elemento)
+numeros.forEach(numero =&gt; console.log(numero));
+
+// 4. map: crea un array NUEVO con el resultado de la función
+let cuadrados = numeros.map(numero =&gt; numero * numero);
+console.log(cuadrados);   // [1, 25, 9, 81, 36, 16]</code></pre>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p>Los apuntes proponen <code>for-in</code> para recorrer arrays, pero no es lo recomendable: recorre las <strong>claves como texto</strong> (<code>"0"</code>, <code>"1"</code>…) y también cualquier propiedad añadida al array. Para recorrer los <strong>valores</strong> de un array usa <code>for...of</code>: <code>for (const n of numeros) console.log(n);</code>. <code>for-in</code> es para recorrer las propiedades de un objeto.</p>
+  </div>
+
+  <h4>Trabajando con sus elementos</h4>
+  <ul class="pts">
+    <li><strong>Añadir</strong>: asignar a un índice libre. Si no es justo el siguiente, las posiciones intermedias quedan vacías (<code>undefined</code>).</li>
+    <li><strong><code>delete</code></strong>: borra el valor pero <strong>no reduce el tamaño</strong> (deja un hueco).</li>
+    <li><strong><code>splice(posición, cuántos)</code></strong>: elimina elementos <strong>y</strong> reduce el tamaño.</li>
+  </ul>
+<pre><code>let numeros = [1, 5, 3, 9, 6, 4];
+numeros[6] = 15;                // [1, 5, 3, 9, 6, 4, 15]
+
+delete numeros[6];
+console.log(numeros.length);    // 7  (el tamaño no cambia)
+console.log(numeros[6]);        // undefined
+
+numeros.splice(5, 2);           // desde la posición 5, borra 2
+console.log(numeros);           // [1, 5, 3, 9, 6]</code></pre>
+
+  <h4>Propiedades y métodos</h4>
+  <div class="pair">
+    <div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Propiedad</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>constructor</code></td><td>Devuelve la función que creó el prototipo del array</td></tr>
+            <tr><td><code>length</code></td><td>Devuelve o ajusta el número de elementos</td></tr>
+            <tr><td><code>prototype</code></td><td>Permite añadir propiedades y métodos a un objeto</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Método</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>concat()</code></td><td>Une dos o más arrays y devuelve una <strong>copia</strong> unida</td></tr>
+            <tr><td><code>join()</code></td><td>Une los elementos en un texto (con el separador que digas)</td></tr>
+            <tr><td><code>pop()</code></td><td>Quita el <strong>último</strong> y lo devuelve</td></tr>
+            <tr><td><code>push()</code></td><td>Añade al <strong>final</strong> y devuelve la nueva longitud</td></tr>
+            <tr><td><code>reverse()</code></td><td>Invierte el orden</td></tr>
+            <tr><td><code>shift()</code></td><td>Quita el <strong>primero</strong> y lo devuelve</td></tr>
+            <tr><td><code>slice()</code></td><td>Copia una parte y la devuelve como array nuevo</td></tr>
+            <tr><td><code>sort()</code></td><td>Ordena los elementos</td></tr>
+            <tr><td><code>splice()</code></td><td>Añade y/o elimina elementos</td></tr>
+            <tr><td><code>toString()</code></td><td>Convierte el array en texto</td></tr>
+            <tr><td><code>unshift()</code></td><td>Añade al <strong>principio</strong> y devuelve la nueva longitud</td></tr>
+            <tr><td><code>valueOf()</code></td><td>Devuelve el valor primitivo del array</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p>Los ejercicios del aula usan además: <code>Array.isArray(x)</code> (¿es un array?), <code>indexOf()</code> / <code>lastIndexOf()</code> (posición de un valor, <code>-1</code> si no está) e <code>includes()</code> (<code>true</code>/<code>false</code>).</p>
+<pre><code>let frutas = ['limon', 'pera', 'melon', 'sandia'];
+frutas.push('uva');               // al final
+frutas.unshift('aguacate');       // al principio
+frutas.splice(2, 0, 'piña');      // en la posición 2, borra 0 e inserta 'piña'
+frutas.splice(3, 2, 'platano', 'naranja');  // en la 3, sustituye 2 elementos
+let parte = frutas.slice(2, 6);   // de la 2 a la 5 (el 6 NO se incluye)
+console.log(frutas.join(' // '));
+console.log(frutas.indexOf('naranja'), frutas.includes('higo'));</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Método</th><th>¿Modifica el array original?</th></tr></thead>
+      <tbody>
+        <tr><td><code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code></td><td><strong>Sí</strong>, lo cambian</td></tr>
+        <tr><td><code>concat</code>, <code>slice</code>, <code>join</code>, <code>map</code>, <code>filter</code></td><td><strong>No</strong>, devuelven algo nuevo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p><code>sort()</code> ordena <strong>como texto</strong>: <code>[10, 9, 1].sort()</code> da <code>[1, 10, 9]</code>. Para números: <code>numeros.sort((a, b) =&gt; a - b)</code>.</p>
+  </div>
+
+  <h4>Arrays paralelos</h4>
+  <p>Dos o más arrays que usan el <strong>mismo índice</strong> para datos relacionados. Se recorren a la vez con un único bucle.</p>
+<pre><code>let personajes = ['Bob Esponja', 'Calamardo', 'Patricio'];
+let color = ['amarillo', 'beige', 'rosa'];
+
+for (let i = 0; i &lt; personajes.length; i++) {
+  console.log(`${personajes[i]} es de color ${color[i]}`);
+}</code></pre>
+
+  <h4>Arrays multidimensionales</h4>
+  <p>Un elemento de un array puede ser otro array. Se accede con dos (o más) corchetes: <code>[fila][columna]</code>.</p>
+<pre><code>let personajes = [
+  ['Bob Esponja', 'amarillo'],
+  ['Calamardo', 'beige'],
+  ['Patricio', 'rosa']
+];
+
+for (let i = 0; i &lt; personajes.length; i++) {
+  console.log(`${personajes[i][0]} es de color ${personajes[i][1]}`);
+}
+
+// Recorrer TODAS las celdas: bucle dentro de bucle
+for (let f = 0; f &lt; personajes.length; f++) {
+  for (let c = 0; c &lt; personajes[f].length; c++) {
+    console.log(personajes[f][c]);
+  }
+}</code></pre>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">Un array en JavaScript siempre debe contener elementos del mismo tipo. ¿Verdadero o falso?</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero.</button>
+        <button type="button" data-ok>Falso.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Un array puede contener elementos de tipos diferentes, por ejemplo <code>['Pepe', 5, false]</code>.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2 ===== -->
+  <h2 id="t4-2-funciones">2.- Funciones.</h2>
+  <p>Una <strong>función</strong> es un conjunto de acciones preprogramadas al que se da un nombre. Se ejecuta cuando se la <strong>llama</strong>, desde el script o desde un evento (un clic, la carga de la página…). Sirven para organizar el código y <strong>reutilizarlo</strong>.</p>
+  <div class="quiz">
+    <p class="quiz-title">Autoevaluación</p>
+    <div class="quiz-item">
+      <p class="quiz-q">En JavaScript no podemos definir nuevas funciones y debemos atenernos a las que ya vienen definidas por defecto en el lenguaje. ¿Verdadero o falso?</p>
+      <div class="quiz-opts">
+        <button type="button">Verdadero.</button>
+        <button type="button" data-ok>Falso.</button>
+      </div>
+      <button type="button" class="quiz-sol">Ver solución</button>
+      <p class="quiz-fb"><strong>Falso.</strong> Sí podemos definir nuestras propias funciones, y a eso se dedica este apartado.</p>
+    </div>
+  </div>
+
+  <h3 id="t4-2-1-trabajando-funciones">2.1.- Trabajando con funciones.</h3>
+  <ul class="pts">
+    <li>Diseña funciones <strong>reutilizables</strong> y <strong>muy específicas</strong>: que hagan una sola cosa.</li>
+    <li>En JavaScript no se distingue entre <em>procedimiento</em> (solo hace acciones) y <em>función</em> (además devuelve un valor): todo son <strong>funciones</strong>.</li>
+    <li>Devolver un valor <strong>no es obligatorio</strong>. Si lo devuelve, la llamada se trata como una expresión (se puede guardar en una variable o usar en un cálculo).</li>
+  </ul>
+
+  <h4>Sintaxis</h4>
+<pre><code>// Sintaxis tradicional
+function nombreFuncion(parametro1, parametro2) {
+  // instrucciones
+  return valor;   // opcional
+}
+
+// Función flecha (la que usan los apuntes)
+const nombreFuncion = (parametro1, parametro2) =&gt; {
+  // instrucciones
+  return valor;   // opcional
+}
+
+// Llamadas
+nombreFuncion();              // ejecuta las instrucciones
+let resultado = nombreFuncion();   // guarda lo que devuelve</code></pre>
+  <ul class="pts">
+    <li>El nombre sigue las mismas reglas que las variables. Que empiece por un <strong>verbo</strong> y diga lo que hace: <code>chequearCorreo</code>, <code>calcularFecha</code>.</li>
+    <li>Las funciones también son <strong>objetos</strong>: por ejemplo, <code>nombreFuncion.toString()</code> devuelve su código fuente.</li>
+  </ul>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Si la función flecha tiene <strong>una sola expresión</strong>, se pueden quitar las llaves y el <code>return</code>: <code>const doble = n =&gt; n * 2;</code>. Con una sola variable de entrada, los paréntesis también son opcionales.</p>
+  </div>
+
+  <h4>Parámetros</h4>
+  <p>Los <strong>parámetros</strong> (o argumentos) son los datos que se le pasan a la función, entre paréntesis y separados por comas. Dentro de la función son <strong>variables locales</strong> que reciben los valores de la llamada.</p>
+<pre><code>const saludar = (nombre) =&gt; {
+  alert(`Hola ${nombre}`);
+}
+saludar('Bob Esponja');   // Hola Bob Esponja
+
+const calcularMayor = (num1, num2) =&gt; {
+  return (num1 &gt; num2) ? num1 : num2;
+}
+console.log(calcularMayor(7, 5));   // 7</code></pre>
+  <div class="key">
+    <span class="key-title">Para recordar</span>
+    <p>Los números, textos y booleanos se pasan <strong>por valor</strong>: si la función cambia el parámetro, la variable de fuera <strong>no cambia</strong> (es el ejercicio 4 del aula). Los arrays y objetos se pasan <strong>por referencia</strong>: si la función modifica su contenido, el original <strong>sí cambia</strong>.</p>
+  </div>
+
+  <h4>Ámbito de las variables</h4>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Variable global</th><th>Variable local</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dónde se declara</strong></td><td>Fuera de las funciones</td><td>Dentro de una función (o como parámetro)</td></tr>
+        <tr><td><strong>Quién la ve</strong></td><td>Todo el script, también dentro de las funciones (puede leerla y modificarla)</td><td>Solo esa función</td></tr>
+        <tr><td><strong>Cuánto dura</strong></td><td>Hasta que se cierra la página</td><td>Mientras se ejecuta la función</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Al cerrar la página se borran todas sus variables. Para conservar datos entre páginas hacen falta otras técnicas (cookies, <code>localStorage</code>…).</p>
+<pre><code>let nombre = 'Pepe';           // global
+
+const prueba = () =&gt; {
+  let nombre = 'Pedro';        // local: tapa a la global
+  console.log(nombre);         // Pedro
+}
+
+console.log(nombre);           // Pepe
+prueba();
+console.log(nombre);           // Pepe (la global no ha cambiado)</code></pre>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Reutilizar el nombre de una global como local es un <strong>bug</strong> (error lógico) muy difícil de encontrar: la local oculta a la global sin avisar. No repitas nombres ni declares globales dentro de funciones.</p>
+  </div>
+
+  <h4>Funciones anidadas</h4>
+  <p>Una función definida <strong>dentro de otra</strong>. La de dentro es <strong>privada</strong>: solo existe para la función principal. Útil cuando un trozo de código se repite dentro de una función y solo tiene sentido ahí.</p>
+<pre><code>const calcularHipotenusa = (cateto1, cateto2) =&gt; {
+  const calcularCuadrado = (x) =&gt; x * x;     // solo existe aquí dentro
+  return Math.sqrt(calcularCuadrado(cateto1) + calcularCuadrado(cateto2));
+}
+console.log(calcularHipotenusa(1, 2));   // 2.23606797749979
+// calcularCuadrado(3);  → ReferenceError: no existe fuera</code></pre>
+
+  <h4>Funciones predefinidas</h4>
+  <p>Funciones <strong>globales</strong>, no ligadas a ningún objeto, que se pueden usar en cualquier parte. Sobre todo convierten datos de un tipo a otro.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Función</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>parseInt()</code></td><td>Convierte un texto en <strong>entero</strong></td><td><code>parseInt('42px')</code> → <code>42</code></td></tr>
+        <tr><td><code>parseFloat()</code></td><td>Convierte un texto en número <strong>decimal</strong></td><td><code>parseFloat('3.5')</code> → <code>3.5</code></td></tr>
+        <tr><td><code>Number()</code></td><td>Convierte un valor en número (si no puede, <code>NaN</code>)</td><td><code>Number('42px')</code> → <code>NaN</code></td></tr>
+        <tr><td><code>isNaN()</code></td><td>¿<strong>No</strong> es un número?</td><td><code>isNaN('hola')</code> → <code>true</code></td></tr>
+        <tr><td><code>isFinite()</code></td><td>¿Es un número finito válido?</td><td><code>isFinite(3/0)</code> → <code>false</code></td></tr>
+        <tr><td><code>eval()</code></td><td>Ejecuta un texto como código</td><td><code>eval('2+3*4')</code> → <code>14</code></td></tr>
+        <tr><td><code>encodeURI()</code> / <code>decodeURI()</code></td><td>Codifica / decodifica una URL, salvo <code>, / ? : @ &amp; = + $ #</code></td><td><code>encodeURI('a b')</code> → <code>a%20b</code></td></tr>
+        <tr><td><code>encodeURIComponent()</code> / <code>decodeURIComponent()</code></td><td>Codifica / decodifica <strong>todos</strong> los caracteres especiales</td><td>Para un valor dentro de una URL</td></tr>
+        <tr><td><code>escape()</code> / <code>unescape()</code></td><td>Codifica / decodifica caracteres especiales de un texto</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Ojo con los apuntes</span>
+    <p><code>escape()</code> y <code>unescape()</code> están <strong>obsoletas</strong>: usa <code>encodeURIComponent()</code> / <code>decodeURIComponent()</code>. Y <code>eval()</code> es peligrosa si ejecuta texto que escribe el usuario (puede colar cualquier código). En la calculadora del ejercicio 8 vale para practicar, pero no en una web real.</p>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>Diferencia clave: <code>parseInt('42px')</code> da <code>42</code> (lee hasta donde puede), pero <code>Number('42px')</code> da <code>NaN</code> (todo el texto tiene que ser un número). Y <code>prompt()</code> siempre devuelve <strong>texto</strong>: conviértelo antes de sumar.</p>
+  </div>
+
+  <!-- ===== 3 ===== -->
+  <h2 id="t4-3-objetos">3.- Objetos.</h2>
+  <p>Además de los objetos del navegador y los nativos (temas anteriores), puedes crear <strong>tus propios objetos</strong> en memoria, con las <strong>propiedades</strong> (datos) y <strong>métodos</strong> (funciones) que quieras. No son elementos de la página, pero sus resultados sí se pueden mostrar en ella. Tú controlas su estructura, sus datos y su comportamiento.</p>
+  <div class="key">
+    <span class="key-title">Para recordar</span>
+    <p>Un <strong>método</strong> es simplemente una <strong>función guardada dentro de un objeto</strong>, con acceso a las propiedades de ese objeto.</p>
+  </div>
+
+  <h3 id="t4-3-1-trabajando-objetos">3.1.- Trabajando con objetos.</h3>
+  <p>Un objeto es una <strong>colección de propiedades</strong>: datos, funciones (métodos) o incluso otros objetos. Se puede imaginar como un array en el que cada valor tiene un nombre en vez de un número.</p>
+
+  <h4>Definición</h4>
+  <p>Una <strong>clase</strong> es el <strong>molde</strong> para crear objetos. El nombre empieza por <strong>mayúscula</strong>.</p>
+<pre><code>class Contacto {
+  // cuerpo de la clase
+}</code></pre>
+
+  <h4>Creación</h4>
+  <p>Cada objeto (o <strong>instancia</strong>) se crea con <code>new</code> + nombre de la clase:</p>
+<pre><code>let pepe = new Contacto();
+let juan = new Contacto();</code></pre>
+
+  <h4>Propiedades</h4>
+  <p>Las propiedades son el <strong>estado</strong> del objeto: cada objeto tiene sus propios valores. Se pueden declarar en el cuerpo de la clase, aunque lo ideal es hacerlo en el <strong>constructor</strong>. Dentro de la clase se usa <code>this.propiedad</code>; fuera, el operador punto.</p>
+<pre><code>class Contacto {
+  nombre;
+  correo;
+}
+let juan = new Contacto();
+console.log(juan);          // { nombre: undefined, correo: undefined }
+juan.nombre = 'Juan';
+console.log(juan.nombre);   // Juan</code></pre>
+
+  <h4>Constructor</h4>
+  <p>El <code>constructor</code> es un método especial que se ejecuta <strong>automáticamente al hacer <code>new</code></strong>. Sirve para dar valor inicial a las propiedades. Si no lo escribes, JavaScript pone uno vacío por defecto.</p>
+<pre><code>class Contacto {
+  constructor(nombre, correo) {
+    this.nombre = nombre;
+    this.correo = correo;
+  }
+}
+let pepe = new Contacto('Pepe', 'pepe@gmail.com');
+console.log(pepe);   // { nombre: "Pepe", correo: "pepe@gmail.com" }
+
+let juan = new Contacto();   // sin argumentos
+console.log(juan);   // { nombre: undefined, correo: undefined }</code></pre>
+
+  <h4>Métodos</h4>
+  <p>Funciones definidas dentro de la clase que marcan el <strong>comportamiento</strong> de los objetos. Se escriben sin <code>function</code> ni flecha.</p>
+<pre><code>class Contacto {
+  constructor(nombre, correo) {
+    this.nombre = nombre;
+    this.correo = correo;
+  }
+  saludar() {
+    return `Hola, soy ${this.nombre} y mi correo es ${this.correo}`;
+  }
+  static crearAnonimo() {          // método estático: se llama sobre la clase
+    return new Contacto('Anónimo', '');
+  }
+}
+let pepe = new Contacto('Pepe', 'pepe@gmail.com');
+console.log(pepe.saludar());       // Hola, soy Pepe y mi correo es pepe@gmail.com
+let x = Contacto.crearAnonimo();   // no se usa pepe.crearAnonimo()</code></pre>
+  <p>Los <strong>métodos estáticos</strong> (<code>static</code>) son comunes a toda la clase: se llaman con <code>NombreClase.metodo()</code>, no desde un objeto.</p>
+
+  <h4>Herencia</h4>
+  <p>Una clase puede <strong>heredar</strong> de otra con <code>extends</code>: recibe su estructura y su comportamiento, y puede añadir o cambiar cosas.</p>
+<pre><code>class ContactoTelefonico extends Contacto {
+  constructor(nombre, correo, telefono) {
+    super(nombre, correo);        // llama al constructor de Contacto
+    this.telefono = telefono;
+  }
+  saludar() {                     // sobrescribe el método del padre
+    return `${super.saludar()} y mi teléfono es ${this.telefono}`;
+  }
+}
+let maria = new ContactoTelefonico('María', 'maria@gmail.com', '666112233');
+console.log(maria.saludar());
+// Hola, soy María y mi correo es maria@gmail.com y mi teléfono es 666112233</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Palabra</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>class</code></td><td>Define el molde</td></tr>
+        <tr><td><code>new</code></td><td>Crea un objeto de la clase (llama al constructor)</td></tr>
+        <tr><td><code>constructor</code></td><td>Inicializa las propiedades</td></tr>
+        <tr><td><code>this</code></td><td>"Este objeto": accede a sus propiedades y métodos desde dentro</td></tr>
+        <tr><td><code>static</code></td><td>Método de la clase, no de cada objeto</td></tr>
+        <tr><td><code>extends</code></td><td>Hereda de otra clase</td></tr>
+        <tr><td><code>super(...)</code> / <code>super.metodo()</code></td><td>Llama al constructor / a un método de la clase padre</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>En una clase hija, <code>super(...)</code> tiene que ir <strong>antes</strong> de usar <code>this</code> en el constructor; si no, da error.</p>
+  </div>
+  <div class="key">
+    <span class="key-title">Pista para la tarea DWEC04</span>
+    <p>El edificio encaja con lo visto: una clase <code>Edificio</code> con <code>calle</code>, <code>numero</code>, <code>codigoPostal</code> y un <strong>array multidimensional</strong> <code>plantas</code> en el que <code>plantas[p][q]</code> es el propietario de la puerta <code>q</code> de la planta <code>p</code>. Ojo: el usuario cuenta plantas y puertas desde 1, el array desde 0.</p>
+  </div>
+
+  <!-- ===== Ampliación ===== -->
+  <h2 id="t4-ampliacion">Ampliación: lo visto en las tutorías colectivas</h2>
+  <p>Esto <strong>no está en los apuntes</strong>, pero la profesora lo ha explicado en las videoconferencias de la UT4 y lo usan los ejercicios del aula.</p>
+
+  <h3 id="t4-amp-metodos-array">Métodos de array con función (callback)</h3>
+  <p>Un <strong>callback</strong> es una función que se pasa a otra para que la ejecute. Estos métodos llaman al callback una vez por elemento con <code>(elemento, índice, array)</code>:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Método</th><th>Devuelve</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>forEach()</code></td><td>Nada (solo recorre)</td><td><code>a.forEach(x =&gt; console.log(x))</code></td></tr>
+        <tr><td><code>map()</code></td><td>Array <strong>nuevo</strong>, mismo tamaño, con cada elemento transformado</td><td><code>planetas.map(p =&gt; p.toUpperCase())</code></td></tr>
+        <tr><td><code>filter()</code></td><td>Array nuevo solo con los que cumplen la condición</td><td><code>planetas.filter(p =&gt; !p.includes('U'))</code></td></tr>
+        <tr><td><code>reduce()</code></td><td>Un <strong>único valor</strong> (acumulado)</td><td><code>[4,3,2,5].reduce((acc, x) =&gt; acc + x, 0)</code> → 14</td></tr>
+        <tr><td><code>every()</code></td><td><code>true</code> si <strong>todos</strong> cumplen</td><td><code>personas.every(p =&gt; p.sexo === 'M')</code></td></tr>
+        <tr><td><code>some()</code></td><td><code>true</code> si <strong>alguno</strong> cumple</td><td><code>personas.some(p =&gt; p.provincia === 'Valencia')</code></td></tr>
+        <tr><td><code>find()</code></td><td>El <strong>primer</strong> elemento que cumple (o <code>undefined</code>)</td><td><code>personas.find(p =&gt; p.provincia === 'Alicante')</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>En <code>reduce(callback, valorInicial)</code>, el callback recibe <code>(acumulado, actual, índice, array)</code> y el valor inicial es el acumulado de la primera vuelta. Como <code>map</code> y <code>filter</code> devuelven arrays, se pueden <strong>encadenar</strong>: <code>personas.filter(p =&gt; p.sexo === 'H').map(p =&gt; p.nombre)</code>.</p>
+
+  <h3 id="t4-amp-copias">Copias de arrays y objetos</h3>
+  <p>Una variable de tipo array u objeto no guarda el contenido, sino la <strong>dirección de memoria</strong> donde está. Por eso:</p>
+<pre><code>let a = [1, 2, 3];
+let b = a;            // NO es una copia: las dos apuntan al mismo array
+b.push(4);
+console.log(a);       // [1, 2, 3, 4]  ← ¡el original también cambia!
+
+// Copia superficial: copia el primer nivel
+let c = [...a];               // o a.slice()
+let o2 = { ...obj };          // o Object.assign({}, obj)
+
+// Copia profunda: copia también los arrays/objetos que lleve dentro
+let d = structuredClone(a);
+let o3 = JSON.parse(JSON.stringify(obj));</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Forma</th><th>¿Qué copia?</th></tr></thead>
+      <tbody>
+        <tr><td><code>b = a</code></td><td>Nada: <strong>misma referencia</strong>, es el mismo objeto</td></tr>
+        <tr><td><code>[...a]</code>, <code>a.slice()</code>, <code>{...obj}</code></td><td><strong>Superficial</strong>: si dentro hay otro array/objeto, ese sigue compartido</td></tr>
+        <tr><td><code>structuredClone()</code>, <code>JSON.parse(JSON.stringify())</code></td><td><strong>Profunda</strong>: todo independiente (el truco JSON pierde funciones y fechas)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key">
+    <span class="key-title">Ojo con el material de la tutoría</span>
+    <p>La presentación llama "copia superficial" a <code>let obj2 = obj</code>, pero eso <strong>no es ninguna copia</strong>: las dos variables apuntan al mismo objeto. La copia superficial es <code>{...obj}</code>. Además, en la diapositiva pone <code>PARSE.json(PARSE.stringify(obj))</code>; lo correcto es <code>JSON.parse(JSON.stringify(obj))</code>.</p>
+  </div>
+
+  <h3 id="t4-amp-objetos-literales">Objetos literales, recorrer, desestructurar e inmutables</h3>
+  <p>Un objeto se puede crear directamente con llaves, sin clase (<strong>objeto literal</strong>):</p>
+<pre><code>let obj = { nombre: 'Juan', edad: 40, profesion: 'fontanero' };
+
+// Recorrer claves y valores
+for (let [clave, valor] of Object.entries(obj)) {
+  console.log(`La propiedad ${clave} vale ${valor}`);
+}
+// Object.keys(obj) → ['nombre', 'edad', 'profesion'] · Object.values(obj) → valores
+
+// Desestructurar: sacar propiedades a variables
+let { nombre, edad } = obj;     // nombre = 'Juan', edad = 40
+
+// Borrar una propiedad
+delete obj.profesion;</code></pre>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Método</th><th>Crear nuevas</th><th>Modificar</th><th>Borrar</th></tr></thead>
+      <tbody>
+        <tr><td><code>Object.freeze(obj)</code></td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td><code>Object.seal(obj)</code></td><td>❌</td><td>✅</td><td>❌</td></tr>
+        <tr><td><code>Object.preventExtensions(obj)</code></td><td>❌</td><td>✅</td><td>✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Si se intenta lo prohibido, no da error (fuera del modo estricto): simplemente no se hace.</p>
+
+  <h3 id="t4-amp-json">JSON</h3>
+  <p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) es un formato de texto para intercambiar datos con la misma forma que los objetos literales, pero con las claves y los textos <strong>entre comillas dobles</strong>.</p>
+<pre><code>let vuelo = { origen: 'Madrid', destino: 'Roma', escalas: ['París'] };
+let texto = JSON.stringify(vuelo);   // objeto → texto JSON
+// '{"origen":"Madrid","destino":"Roma","escalas":["París"]}'
+let otra = JSON.parse(texto);        // texto JSON → objeto
+console.log(otra.escalas[0]);        // París</code></pre>
+
+  <!-- ===== Errores comunes ===== -->
+  <h2 id="t4-errores">Errores comunes del tema</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th class="bad">❌ Error</th><th class="good">✅ Corrección</th></tr></thead>
+      <tbody>
+        <tr><td><code>frutas[frutas.length]</code> para el último</td><td><code>frutas[frutas.length - 1]</code> (los índices empiezan en 0).</td></tr>
+        <tr><td><code>delete numeros[2]</code> para quitar un elemento</td><td>Deja un hueco (<code>undefined</code>) y no reduce el tamaño. Usa <code>numeros.splice(2, 1)</code>.</td></tr>
+        <tr><td><code>frutas.slice(2, 6)</code> esperando 5 elementos</td><td>El final <strong>no se incluye</strong>: da las posiciones 2 a 5 (4 elementos).</td></tr>
+        <tr><td><code>[10, 9, 1].sort()</code> para ordenar números</td><td>Ordena como texto. Usa <code>.sort((a, b) =&gt; a - b)</code>.</td></tr>
+        <tr><td><code>for (let x in frutas)</code> pensando que <code>x</code> es la fruta</td><td><code>x</code> es el <strong>índice</strong> (como texto). Para los valores: <code>for (const x of frutas)</code>.</td></tr>
+        <tr><td><code>edades['Juan'] = 20</code> y luego <code>edades.length</code></td><td>Vale 0: no es un elemento, es una propiedad. Usa un objeto o un <code>Map</code>.</td></tr>
+        <tr><td><code>let copia = original;</code> para copiar un array u objeto</td><td>Es la misma referencia. Copia con <code>[...original]</code> / <code>{...original}</code> o <code>structuredClone(original)</code>.</td></tr>
+        <tr><td>Olvidar el <code>return</code> en una flecha con llaves: <code>x =&gt; { x * 2 }</code></td><td>Devuelve <code>undefined</code>. Pon <code>x =&gt; { return x * 2; }</code> o <code>x =&gt; x * 2</code>.</td></tr>
+        <tr><td><code>prompt('Número') + 5</code></td><td><code>prompt</code> devuelve texto: <code>'3' + 5 = '35'</code>. Convierte: <code>Number(prompt(...)) + 5</code>.</td></tr>
+        <tr><td>Esperar que una función cambie un número que le paso</td><td>Los primitivos se pasan por valor. Devuelve el resultado con <code>return</code>.</td></tr>
+        <tr><td>Declarar una local con el mismo nombre que una global</td><td>La oculta sin avisar. Usa nombres distintos.</td></tr>
+        <tr><td><code>let c = Contacto('Pepe')</code></td><td>Falta <code>new</code>: <code>new Contacto('Pepe')</code>.</td></tr>
+        <tr><td><code>nombre = nombre;</code> dentro del constructor</td><td>Hay que usar <code>this</code>: <code>this.nombre = nombre;</code>.</td></tr>
+        <tr><td>Usar <code>this</code> en el constructor de la hija antes de <code>super()</code></td><td>Primero <code>super(...)</code>, luego <code>this.x = …</code>.</td></tr>
+        <tr><td><code>pepe.metodoEstatico()</code></td><td>Los <code>static</code> se llaman sobre la clase: <code>Contacto.metodoEstatico()</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
 <!-- =====================================================
      EJERCICIOS
      ===================================================== -->
@@ -1615,8 +2172,335 @@ Para añadir un PDF, crea un artículo con data-num="A", "B"…:
     <p class="td-q">Comentarios <span class="t2-opc">(opcional)</span></p>
     <textarea class="td-input" data-campo="com" placeholder="Explica lo que quieras: cómo lo has resuelto, qué bucle has usado en cada tabla…"></textarea>
   </div>
+
+  <h2 id="tarea-2-2-mi-entrega">2.- Mi entrega</h2>
+  <p>Lo que entregaste. El resultado sale en la consola del navegador (en el ordenador: clic derecho → Inspeccionar → Consola).</p>
+  <p style="display:flex;flex-wrap:wrap;gap:.5rem"><a class="btn-pdf" href="../tareas/dwec/DWEC02/Barroso_Alvarez_Alicia_DWEC02_Tarea.pdf" target="_blank">📄 Ver el PDF entregado</a><a class="btn-pdf" href="../tareas/dwec/DWEC02/index.html" target="_blank">▶ Ejecutar</a></p>
+
+  <h3 id="tarea-2-2-1-index-html">index.html</h3>
+  <pre class="vsc"><code><span class="c-pun">&lt;</span><span class="c-tag">!DOCTYPE</span> <span class="c-att">html</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;</span><span class="c-tag">html</span> <span class="c-att">lang</span>=<span class="c-str">"en"</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;</span><span class="c-tag">head</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">meta</span> <span class="c-att">charset</span>=<span class="c-str">"UTF-8"</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">meta</span> <span class="c-att">name</span>=<span class="c-str">"viewport"</span> <span class="c-att">content</span>=<span class="c-str">"width=device-width, initial-scale=1.0"</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">title</span><span class="c-pun">&gt;</span>Document<span class="c-pun">&lt;/</span><span class="c-tag">title</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;/</span><span class="c-tag">head</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;</span><span class="c-tag">body</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">script</span><span class="c-pun">&gt;</span>
+        <span class="c-com">/* Hay que usar los tres tipos de bucles de JavaScript, uno distinto para cada número.
+        Tabla de multiplicar del 7.
+        Tabla de sumar del 8.
+        Tabla de dividir del 9. */</span>
+        <span class="c-kw">const</span> <span class="c-var">tabla7</span> = <span class="c-num">7</span>;
+        <span class="c-kw">const</span> <span class="c-var">tabla8</span> = <span class="c-num">8</span>;
+        <span class="c-kw">const</span> <span class="c-var">tabla9</span> = <span class="c-num">9</span>;
+
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-str">"UT02 - EJERCICIO 1"</span>);
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Tabla de multiplicar del 7:"</span>);
+        <span class="c-ctl">for</span> (<span class="c-kw">let</span> <span class="c-var">i</span> = <span class="c-num">1</span>; <span class="c-var">i</span> &lt;= <span class="c-num">10</span>; <span class="c-var">i</span>++) {
+            <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-var">tabla7</span> + <span class="c-str">" x "</span> + <span class="c-var">i</span> + <span class="c-str">" = "</span> + (<span class="c-var">tabla7</span> * <span class="c-var">i</span>));
+        }
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Tabla de sumar del 8:"</span>);
+        <span class="c-kw">let</span> <span class="c-var">i</span> = <span class="c-num">1</span>;
+        <span class="c-ctl">while</span> (<span class="c-var">i</span> &lt;= <span class="c-num">10</span>) {
+            <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-var">tabla8</span> + <span class="c-str">" + "</span> + <span class="c-var">i</span> + <span class="c-str">" = "</span> + (<span class="c-var">tabla8</span> + <span class="c-var">i</span>));
+            <span class="c-var">i</span>++;
+        }
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Tabla de dividir del 9:"</span>);
+        <span class="c-kw">let</span> <span class="c-var">j</span> = <span class="c-num">1</span>;
+        <span class="c-ctl">do</span> {    
+            <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-var">tabla9</span> + <span class="c-str">" / "</span> + <span class="c-var">j</span> + <span class="c-str">" = "</span> + (<span class="c-var">tabla9</span> / <span class="c-var">j</span>));
+            <span class="c-var">j</span>++;
+        } <span class="c-ctl">while</span> (<span class="c-var">j</span> &lt;= <span class="c-num">10</span>);
+
+        <span class="c-com">/* Ejercicio 2  */</span>
+
+        <span class="c-com">// La aplicación también debe imprimir el resultado de las siguientes operaciones empleando desplazamiento de bits:</span>
+        <span class="c-com">// 125 / 8 =</span>
+        <span class="c-com">// 40 x 4 =</span>
+        <span class="c-com">// 25 / 2 =</span>
+        <span class="c-com">// 10 x 16 =</span>
+        
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-str">"UT02 - EJERCICIO 2"</span>);
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-num">125</span> + <span class="c-str">" / 8 = "</span> + (<span class="c-num">125</span> &gt;&gt; <span class="c-num">3</span>));
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-num">40</span> + <span class="c-str">" x 4 = "</span> + (<span class="c-num">40</span> &lt;&lt; <span class="c-num">2</span>));
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-num">25</span> + <span class="c-str">" / 2 = "</span> + (<span class="c-num">25</span> &gt;&gt; <span class="c-num">1</span>));
+        <span class="c-obj">console</span>.<span class="c-fn">log</span>(<span class="c-num">10</span> + <span class="c-str">" x 16 = "</span> + (<span class="c-num">10</span> &lt;&lt; <span class="c-num">4</span>));
+
+<span class="c-pun">&lt;/</span><span class="c-tag">script</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;/</span><span class="c-tag">body</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;/</span><span class="c-tag">html</span><span class="c-pun">&gt;</span></code></pre>
 </article>
 
+<article class="tema" id="tarea-3" data-num="T3" data-title="Tarea para DWEC03.">
+  <p class="tema-label">Tarea</p>
+  <h1>Tarea para DWEC03.</h1>
+
+  <h2 id="tarea-3-1-descripcion-de-la-tarea">1.- Descripción de la tarea</h2>
+  <p>Una página HTML que, desde JavaScript, use los objetos predefinidos del tema 3 (<code>window</code>, <code>location</code>, <code>navigator</code>, <code>String</code>, <code>Date</code>, <code>Math</code>).</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Parte</th><th>Qué hay que hacer</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Ventana nueva</strong></td>
+          <td>Abrir una ventana nueva <strong>no redimensionable</strong> y, <strong>dentro de una función</strong>, escribir en ella:
+            <ul class="pts">
+              <li><code>&lt;h3&gt;Ejemplo de Ventana Nueva&lt;/h3&gt;</code></li>
+              <li><strong>URL completa</strong>, <strong>protocolo</strong> utilizado y <strong>nombre en código</strong> del navegador.</li>
+              <li>Si <strong>Java</strong> está disponible: "Java SI disponible en esta ventana" o "Java NO disponible en esta ventana".</li>
+            </ul></td>
+        </tr>
+        <tr>
+          <td><strong>2. Ventana principal</strong></td>
+          <td>Fuera de la función anterior, escribir <code>&lt;h1&gt;TAREA DWEC03&lt;/h1&gt;&lt;hr&gt;</code> y pedir: <strong>nombre y apellidos</strong>, <strong>día</strong>, <strong>mes</strong> y <strong>año</strong> de nacimiento.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Resultados</strong></td>
+          <td>Imprimir en la ventana principal:
+            <ul class="pts">
+              <li>Buenos días XXXXX</li>
+              <li>Tu nombre tiene XX caracteres, incluidos espacios.</li>
+              <li>La <strong>primera</strong> letra A de tu nombre está en la posición: X</li>
+              <li>La <strong>última</strong> letra A de tu nombre está en la posición: X</li>
+              <li>Tu nombre menos las 3 primeras letras es: XXXXXXXX</li>
+              <li>Tu nombre todo en mayúsculas es: XXXXXXXX</li>
+              <li>Tu edad es: XX años (según la fecha de nacimiento).</li>
+              <li>Naciste un feliz XXXXXX (día de la semana) del año XXXX.</li>
+              <li>El coseno de 180 es: XXXXXXXXXX</li>
+              <li>El número mayor de (34,67,23,75,35,19) es: XX</li>
+              <li>Ejemplo de número al azar: XXXXXXXXXX</li>
+            </ul></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="pts">
+    <li><strong>Entrega:</strong> un <code>.zip</code> con todos los ficheros (nada de pegar el código en un PDF, porque así no se puede ejecutar). Nombre: <code>Barroso_Alvarez_Alicia_DWEC03_Tarea</code>.</li>
+    <li><strong>Rúbrica:</strong> creación de la función, petición de los datos, visualización y claridad del código (comentarios e indentación). La tarea <strong>no puntúa</strong> para la nota final: se corrige indicando los errores.</li>
+  </ul>
+  <div class="key">
+    <span class="key-title">Estado en el aula</span>
+    <p>El plazo cerró el <strong>26 de noviembre de 2026 a las 23:59</strong> y la entrega ya no admite envíos. En el aula está la <strong>Solución tarea DWEC03</strong> para repasar.</p>
+  </div>
+
+  <h2 id="tarea-3-2-mi-entrega">2.- Mi entrega</h2>
+  <p>Resuelta por Claude para ver cómo se hace, porque la entrega ya estaba cerrada. Son dos archivos: <code>index.html</code> solo carga el script y todo lo hace <code>tarea.js</code>.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:.5rem"><a class="btn-pdf" href="../tareas/dwec/DWEC03/index.html" target="_blank">▶ Ejecutar la tarea</a><a class="btn-pdf" href="../tareas/dwec/DWEC03/Barroso_Alvarez_Alicia_DWEC03_Tarea.zip" download>⬇ Descargar .zip</a></p>
+  <div class="key"><span class="key-title">Al ejecutarla</span><p>Pide los datos con <code>prompt()</code> y abre una ventana nueva. Si la ventana no aparece, el navegador la ha bloqueado: permite las ventanas emergentes y recarga.</p></div>
+
+  <h3 id="tarea-3-2-1-tarea-js">tarea.js</h3>
+  <pre class="vsc"><code><span class="c-com">/* ============================================================
+   TAREA DWEC03 · Objetos predefinidos de JavaScript
+   Alicia Barroso Álvarez
+   Objetos usados: window, location, navigator, document,
+   String, Date y Math.
+   ============================================================ */</span>
+
+
+<span class="c-com">/* ------------------------------------------------------------
+   PARTE 1. Ventana nueva
+   Dentro de una función: abrir una ventana nueva no
+   redimensionable y escribir en ella la información pedida.
+   ------------------------------------------------------------ */</span>
+<span class="c-kw">function</span> <span class="c-fn">abrirVentanaNueva</span>() {
+    <span class="c-com">// window.open(URL, nombre, características)</span>
+    <span class="c-com">// - URL vacía: la ventana se abre en blanco y escribimos nosotros en ella.</span>
+    <span class="c-com">// - resizable=no: no redimensionable (los navegadores actuales pueden ignorarlo).</span>
+    <span class="c-kw">const</span> <span class="c-var">ventana</span> = <span class="c-obj">window</span>.<span class="c-fn">open</span>(<span class="c-str">""</span>, <span class="c-str">"nueva"</span>, <span class="c-str">"width=500,height=300,resizable=no"</span>);
+
+    <span class="c-com">// Si el navegador bloquea las ventanas emergentes, open() devuelve null.</span>
+    <span class="c-ctl">if</span> (<span class="c-var">ventana</span> == <span class="c-kw">null</span>) {
+        <span class="c-fn">alert</span>(<span class="c-str">"El navegador ha bloqueado la ventana nueva. Permite las ventanas emergentes y recarga la página."</span>);
+        <span class="c-ctl">return</span>;
+    }
+
+    <span class="c-com">// Lo que se escribe en la ventana nueva va por SU document: ventana.document</span>
+    <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;h3&gt;Ejemplo de Ventana Nueva&lt;/h3&gt;"</span>);
+
+    <span class="c-com">// location y navigator son los de esta página (la ventana principal)</span>
+    <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;URL completa: "</span> + <span class="c-obj">location</span>.<span class="c-var">href</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+    <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Protocolo utilizado: "</span> + <span class="c-obj">location</span>.<span class="c-var">protocol</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+    <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Nombre en código del navegador: "</span> + <span class="c-obj">navigator</span>.<span class="c-var">appCodeName</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+
+    <span class="c-com">// javaEnabled() es un MÉTODO (lleva paréntesis) y devuelve true o false</span>
+    <span class="c-ctl">if</span> (<span class="c-obj">navigator</span>.<span class="c-fn">javaEnabled</span>()) {
+        <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Java SI disponible en esta ventana&lt;/p&gt;"</span>);
+    } <span class="c-ctl">else</span> {
+        <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Java NO disponible en esta ventana&lt;/p&gt;"</span>);
+    }
+
+    <span class="c-com">// Cerramos el flujo de escritura de la ventana nueva</span>
+    <span class="c-var">ventana</span>.<span class="c-var">document</span>.<span class="c-fn">close</span>();
+}
+
+<span class="c-fn">abrirVentanaNueva</span>();
+
+
+<span class="c-com">/* ------------------------------------------------------------
+   PARTE 2. Ventana principal
+   Fuera de la función: título y petición de datos con prompt().
+   ------------------------------------------------------------ */</span>
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;h1&gt;TAREA DWEC03&lt;/h1&gt;&lt;hr&gt;"</span>);
+
+<span class="c-com">// prompt() devuelve siempre un texto (o null si se pulsa Cancelar)</span>
+<span class="c-kw">const</span> <span class="c-var">nombre</span> = <span class="c-fn">prompt</span>(<span class="c-str">"Introduce tu nombre:"</span>, <span class="c-str">""</span>);
+<span class="c-kw">const</span> <span class="c-var">apellidos</span> = <span class="c-fn">prompt</span>(<span class="c-str">"Introduce tus apellidos:"</span>, <span class="c-str">""</span>);
+
+<span class="c-com">// Los datos de la fecha llegan como texto: parseInt() los convierte en números</span>
+<span class="c-kw">const</span> <span class="c-var">dia</span> = <span class="c-fn">parseInt</span>(<span class="c-fn">prompt</span>(<span class="c-str">"Introduce el día de tu nacimiento (1-31):"</span>, <span class="c-str">""</span>));
+<span class="c-kw">const</span> <span class="c-var">mes</span> = <span class="c-fn">parseInt</span>(<span class="c-fn">prompt</span>(<span class="c-str">"Introduce el mes de tu nacimiento (1-12):"</span>, <span class="c-str">""</span>));
+<span class="c-kw">const</span> <span class="c-var">anio</span> = <span class="c-fn">parseInt</span>(<span class="c-fn">prompt</span>(<span class="c-str">"Introduce el año de tu nacimiento (por ejemplo 1990):"</span>, <span class="c-str">""</span>));
+
+
+<span class="c-com">/* ------------------------------------------------------------
+   PARTE 3. Resultados
+   ------------------------------------------------------------ */</span>
+
+<span class="c-com">// Nombre completo: nombre + espacio + apellidos</span>
+<span class="c-kw">const</span> <span class="c-var">nombreCompleto</span> = <span class="c-var">nombre</span> + <span class="c-str">" "</span> + <span class="c-var">apellidos</span>;
+
+<span class="c-com">// --- Métodos de String ---</span>
+<span class="c-com">// Buscamos la A en mayúsculas para encontrar tanto "A" como "a".</span>
+<span class="c-com">// Las posiciones empiezan en 0 y si no la encuentra devuelve -1.</span>
+<span class="c-kw">const</span> <span class="c-var">nombreMayus</span> = <span class="c-var">nombreCompleto</span>.<span class="c-fn">toUpperCase</span>();
+<span class="c-kw">const</span> <span class="c-var">primeraA</span> = <span class="c-var">nombreMayus</span>.<span class="c-fn">indexOf</span>(<span class="c-str">"A"</span>);
+<span class="c-kw">const</span> <span class="c-var">ultimaA</span> = <span class="c-var">nombreMayus</span>.<span class="c-fn">lastIndexOf</span>(<span class="c-str">"A"</span>);
+
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Buenos días "</span> + <span class="c-var">nombreCompleto</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Tu nombre tiene "</span> + <span class="c-var">nombreCompleto</span>.<span class="c-var">length</span> + <span class="c-str">" caracteres, incluidos espacios.&lt;/p&gt;"</span>);   <span class="c-com">// length: propiedad, sin paréntesis</span>
+
+<span class="c-ctl">if</span> (<span class="c-var">primeraA</span> == -<span class="c-num">1</span>) {
+    <span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Tu nombre no tiene ninguna letra A.&lt;/p&gt;"</span>);
+} <span class="c-ctl">else</span> {
+    <span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;La primera letra A de tu nombre está en la posición: "</span> + <span class="c-var">primeraA</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+    <span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;La última letra A de tu nombre está en la posición: "</span> + <span class="c-var">ultimaA</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+}
+
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Tu nombre menos las 3 primeras letras es: "</span> + <span class="c-var">nombreCompleto</span>.<span class="c-fn">substring</span>(<span class="c-num">3</span>) + <span class="c-str">"&lt;/p&gt;"</span>);   <span class="c-com">// desde la posición 3 hasta el final</span>
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Tu nombre todo en mayúsculas es: "</span> + <span class="c-var">nombreMayus</span> + <span class="c-str">"&lt;/p&gt;"</span>);
+
+<span class="c-com">// --- Objeto Date ---</span>
+<span class="c-com">// ¡Ojo! En Date los meses van de 0 (enero) a 11 (diciembre): hay que restar 1 al mes.</span>
+<span class="c-kw">const</span> <span class="c-var">nacimiento</span> = <span class="c-kw">new</span> <span class="c-fn">Date</span>(<span class="c-var">anio</span>, <span class="c-var">mes</span> - <span class="c-num">1</span>, <span class="c-var">dia</span>);
+<span class="c-kw">const</span> <span class="c-var">hoy</span> = <span class="c-kw">new</span> <span class="c-fn">Date</span>();
+
+<span class="c-com">// Edad: diferencia de años, y uno menos si este año aún no ha llegado el cumpleaños</span>
+<span class="c-kw">let</span> <span class="c-var">edad</span> = <span class="c-var">hoy</span>.<span class="c-fn">getFullYear</span>() - <span class="c-var">nacimiento</span>.<span class="c-fn">getFullYear</span>();
+<span class="c-kw">const</span> <span class="c-var">yaCumplio</span> = <span class="c-var">hoy</span>.<span class="c-fn">getMonth</span>() &gt; <span class="c-var">nacimiento</span>.<span class="c-fn">getMonth</span>() ||
+    (<span class="c-var">hoy</span>.<span class="c-fn">getMonth</span>() == <span class="c-var">nacimiento</span>.<span class="c-fn">getMonth</span>() &amp;&amp; <span class="c-var">hoy</span>.<span class="c-fn">getDate</span>() &gt;= <span class="c-var">nacimiento</span>.<span class="c-fn">getDate</span>());
+<span class="c-ctl">if</span> (!<span class="c-var">yaCumplio</span>) {
+    <span class="c-var">edad</span>--;
+}
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Tu edad es: "</span> + <span class="c-var">edad</span> + <span class="c-str">" años.&lt;/p&gt;"</span>);
+
+<span class="c-com">// getDay() da el día de la semana: 0 = domingo, 1 = lunes... 6 = sábado</span>
+<span class="c-kw">const</span> <span class="c-var">diasSemana</span> = [<span class="c-str">"domingo"</span>, <span class="c-str">"lunes"</span>, <span class="c-str">"martes"</span>, <span class="c-str">"miércoles"</span>, <span class="c-str">"jueves"</span>, <span class="c-str">"viernes"</span>, <span class="c-str">"sábado"</span>];
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Naciste un feliz "</span> + <span class="c-var">diasSemana</span>[<span class="c-var">nacimiento</span>.<span class="c-fn">getDay</span>()] + <span class="c-str">" del año "</span> + <span class="c-var">nacimiento</span>.<span class="c-fn">getFullYear</span>() + <span class="c-str">".&lt;/p&gt;"</span>);
+
+<span class="c-com">// --- Objeto Math (no se crea con new: se usa directamente) ---</span>
+<span class="c-com">// Math.cos() trabaja en radianes: esto es el coseno de 180 radianes.</span>
+<span class="c-com">// (El coseno de 180 grados sería Math.cos(Math.PI), que da -1.)</span>
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;El coseno de 180 es: "</span> + <span class="c-obj">Math</span>.<span class="c-fn">cos</span>(<span class="c-num">180</span>) + <span class="c-str">"&lt;/p&gt;"</span>);
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;El número mayor de (34,67,23,75,35,19) es: "</span> + <span class="c-obj">Math</span>.<span class="c-fn">max</span>(<span class="c-num">34</span>, <span class="c-num">67</span>, <span class="c-num">23</span>, <span class="c-num">75</span>, <span class="c-num">35</span>, <span class="c-num">19</span>) + <span class="c-str">"&lt;/p&gt;"</span>);
+<span class="c-obj">document</span>.<span class="c-fn">write</span>(<span class="c-str">"&lt;p&gt;Ejemplo de número al azar: "</span> + <span class="c-obj">Math</span>.<span class="c-fn">random</span>() + <span class="c-str">"&lt;/p&gt;"</span>);
+</code></pre>
+
+  <h3 id="tarea-3-2-2-index-html">index.html</h3>
+  <pre class="vsc"><code><span class="c-pun">&lt;</span><span class="c-tag">!DOCTYPE</span> <span class="c-att">html</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;</span><span class="c-tag">html</span> <span class="c-att">lang</span>=<span class="c-str">"es"</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;</span><span class="c-tag">head</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">meta</span> <span class="c-att">charset</span>=<span class="c-str">"UTF-8"</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">meta</span> <span class="c-att">name</span>=<span class="c-str">"viewport"</span> <span class="c-att">content</span>=<span class="c-str">"width=device-width, initial-scale=1.0"</span><span class="c-pun">&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">title</span><span class="c-pun">&gt;</span>Tarea DWEC03<span class="c-pun">&lt;/</span><span class="c-tag">title</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;/</span><span class="c-tag">head</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;</span><span class="c-tag">body</span><span class="c-pun">&gt;</span>
+    <span class="c-com">&lt;!-- Todo el contenido lo escribe JavaScript con document.write().
+         El script va dentro del body para que escriba en esta página mientras se carga. --&gt;</span>
+    <span class="c-pun">&lt;</span><span class="c-tag">script</span> <span class="c-att">src</span>=<span class="c-str">"tarea.js"</span><span class="c-pun">&gt;</span><span class="c-pun">&lt;/</span><span class="c-tag">script</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;/</span><span class="c-tag">body</span><span class="c-pun">&gt;</span>
+<span class="c-pun">&lt;/</span><span class="c-tag">html</span><span class="c-pun">&gt;</span>
+</code></pre>
+</article>
+
+<article class="tema" id="tarea-4" data-num="T4" data-title="Tarea para DWEC04.">
+  <p class="tema-label">Tarea</p>
+  <h1>Tarea para DWEC04.</h1>
+
+  <h2 id="tarea-4-1-descripcion-de-la-tarea">1.- Descripción de la tarea</h2>
+  <p>Aplicación en JavaScript para <strong>gestionar edificios</strong>: dónde está cada uno y quién es el propietario de cada piso. De cada edificio se guarda: <strong>calle</strong>, <strong>número</strong>, <strong>código postal</strong> y <strong>plantas</strong> (cada planta tiene varias puertas, y cada puerta, el nombre de su propietario).</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Método del objeto <code>Edificio</code></th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><em>(constructor)</em> <code>(calle, numero, codigoPostal)</code></td><td>Crea el edificio y muestra: <em>construido nuevo edificio en calle: xxxxxx, nº: xx, CP: xxxxx.</em></td></tr>
+        <tr><td><code>agregarPlantasYPuertas(numplantas, puertas)</code></td><td>Añade ese número de plantas, cada una con ese número de puertas, <strong>a las que ya haya</strong>.</td></tr>
+        <tr><td><code>modificarNumero(numero)</code></td><td>Cambia el número.</td></tr>
+        <tr><td><code>modificarCalle(calle)</code></td><td>Cambia la calle.</td></tr>
+        <tr><td><code>modificarCodigoPostal(codigo)</code></td><td>Cambia el código postal.</td></tr>
+        <tr><td><code>imprimeCalle()</code></td><td>Devuelve la calle.</td></tr>
+        <tr><td><code>imprimeNumero()</code></td><td>Devuelve el número.</td></tr>
+        <tr><td><code>imprimeCodigoPostal()</code></td><td>Devuelve el código postal.</td></tr>
+        <tr><td><code>agregarPropietario(nombre, planta, puerta)</code></td><td>Asigna el propietario a ese piso y muestra: <em>xxxxxxxx es ahora el propietario de la puerta x de la planta x.</em></td></tr>
+        <tr><td><code>imprimePlantas()</code></td><td>Recorre el edificio e imprime el propietario de cada puerta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Ejemplo de salida esperada</h4>
+<pre><code>Instanciamos 3 objetos edificioA, edificioB y edificioC con estos datos:
+Construido nuevo edificio en calle: Garcia Prieto, nº: 58, CP: 15706.
+Construido nuevo edificio en calle: Camino Caneiro, nº: 29, CP: 32004.
+Construido nuevo edificio en calle: San Clemente, nº: s/n, CP: 15705.
+El código postal del edificio A es: 15706.
+La calle del edificio C es: San Clemente.
+El edificio B está situado en la calle Camino Caneiro número 29.
+
+Agregamos 2 plantas y 3 puertas por planta al edificio A...
+Agregamos 4 propietarios al edificio A...
+Jose Antonio Lopez es ahora el propietario de la puerta 1 de la planta 1.
+Luisa Martinez es ahora el propietario de la puerta 2 de la planta 1.
+Marta Castellón es ahora el propietario de la puerta 3 de la planta 1.
+Antonio Pereira es ahora el propietario de la puerta 2 de la planta 2.
+
+Listado de propietarios del edificio calle García Prieto número 58
+Propietario del piso 1 de la planta 1: Jose Antonio Lopez.
+Propietario del piso 2 de la planta 1: Luisa Martinez.
+Propietario del piso 3 de la planta 1: Marta Castellón.
+Propietario del piso 1 de la planta 2:
+Propietario del piso 2 de la planta 2: Antonio Pereira.
+Propietario del piso 3 de la planta 2:
+
+Agregamos 1 planta más al edificio A...
+Agregamos 1 propietario más al edificio A planta 3, puerta 2...
+Pedro Meijide es ahora el propietario de la puerta 2 de la planta 3.
+
+Listado de propietarios del edificio calle García Prieto número 58
+(… las 6 puertas anteriores …)
+Propietario del piso 1 de la planta 3:
+Propietario del piso 2 de la planta 3: Pedro Meijide</code></pre>
+  <div class="key">
+    <span class="key-title">Pista</span>
+    <p>La recomendación del aula: crea <strong>todos los métodos dentro del objeto Edificio</strong> y usa los métodos <code>imprime…</code> para mostrar las propiedades (no accedas a <code>edificioA.calle</code> directamente). Fíjate en que, al añadir 1 planta, el ejemplo le pone <strong>2 puertas</strong> (la planta 3 solo lista los pisos 1 y 2).</p>
+  </div>
+  <ul class="pts">
+    <li><strong>Entrega:</strong> un <code>.zip</code> con todos los ficheros (nada de pegar el código en un PDF). Nombre: <code>Barroso_Alvarez_Alicia_DWEC04_Tarea</code>.</li>
+    <li><strong>Rúbrica:</strong> creación del objeto Edificio; <code>agregarPlantasYPuertas</code>; los métodos <code>modificar…</code> e <code>imprime…</code>; <code>agregarPropietario</code>; <code>imprimePlantas</code>; y claridad del código (comentarios e indentación). La tarea <strong>no puntúa</strong> para la nota final: se corrige indicando los errores.</li>
+    <li><strong>Fecha límite:</strong> 18 de diciembre de 2026, 23:59 (actividad "Tarea para DWEC04." del aula).</li>
+  </ul>
+</article>
+
+
+<!-- =====================================================
+     VÍDEOS (canción de cada tema): data-num="VN", después de la tarea
+     ===================================================== -->
+<article class="tema" id="video-3" data-num="V3" data-title="Vídeo del tema 3: «Window».">
+  <p class="tema-label">Vídeo · Tema 3</p>
+  <h1>«Window»: la canción del tema 3.</h1>
+  <p>Canción con todo el tema (window, location, navigator, document, String, Math, Number, Boolean y Date) y la letra sincronizada con dibujos. La música suena desde Suno, así que necesita conexión.</p>
+  <p><a class="btn-pdf" href="../canciones/dwec-tema-3.html">▶ Abrir el vídeo en grande</a></p>
+  <iframe class="video-tema" src="../canciones/dwec-tema-3.html" title="Vídeo del tema 3" allow="autoplay; encrypted-media; fullscreen" allowfullscreen
+          style="width:100%;height:700px;border:0;background:transparent"></iframe>
+</article>
 
 <!-- Añadir aquí el siguiente tema: article class="tema" id="tema-N" data-num="N" data-title="..." -->
 </main>
@@ -1632,19 +2516,21 @@ Para añadir un PDF, crea un artículo con data-num="A", "B"…:
   const isAnexo=t=>['A','B','C','D'].includes(t.dataset.num);
   const isEj=t=>t.dataset.num.startsWith('E');
   const isTarea=t=>t.dataset.num.startsWith('T');
-  const temas_main=temas.filter(t=>!isAnexo(t)&&!isEj(t)&&!isTarea(t));
+  const isVideo=t=>t.dataset.num.startsWith('V');
+  const temas_main=temas.filter(t=>!isAnexo(t)&&!isEj(t)&&!isTarea(t)&&!isVideo(t));
   const temas_ej=temas.filter(t=>isEj(t)&&t.dataset.num!=='E0');
   const temas_pre=temas.filter(t=>t.dataset.num==='E0');
   const temas_anex=temas.filter(t=>isAnexo(t));
   const temas_tarea=temas.filter(t=>isTarea(t));
+  const temas_video=temas.filter(t=>isVideo(t));
 
   function buildItem(t){
     const li=document.createElement('li');
     const btn=document.createElement('button');
     btn.type='button'; btn.className='tema-btn'; btn.dataset.target=t.id;
     const n=t.dataset.num;
-    const label=isTarea(t)?'Tarea DWEC0'+n.slice(1):isAnexo(t)?'Anexo '+n:n==='E0'?'Antes de empezar':isEj(t)?'Ejercicios Tema '+n.slice(1):'Tema '+n;
-    btn.innerHTML='<span class="n">'+(n==='E0'?'0':n.replace(/^[ET]/,''))+'</span><span>'+label+'</span>';
+    const label=isVideo(t)?'Vídeo Tema '+n.slice(1):isTarea(t)?'Tarea DWEC0'+n.slice(1):isAnexo(t)?'Anexo '+n:n==='E0'?'Antes de empezar':isEj(t)?'Ejercicios Tema '+n.slice(1):'Tema '+n;
+    btn.innerHTML='<span class="n">'+(n==='E0'?'0':n.replace(/^[ETV]/,''))+'</span><span>'+label+'</span>';
     const sub=document.createElement('div'); sub.className='sub'; sub.hidden=true;
     t.querySelectorAll('h2[id],h3[id]').forEach(h=>{
       const a=document.createElement('a');
@@ -1656,7 +2542,7 @@ Para añadir un PDF, crea un artículo con data-num="A", "B"…:
       a.addEventListener('click',()=>body.classList.remove('menu-open'));
       sub.appendChild(a);
     });
-    btn.addEventListener('click',()=>show(t.id,true));
+    btn.addEventListener('click',()=>{ if(btn.getAttribute('aria-current')==='true'){ sub.hidden=!sub.hidden; return; } show(t.id,true); });
     li.append(btn,sub); return li;
   }
 
@@ -1684,6 +2570,11 @@ Para añadir un PDF, crea un artículo con data-num="A", "B"…:
     temas_tarea.forEach(t=>list.appendChild(buildItem(t)));
   }
 
+  if(temas_video.length){
+    addSep('Vídeos');
+    temas_video.forEach(t=>list.appendChild(buildItem(t)));
+  }
+
   function show(id,scroll){
     temas.forEach(t=>t.hidden=t.id!==id);
     list.querySelectorAll('.tema-btn').forEach(b=>{
@@ -1691,10 +2582,39 @@ Para añadir un PDF, crea un artículo con data-num="A", "B"…:
       b.setAttribute('aria-current',on?'true':'false');
       b.nextElementSibling.hidden=!on;
     });
-    if(scroll) window.scrollTo(0,0);
+    temaActual=id;
+    if(scroll){ window.scrollTo(0,0); guardaPos(); }
   }
-  const fromHash=location.hash && document.querySelector(location.hash);
-  show(fromHash ? fromHash.closest('.tema').id : temas[0].id,false);
+  // Al recargar, volver al mismo tema y a la misma altura (salvo que se llegue con un enlace #apartado distinto)
+  var POS_KEY='daw-pos-'+location.pathname.split('/').pop(), temaActual=null;
+  // Vídeos: el recuadro se ajusta a la altura que avisa el propio vídeo
+  window.addEventListener('message',e=>{
+    if(!e.data||e.data.tipo!=='daw-video-alto') return;
+    document.querySelectorAll('iframe.video-tema').forEach(f=>{ if(f.contentWindow===e.source) f.style.height=e.data.alto+'px'; });
+  });
+  // Enlaces internos a otro apartado (p. ej. #video-3): mostrar ese apartado
+  document.querySelector('main').addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    let el=null; try{ el=document.querySelector(a.getAttribute('href')); }catch(_){}
+    const t=el&&el.closest('.tema');
+    if(t&&t.hidden){ e.preventDefault(); show(t.id,true); history.replaceState(null,'',a.getAttribute('href')); if(el!==t) setTimeout(()=>el.scrollIntoView(),0); }
+  });
+  function guardaPos(){ try{ if(temaActual) localStorage.setItem(POS_KEY,JSON.stringify({id:temaActual,y:Math.round(window.scrollY),hash:location.hash})); }catch(e){} }
+  let fromHash=null;
+  try{ fromHash=location.hash && document.querySelector(location.hash); }catch(e){}
+  let pos=null; try{ pos=JSON.parse(localStorage.getItem(POS_KEY)||'null'); }catch(e){}
+  if(pos && pos.id && document.getElementById(pos.id) && (!location.hash || location.hash===pos.hash)){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    show(pos.id,false);
+    let tocado=false; const marca=()=>{ tocado=true; };
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,marca,{once:true,passive:true}));
+    const ir=()=>{ if(!tocado) window.scrollTo(0,pos.y); };
+    ir(); requestAnimationFrame(ir); window.addEventListener('load',ir); setTimeout(ir,300); setTimeout(ir,900);
+  } else show(fromHash && fromHash.closest('.tema') ? fromHash.closest('.tema').id : temas[0].id,false);
+  let tPos=null;
+  window.addEventListener('scroll',()=>{ clearTimeout(tPos); tPos=setTimeout(guardaPos,200); },{passive:true});
+  window.addEventListener('pagehide',guardaPos);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) guardaPos(); });
 
   // Resaltar apartado visible
   const links=()=>[...list.querySelectorAll('.sub a')];
@@ -2306,6 +3226,38 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 })();
 </script>
 <!-- daw-menu:fin -->
+<!-- daw-volver:inicio · Pestaña «⌂ Inicio» fija en la esquina superior izquierda (app DAW) -->
+<style id="daw-volver-css">
+aside .back-home{display:none!important}
+.daw-casa{position:fixed;top:0;left:0;z-index:60;display:inline-flex;align-items:center;gap:.5rem;
+  padding:calc(.55rem + env(safe-area-inset-top,0px)) 1.1rem .6rem calc(.75rem + env(safe-area-inset-left,0px));
+  border-radius:0 0 18px 0;background:var(--side);color:var(--side-strong,var(--side-ink));text-decoration:none;
+  font-family:inherit;font-size:.92rem;font-weight:700;line-height:1;letter-spacing:.01em;
+  box-shadow:0 2px 0 rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent;transition:padding .18s,box-shadow .18s}
+.daw-casa .ico{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:color-mix(in srgb,var(--side-strong,var(--side-ink)) 12%,transparent)}
+.daw-casa .ico svg{width:1.05rem;height:1.05rem}
+.daw-casa .fl{display:inline-block;transition:transform .18s;opacity:.7}
+.daw-casa:hover{padding-right:1.35rem;box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.22)}
+.daw-casa:hover .fl{transform:translateX(-4px);opacity:1}
+.daw-casa:active{filter:brightness(.95)}
+aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
+.menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+@media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
+@media print{ .daw-casa{display:none} }
+</style>
+<script id="daw-volver-js">
+(function(){
+  var orig=document.querySelector('aside .back-home');
+  var a=document.createElement('a');
+  a.className='daw-casa'; a.href=orig?orig.getAttribute('href'):'../index.html';
+  a.title='Volver al inicio'; a.setAttribute('aria-label','Volver al inicio');
+  a.innerHTML='<span class="fl" aria-hidden="true">←</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5V14h4v5.5h4.5V10"/></svg></span>Inicio';
+  document.body.appendChild(a);
+})();
+</script>
+<!-- daw-volver:fin -->
 <!-- daw-claude:inicio · Botón "Preguntar a Claude" (app DAW) -->
 <style id="daw-claude-css">
 .daw-ask-fila{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}
@@ -2391,6 +3343,44 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
 .hl-tip{border-radius:12px!important;box-shadow:0 8px 24px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-sub{background:#4a3c00!important;color:#fff3bf!important}
   :root:not([data-theme="light"]) .hl-bar > button[aria-pressed="true"].dk-nota{background:#14401f!important;color:#d3f9d8!important} }
+/* ===== Barra flotante en bolas: Subrayar grande, Claude y Nota pequeñas (solo icono; el nombre sale al pasar por encima) ===== */
+.hl-bar{align-items:center!important;gap:.5rem!important}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:relative;width:2.1rem;height:2.1rem!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;
+  border:2px solid transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;overflow:visible}
+.hl-bar > button.dk-sub{width:3.6rem;height:3.6rem!important}
+.hl-bar .dk-ico{width:100%;height:100%;border-radius:50%}
+.hl-bar .dk-ico svg{width:.95rem;height:.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.55rem;height:1.55rem}
+.hl-bar .dk-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after,.hl-bar button.dk-sub::after{content:attr(data-atajo)!important;display:block!important;
+  position:absolute;left:-.35rem;bottom:-.25rem;margin:0!important;padding:.05rem .3rem!important;border-radius:999px!important;font:700 .6rem/1.3 system-ui,sans-serif!important;
+  background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
+.hl-bar button.dk-sub::after{font-size:.68rem!important}
+/* Sin mensajes de ayuda ni «Quitar todos»: solo las bolas (cada subrayado se quita pulsándolo) */
+.hl-bar .hl-tip,.hl-bar .hl-clear{display:none!important}
+.hl-bar > button.dk-claude:hover,.hl-bar > button.dk-nota:hover,.hl-bar > button.dk-sub:hover{transform:scale(1.08)}
+/* Activado (subrayando o escribiendo nota): anillo de color alrededor de la bola */
+.hl-bar > button[aria-pressed="true"].dk-sub{background:transparent!important;border-color:#fab005!important;box-shadow:0 0 0 4px rgba(250,176,5,.35),0 2px 8px rgba(0,0,0,.18)!important}
+.hl-bar > button[aria-pressed="true"].dk-nota{background:transparent!important;border-color:#2f9e44!important;box-shadow:0 0 0 4px rgba(47,158,68,.3),0 2px 8px rgba(0,0,0,.18)!important}
+/* ===== Barra flotante compacta: cápsula vertical (Claude · Nota · Subrayar ⌘B) ===== */
+.hl-bar{display:flex!important;flex-direction:column;align-items:center;gap:.4rem!important;width:auto;height:auto;padding:.4rem;border-radius:999px;
+  right:calc(.75rem + env(safe-area-inset-right,0px))!important;bottom:calc(.75rem + env(safe-area-inset-bottom,0px))!important;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.92;transition:opacity .15s}
+.hl-bar:hover{opacity:1}
+.hl-bar > button.dk-claude,.hl-bar > button.dk-nota,.hl-bar > button.dk-sub,.hl-bar button.daw-ask-flot.dk-claude{
+  position:static!important;width:2.15rem;height:2.15rem!important;box-shadow:none!important;border-width:2px!important}
+.hl-bar > button.dk-sub{order:3;width:2.95rem;height:auto!important;border-radius:999px!important;padding:0 0 .2rem!important;flex-direction:column;background:none!important}
+.hl-bar > button.dk-sub .dk-ico{width:2.95rem;height:2.95rem}
+.hl-bar > button.dk-sub .dk-ico svg{width:1.45rem;height:1.45rem}
+.hl-bar .dk-ico svg{width:1.05rem;height:1.05rem}
+.hl-bar button.dk-claude::after,.hl-bar button.dk-nota::after{display:none!important}
+.hl-bar button.dk-sub::after{position:static!important;transform:none!important;display:block!important;margin-top:.15rem!important;padding:0!important;border:0!important;
+  box-shadow:none!important;background:none!important;color:var(--muted)!important;font:700 .7rem/1 system-ui,sans-serif!important}
+.hl-bar > button[aria-pressed="true"].dk-sub{border-color:transparent!important;box-shadow:none!important}
+.hl-bar > button[aria-pressed="true"].dk-sub .dk-ico{box-shadow:0 0 0 3px #fab005,0 0 0 6px rgba(250,176,5,.3)}
+.hl-bar > button[aria-pressed="true"].dk-nota{box-shadow:0 0 0 3px rgba(47,158,68,.35)!important}
 </style>
 <script id="daw-claude-js">
 (function(){
@@ -2639,6 +3629,9 @@ td .nota,th .nota,li .nota{margin:.35rem 0 .1rem}
     var html='<span class="dk-ico" aria-hidden="true">'+SVG[tipo]+'</span><span class="dk-txt">'+txt+'</span>';
     if(b.innerHTML!==html) b.innerHTML=html;
     b.classList.add('dk-'+tipo);
+    var at=tecla(tipo==='sub'?'B':tipo==='nota'?'E':'K');
+    if(b.dataset.atajo!==at) b.dataset.atajo=at;
+    if(b.title!==txt+' · '+at) b.title=txt+' · '+at;
   }
   function pintarBarra(){
     var bar=document.querySelector('.hl-bar'); if(!bar) return;

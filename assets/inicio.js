@@ -121,7 +121,7 @@
   // El calendario es solo para organizarse; los plazos de verdad son los del temario.
   const finReal = t => (t.fin && /^\d{4}-/.test(t.fin)) ? parseISO(t.fin) : null;
   const tareaHecha = t => t.estado === 'Terminado' || !!t.tarea;
-  const conTarea = t => !t.sinTarea;   // sinTarea: true en datos.js → esa unidad no tiene tarea
+  const conTarea = t => !t.sinTarea;   // sinTarea: true en datos.js → esa unidad no tiene tarea (caducada: true solo cambia la casilla por «Caducada»)
   function pendientesTem() {
     return D.temario.filter(t => conTarea(t) && finReal(t) && !tareaHecha(t))
       .map(t => ({ t, a: asig(t.asig), d: finReal(t) })).sort((p, q) => p.d - q.d);
@@ -216,7 +216,7 @@
     tarTema = t; tarCheck = chk;
     const a = asig(t.asig);
     $('#tarSub').innerHTML = `${tag(a)} Tema ${esc(t.tema)} · ${esc(t.titulo)}`;
-    tfrm.hecha.checked = true;
+    tfrm.tarea.value = 'hecha';   // por defecto: hecha y entregada
     tfrm.nota.value = t.nota || '';
     tfrm.terminado.checked = true;
     if (tdlg.showModal) tdlg.showModal(); else tdlg.setAttribute('open', '');
@@ -232,7 +232,7 @@
   tfrm.addEventListener('submit', ev => {
     ev.preventDefault();
     const t = tarTema; if (!t) return;
-    guardarTem(t, 'tarea', tfrm.hecha.checked);
+    setEstadoTarea(t, tfrm.tarea.value);
     guardarTem(t, 'nota', tfrm.nota.value.trim());
     if (tfrm.terminado.checked) guardarTem(t, 'estado', 'Terminado');
     cerrarCompletar(true);
@@ -699,6 +699,13 @@
   const CAMPOS_TEM = ['titulo', 'inicio', 'fin', 'nota', 'estado'];
   const ESTADOS = ['Pendiente', 'En curso', 'Terminado'];
   const keyTem = t => t.asig + '|' + t.tema;
+  // Estado de la tarea: 'hecha' (tarea: true), 'sin' (sinTarea: true), 'caducada' (caducada: true) o '' (pendiente)
+  const estadoTarea = t => t.tarea ? 'hecha' : t.sinTarea ? 'sin' : t.caducada ? 'caducada' : '';
+  function setEstadoTarea(t, v) {
+    guardarTem(t, 'tarea', v === 'hecha');
+    guardarTem(t, 'sinTarea', v === 'sin');
+    guardarTem(t, 'caducada', v === 'caducada');
+  }
   const ORIG_TEM = Object.fromEntries(D.temario.map(t => [keyTem(t), { ...t }]));
   let cambiosTem = {};
   try { cambiosTem = JSON.parse(localStorage.getItem(KEY_TEM) || '{}'); } catch (e) { cambiosTem = {}; }
@@ -707,7 +714,7 @@
   function guardarTem(t, campo, valor) {
     t[campo] = valor;
     const k = keyTem(t), o = ORIG_TEM[k], c = cambiosTem[k] || {};
-    const igual = campo === 'tarea' ? !!(o && o.tarea) === !!valor : o && o[campo] === valor;
+    const igual = (campo === 'tarea' || campo === 'sinTarea' || campo === 'caducada') ? !!(o && o[campo]) === !!valor : o && o[campo] === valor;
     if (igual) delete c[campo]; else c[campo] = valor;
     if (Object.keys(c).length) cambiosTem[k] = c; else delete cambiosTem[k];
     try { localStorage.setItem(KEY_TEM, JSON.stringify(cambiosTem)); } catch (err) { /* sin almacenamiento */ }
@@ -737,7 +744,7 @@
     inicio: t => t.inicio || null,
     fin: t => t.fin || null,
     nota: numNota,
-    tarea: t => t.tarea ? 1 : 0,
+    tarea: t => ({ hecha: 3, sin: 2, caducada: 1 })[estadoTarea(t)] || 0,
     estado: t => { const i = ESTADOS.indexOf(t.estado); return i < 0 ? 9 : i; },
   };
   function ordenarTem(filas) {
@@ -761,10 +768,10 @@
     pintarTemario();
   });
 
-  // Color de la fila: verde si está hecho; rojo si se ha pasado el plazo; amarillo si caduca en 5 días o menos
+  // Color de la fila: verde si el tema está terminado; rojo si se ha pasado el plazo; amarillo si caduca en 5 días o menos
   function claseFila(t) {
-    if (t.estado === 'Terminado' || t.tarea) return 'fila-terminado';
-    if (t.sinTarea) return '';
+    if (t.estado === 'Terminado') return 'fila-terminado';   // verde solo si el TEMA está terminado
+    if (t.tarea || t.sinTarea) return '';   // tarea entregada o sin tarea: ni rojo ni amarillo
     const fin = t.fin && /^\d{4}-/.test(t.fin) ? parseISO(t.fin) : null;
     if (!fin) return '';
     const n = diffDays(fin, HOY);
@@ -782,11 +789,16 @@
     $('#temTabla tbody').innerHTML = filas.map(t => {
       const a = asig(t.asig);
       const estCls = t.estado === 'Terminado' ? 'terminado' : t.estado === 'En curso' ? 'en-curso' : '';
-      const link = a.archivo && (a.resumidos || []).includes(Number(t.tema)) ? `<a class="ir" href="${esc(a.archivo)}#tema-${t.tema}">Resumen →</a>` : '';
+      const tieneRes = a.archivo && (a.resumidos || []).includes(Number(t.tema));
       const k = esc(keyTem(t));
+      // El título lleva al resumen del tema (si lo hay)
+      const titulo = tieneRes
+        ? `<a class="tit-res" href="${esc(a.archivo)}#tema-${t.tema}" title="Abrir el resumen del tema ${esc(t.tema)}">${esc(t.titulo)}<span aria-hidden="true"> →</span></a>`
+        : esc(t.titulo);
       // Nota y estado se editan siempre; título y fechas, solo con "Editar"
       const inp = (campo, cls, ph) => `<input class="tem-in ${cls}" data-k="${k}" data-campo="${campo}" value="${esc(t[campo])}" placeholder="${ph}" aria-label="${campo} del tema ${esc(t.tema)}">`;
-      const chkTarea = t.sinTarea ? '<span class="sin-tarea" title="Esta unidad no tiene tarea">Sin tarea</span>' : `<input type="checkbox" class="check tem-tarea" data-k="${k}" ${t.tarea ? 'checked' : ''} aria-label="Tarea del tema ${esc(t.tema)} hecha">`;
+      const et = estadoTarea(t), OPC_TAREA = [['', '— Pendiente'], ['hecha', '✓ Entregada'], ['sin', 'Sin tarea'], ['caducada', 'Caducada']];
+      const chkTarea = `<span class="pill-tarea ${et || 'pendiente'}"><select class="tem-tarea" data-k="${k}" aria-label="Tarea del tema ${esc(t.tema)}">${OPC_TAREA.map(([v, txt]) => `<option value="${v}"${v === et ? ' selected' : ''}>${txt}</option>`).join('')}</select></span>`;
       const ICONO = { 'Pendiente': '○', 'En curso': '◐', 'Terminado': '✓' };
       const sel = `<span class="pill-estado ${estCls || 'pendiente'}"><select class="tem-in" data-k="${k}" data-campo="estado" aria-label="estado del tema ${esc(t.tema)}">${
         [...new Set([...ESTADOS, t.estado].filter(Boolean))].map(e => `<option value="${esc(e)}"${e === t.estado ? ' selected' : ''}>${ICONO[e] || '•'} ${esc(e)}</option>`).join('')}</select></span>`;
@@ -794,12 +806,12 @@
         return `<tr class="${claseFila(t)}">
           <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td>${inp('titulo', 'tem-tit', 'Título')}</td>
           <td>${inp('inicio', 'mono', 'AAAA-MM-DD')}</td><td>${inp('fin', 'mono', 'AAAA-MM-DD hh:mm')}</td>
-          <td>${inp('nota', 'mono tem-nota', '—')}</td><td class="td-tarea">${chkTarea}</td><td>${sel}</td><td>${link}</td></tr>`;
+          <td>${inp('nota', 'mono tem-nota', '—')}</td><td class="td-tarea">${chkTarea}</td><td>${sel}</td></tr>`;
       }
       return `<tr class="${claseFila(t)}">
-        <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td>${esc(t.titulo)}</td>
+        <td>${tag(a)}</td><td class="mono">${esc(t.tema)}</td><td>${titulo}</td>
         <td class="mono">${esc(fmtNum(t.inicio))}</td><td class="mono">${esc(fmtNum((t.fin || '').slice(0, 10)))}</td>
-        <td>${inp('nota', 'mono tem-nota', '—')}</td><td class="td-tarea">${chkTarea}</td><td>${sel}</td><td>${link}</td></tr>`;
+        <td>${inp('nota', 'mono tem-nota', '—')}</td><td class="td-tarea">${chkTarea}</td><td>${sel}</td></tr>`;
     }).join('');
     $('#temCopiar').hidden = !(editandoTem || hayCambiosTem());
     $('#temReset').hidden = !hayCambiosTem();
@@ -815,8 +827,8 @@
   $('#temTabla').addEventListener('change', ev => {
     if (ev.target.matches('.tem-tarea')) {
       const t = D.temario.find(x => keyTem(x) === ev.target.dataset.k); if (!t) return;
-      guardarTem(t, 'tarea', ev.target.checked);
-      pintarEntregas(); pintarPortadas(); pintarMiniAsig(); pintarCal();
+      setEstadoTarea(t, ev.target.value);
+      pintarEntregas(); pintarPortadas(); pintarMiniAsig(); pintarCal(); pintarTemario();
       return;
     }
     const el = ev.target.closest('.tem-in'); if (!el) return;
@@ -832,7 +844,7 @@
     if (!confirm('¿Descartar los cambios del temario guardados en este navegador y volver a los de datos.js?')) return;
     cambiosTem = {};
     try { localStorage.removeItem(KEY_TEM); } catch (err) { /* sin almacenamiento */ }
-    D.temario.forEach(t => { delete t.tarea; Object.assign(t, ORIG_TEM[keyTem(t)]); });
+    D.temario.forEach(t => { delete t.tarea; delete t.sinTarea; delete t.caducada; Object.assign(t, ORIG_TEM[keyTem(t)]); });
     pintarPortadas(); pintarMiniAsig(); editarTem(editandoTem);
   });
   async function copiarTexto(txt, b) {

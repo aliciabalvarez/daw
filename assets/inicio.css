@@ -332,7 +332,18 @@ th[aria-sort="ascending"] .sort-ic,th[aria-sort="descending"] .sort-ic{opacity:1
 /* Columna Tarea */
 #temTabla td.td-tarea,#temTabla th[data-col="tarea"]{text-align:center}
 .td-tarea .check{margin:0 auto}
-.td-tarea .sin-tarea{font-size:.75rem;color:var(--muted);white-space:nowrap}
+/* Tarea: etiqueta de texto con borde fino (distinta de la píldora rellena del estado del tema) */
+.pill-tarea{--tf:var(--muted);--tl:transparent;position:relative;display:inline-flex;align-items:center;border-radius:6px;color:var(--tf);border:1px dashed var(--tl)}
+.pill-tarea::after{content:"▾";position:absolute;right:.4rem;font-size:.65rem;pointer-events:none;opacity:.7}
+.pill-tarea select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:.76rem;font-weight:600;padding:.18rem 1.2rem .18rem .45rem;cursor:pointer;white-space:nowrap}
+.pill-tarea select:focus{outline:none}
+.pill-tarea:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.pill-tarea option{color:var(--ink);background:var(--paper);font-weight:500}
+.pill-tarea.pendiente{--tl:color-mix(in srgb,var(--muted) 45%,transparent)}
+.pill-tarea.hecha{--tf:var(--ok);--tl:var(--ok)}
+.pill-tarea.sin{--tf:var(--muted)}
+.pill-tarea.caducada{--tf:var(--late);--tl:var(--late)}
+.pill-tarea.hecha,.pill-tarea.caducada{border-style:solid}
 
 /* Completar tarea */
 .dlg-sub{margin:-.4rem 0 .2rem;font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
@@ -464,6 +475,10 @@ a.mini-asig-it[href]:hover{background:var(--chip)}
 .li-ico:hover{color:var(--ink);background:var(--paper);border-color:var(--line)}
 .li-ico-res{color:var(--t);background:var(--c)}
 .li-ico-res:hover{color:var(--t);background:var(--c);border-color:var(--t)}
+/* Temario: el título enlaza al resumen */
+.tit-res{color:var(--accent);font-weight:600;text-decoration:none}
+.tit-res:hover{text-decoration:underline}
+.tit-res-ej{color:var(--accent);font-weight:600}
 .li-ico:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){.lista li.prox-item{grid-template-columns:auto minmax(0,1fr) auto;row-gap:.3rem}
   .prox-item .li-acc{grid-column:2;grid-row:2}.prox-item .cuando{grid-column:3;grid-row:1 / span 2}}
