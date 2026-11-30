@@ -3944,6 +3944,1117 @@ finally:
 </details>
 </article>
 
+<!-- ===================== EJERCICIOS TEMA 3 ===================== -->
+<article class="tema" id="ej-ut3" data-num="E4" data-title="Ejercicios Tema 3">
+<p class="tema-label">Ejercicios Tema 3</p>
+<h1>Ejercicios Tema 3</h1>
+<p class="intro">Los ejercicios de las tres presentaciones de funciones del aula (A, B y C), del 1 al 29, más dos extra de la presentación A. Cada uno tiene la solución desplegable: es la del profesorado (<em>Soluciones Ejercicios Tema 3</em>), corregida donde tenía fallos (te aviso en cada caso).</p>
+<div class="key"><span class="key-title">Ojo con los apuntes</span><p>Las presentaciones ponen «TEMA 4. FUNCIONES» en la portada, pero son de la <strong>UT3</strong>. Y la numeración salta del ejercicio 15 al 17: aquí el 16 es el ejemplo «con <code>nonlocal</code>» que va entre los dos, que es el que resuelve el archivo <code>16externa.py</code>.</p></div>
+
+<h2 id="e4-a">Funciones, parámetros y argumentos</h2>
+<p>Ejercicios de la presentación <em>UT3.A. JGS – Funciones</em>: definir y llamar funciones, argumentos posicionales y nombrados, valores por defecto, <code>*args</code>, <code>**kwargs</code> y <code>return</code>.</p>
+
+<h3 id="e4-1">Ejercicio 1. Cuadrado de un número</h3>
+<p>Crea una función que reciba un número y <strong>devuelva</strong> su cuadrado. Úsala 3 veces con números distintos.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def cuadrado(n):
+    return n * n
+
+print(cuadrado(2))
+print(cuadrado(5))
+print(cuadrado(10))</pre>
+</details>
+
+<h3 id="e4-1b">Ejercicio 1b. Cuadrados de una lista con un for</h3>
+<p>Con la función <code>cuadrado(n)</code> anterior: crea una lista <code>numeros</code> con al menos cinco enteros, recórrela con un <code>for</code> y, en cada vuelta, llama a <code>cuadrado()</code> con ese número y muestra el resultado.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def cuadrado(n):
+    return n * n
+
+numeros = [2, 5, 10, 4, 7, 9, 19, 32,33,67,98]
+
+for numero in numeros:
+    print(cuadrado(numero))
+
+<span class="c">#ahora los vamos guardando en una lista y los imprimimos al final</span>
+cuadrados = []
+for numero in numeros:
+    cuadrados.append(cuadrado(numero))
+
+print(cuadrados)</pre>
+<p>La segunda parte va guardando los resultados con <code>append()</code> para mostrar la lista entera al final.</p>
+</details>
+
+<h3 id="e4-1c">Ejercicio 1c. Función que devuelve una lista: cuadrados_lista</h3>
+<p>Crea <code>cuadrados_lista(lista)</code>: recibe una lista de números, la recorre con un <code>for</code>, calcula el cuadrado de cada uno y <strong>devuelve una lista nueva</strong> con los cuadrados. En el programa principal crea una lista de al menos cinco enteros, llama a la función y muestra la lista devuelta.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def cuadrados_lista(lista):
+    resultados = []
+    for numero in lista:
+        resultados.append(numero * numero)
+    return resultados
+
+<span class="c"># Lista con 20 números</span>
+numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+           11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+<span class="c"># Llamamos a la función pasando la lista completa</span>
+cuadrados = cuadrados_lista(numeros)
+
+<span class="c"># Mostramos el resultado</span>
+print("Lista original:")
+print(numeros)
+
+print("\nLista de cuadrados:")
+print(cuadrados)</pre>
+</details>
+
+<h3 id="e4-2">Ejercicio 2. Orden básico: multiplicar(a, b)</h3>
+<p>Crea <code>multiplicar(a, b)</code>, que devuelva <code>a * b</code>. Llámala con <code>multiplicar(3, 4)</code> y con <code>multiplicar(4, 3)</code>. ¿Cambia el resultado? ¿Por qué?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def multiplicar(a, b):
+    return a * b
+
+<span class="c"># Llamadas a la función</span>
+resultado1 = multiplicar(3, 4)
+resultado2 = multiplicar(4, 3)
+
+print("multiplicar(3, 4) =", resultado1)
+print("multiplicar(4, 3) =", resultado2)</pre>
+<p><strong>No cambia</strong> (12 las dos veces): la multiplicación es conmutativa, así que da igual qué valor llegue a <code>a</code> y cuál a <code>b</code>.</p>
+</details>
+
+<h3 id="e4-2b">Ejercicio 2b. Orden que sí cambia: restar(a, b)</h3>
+<p>Crea <code>restar(a, b)</code>, que devuelva <code>a - b</code>. Llámala con <code>restar(10, 2)</code> y con <code>restar(2, 10)</code>. ¿Por qué ahora el orden sí importa?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def restar(a, b):
+    return a - b
+
+<span class="c"># Llamadas a la función</span>
+resultado1 = restar(10, 2)
+resultado2 = restar(2, 10)
+
+print("restar(10, 2) =", resultado1)
+print("restar(2, 10) =", resultado2)</pre>
+<p>Da <code>8</code> y <code>-8</code>. Con argumentos <strong>posicionales</strong>, el primer valor va al primer parámetro y el segundo al segundo; la resta no es conmutativa, así que cambiar el orden cambia el resultado.</p>
+</details>
+
+<h3 id="e4-3">Ejercicio 3. Caso realista (error silencioso): calcular_salario</h3>
+<p>Crea <code>calcular_salario(sueldo_base, horas_extras)</code>, que devuelva el salario total sabiendo que cada hora extra vale 15 €. Llámala bien y luego intercambiando el orden de los argumentos. ¿Qué problema puede dar esto en un programa real?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def calcular_salario(sueldo_base, horas_extras):
+    return sueldo_base + (horas_extras * 15)
+
+<span class="c"># Uso correcto</span>
+resultado_correcto = calcular_salario(1000, 10)
+print("Uso correcto:", resultado_correcto)
+
+<span class="c"># Uso incorrecto (orden intercambiado)</span>
+resultado_incorrecto = calcular_salario(10, 1000)
+print("Uso incorrecto:", resultado_incorrecto)</pre>
+<p>Bien llamada da <code>1150</code> (1000 + 10 × 15); al revés da <code>15010</code> (10 + 1000 × 15). Python <strong>no da ningún error</strong>: el programa sigue y el dato está mal. Es un <em>error silencioso</em>, el más peligroso, porque nadie se entera hasta que alguien cobra mal la nómina.</p>
+</details>
+
+<h3 id="e4-4">Ejercicio 4. Varios parámetros posicionales: crear_usuario</h3>
+<p>Crea <code>crear_usuario(nombre, edad, ciudad)</code>, que devuelva un texto como <code>Ana tiene 25 años y vive en Madrid</code>. Llámala bien, luego cambiando el orden de los argumentos, y explica qué pasa.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def crear_usuario(nombre, edad, ciudad):
+    return f"{nombre} tiene {edad} años y vive en {ciudad}"
+
+<span class="c"># Uso correcto</span>
+usuario1 = crear_usuario("Ana", 25, "Madrid")
+print("Uso correcto:", usuario1)
+
+<span class="c"># Uso incorrecto (orden cambiado)</span>
+usuario2 = crear_usuario("Madrid", "Ana", 25)
+print("Uso incorrecto:", usuario2)</pre>
+<p>La segunda llamada da <code>Madrid tiene Ana años y vive en 25</code>: otra vez sin error, solo un resultado absurdo.</p>
+<div class="key"><span class="key-title">Pista</span><p>Los posicionales son seguros con <strong>pocos parámetros</strong> (2 o 3) y un orden evidente, como <code>resta(10, 5)</code>. Con muchos parámetros, o varios del mismo tipo, es fácil confundir el orden: mejor <strong>argumentos nombrados</strong>.</p></div>
+</details>
+
+<h3 id="e4-5">Ejercicio 5. Reescribir con argumentos nombrados</h3>
+<p>Con la misma <code>crear_usuario(nombre, edad, ciudad)</code>: llámala usando <strong>argumentos nombrados</strong>, cambia el orden de los argumentos y comprueba que el resultado sigue siendo correcto.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def crear_usuario(nombre, edad, ciudad):
+    return f"{nombre} tiene {edad} años y vive en {ciudad}"
+
+usuario = crear_usuario(ciudad="Madrid", nombre="Ana", edad=25)
+print(usuario)
+usuario = crear_usuario(nombre="Ana", ciudad="Madrid",  edad=25)
+print(usuario)</pre>
+<p>Las dos llamadas imprimen <code>Ana tiene 25 años y vive en Madrid</code>: con <code>nombre=…</code>, <code>edad=…</code> cada valor va a su parámetro, estén en el orden que estén.</p>
+</details>
+
+<h3 id="e4-6">Ejercicio 6. Parámetro opcional: saludar(nombre, idioma)</h3>
+<p>Crea <code>saludar(nombre, idioma)</code>: si el idioma es <code>"es"</code> dice «Hola»; si es <code>"en"</code>, «Hello». Si no se pasa idioma, usa <code>"es"</code> por defecto.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def saludar(nombre, idioma="es"):
+    if idioma == "es":
+        return f"Hola {nombre}"
+    elif idioma == "en":
+        return f"Hello {nombre}"
+    else:
+        return f"Idioma no reconocido, {nombre}"
+
+print(saludar("Ana"))
+print(saludar("Ana", "en"))
+print(saludar("Julia", "daddf"))
+print(saludar("Julia"))</pre>
+<p>El valor por defecto va en la definición: <code>idioma="es"</code>. Recuerda que los parámetros con valor por defecto van <strong>después</strong> de los obligatorios.</p>
+</details>
+
+<h3 id="e4-7">Ejercicio 7. Sumar una cantidad variable de números (*args)</h3>
+<p>Crea <code>sumar()</code>, que reciba <strong>cualquier cantidad</strong> de números y devuelva la suma total. Pruébala con distintas cantidades de argumentos.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def sumar(*numeros): <span class="c">#*args permite que una función reciba cualquier</span>
+<span class="c"># cantidad de argumentos posicionales. Python los agrupa automáticamente en una tupla.</span>
+<span class="c">#Espera argumentos separados por comas.</span>
+    total = 0
+    for numero in numeros:
+        total += numero
+    return total
+
+print(sumar(2, 4))
+print(sumar(1, 2, 3, 4))
+print(sumar(10))</pre>
+<p>Con <code>*numeros</code>, Python mete todos los argumentos en una <strong>tupla</strong>. Lo mismo en una línea: <code>return sum(numeros)</code>.</p>
+</details>
+
+<h3 id="e4-8">Ejercicio 8. Promedio variable</h3>
+<p>Crea <code>promedio()</code>, que reciba cualquier cantidad de números y devuelva su promedio. Si no recibe ninguno, que devuelva un mensaje diciendo que no hay datos.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def promedio(*numeros):
+    if len(numeros) == 0:
+        return "No hay datos para calcular el promedio."
+
+    total = 0
+    for numero in numeros:
+        total += numero
+
+    return total / len(numeros)
+
+<span class="c"># Pruebas</span>
+print(promedio(5, 10, 15))
+print(promedio(2, 4))
+print(promedio())</pre>
+<p>Comprobar <code>len(numeros) == 0</code> primero evita dividir entre cero (<code>ZeroDivisionError</code>).</p>
+</details>
+
+<h3 id="e4-9">Ejercicio 9. Argumentos nombrados normales (**kwargs)</h3>
+<p>Queremos llamar a <code>registrar_producto(nombre="Portátil", precio=1200, stock=5)</code> y que imprima <code>{'nombre': 'Portátil', 'precio': 1200, 'stock': 5}</code>. ¿Cómo se define la función? ¿Lleva <code>**</code>?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def registrar_producto(**datos):
+    print(datos)
+
+registrar_producto(nombre="Portátil", precio=1200, stock=5)</pre>
+<p><strong>Sí lleva <code>**</code>.</strong> Para aceptar cualquier cantidad de argumentos <code>clave=valor</code>, se define con <code>**kwargs</code> (aquí <code>**datos</code>): Python los recoge en un diccionario.</p>
+</details>
+
+<h3 id="e4-10">Ejercicio 10. Pasando un diccionario normal</h3>
+<p>Ahora tenemos un diccionario <code>datos</code> y llamamos a <code>registrar_producto(datos)</code>. ¿Cómo se define la función? ¿Lleva <code>**</code>?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def registrar_producto(datos):
+    print(datos)
+
+datos = {
+    "nombre": "Portátil",
+    "precio": 1200,
+    "stock": 5
+}
+
+registrar_producto(datos)</pre>
+<p><strong>No lleva <code>**</code>.</strong> Se pasa <strong>un único argumento</strong> que ya es un diccionario, así que basta un parámetro normal. Si la definieras con <code>**datos</code>, daría <code>TypeError</code>.</p>
+</details>
+
+<h3 id="e4-11">Ejercicio 11. Diccionario desempaquetado</h3>
+<p>Con el mismo diccionario llamamos a <code>registrar_producto(**datos)</code>. ¿Cómo se define ahora la función?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def registrar_producto(**datos):
+    print(datos)
+
+datos = {
+    "nombre": "Portátil",
+    "precio": 1200,
+    "stock": 5
+}
+
+registrar_producto(**datos)</pre>
+<p><strong>Con <code>**</code>.</strong> El <code>**</code> de la llamada desempaqueta el diccionario en <code>nombre="Portátil", precio=1200, stock=5</code>, y el <code>**</code> de la definición los vuelve a recoger.</p>
+<div class="tbl"><table><thead><tr><th>Cómo llamas</th><th>Cómo defines la función</th></tr></thead><tbody>
+<tr><td><code>f(nombre="Luis")</code></td><td><code>def f(**opciones)</code></td></tr>
+<tr><td><code>f({"nombre": "Luis"})</code></td><td><code>def f(datos)</code></td></tr>
+<tr><td><code>f(**{"nombre": "Luis"})</code></td><td><code>def f(**opciones)</code></td></tr>
+</tbody></table></div>
+</details>
+
+<h3 id="e4-doble">Extra. ¿Qué imprime este código?</h3>
+<pre>def doble(n):
+    print(n * 2)
+
+resultado = doble(4)
+print(resultado)</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>8
+None</pre>
+<p><code>doble</code> <strong>imprime</strong> el 8 pero no lo <strong>devuelve</strong>: como no tiene <code>return</code>, devuelve <code>None</code>, y eso es lo que se guarda en <code>resultado</code>.</p>
+</details>
+
+<h3 id="e4-area">Extra. Mini reto: calcular_area reutilizable</h3>
+<p>Reescribe esta función para poder hacer <code>area = calcular_area(5, 3)</code> y luego <code>print(area + 10)</code>:</p>
+<pre>def calcular_area(base, altura):
+    print(base * altura)</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def calcular_area(base, altura):
+    return base * altura
+
+area = calcular_area(5, 3)
+print(area + 10)   <span class="c"># 25</span></pre>
+<p>Cambiando <code>print</code> por <code>return</code>, el resultado vuelve a quien llama y se puede seguir usando.</p>
+</details>
+
+<h2 id="e4-b">Alcance de las variables: local, global y nonlocal</h2>
+<p>Ejercicios de la presentación <em>UT3.B. JGS – Funciones (variables y alcance)</em>. Muchos son de «¿qué imprime?»: intenta responder antes de abrir la solución.</p>
+
+<h3 id="e4-12">Ejercicio 12. Error típico: usar antes de asignar</h3>
+<p>¿Por qué da error este código?</p>
+<pre>x = 5
+
+def prueba():
+    print(x)
+    x = 10
+
+prueba()</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>UnboundLocalError: cannot access local variable 'x' where it is not associated with a value</pre>
+<p>Como dentro de la función hay una <strong>asignación</strong> (<code>x = 10</code>), Python decide que <code>x</code> es <strong>local</strong> en toda la función. Entonces el <code>print(x)</code> intenta leer una variable local que todavía no tiene valor. No usa la <code>x</code> global aunque exista.</p>
+</details>
+
+<h3 id="e4-13">Ejercicio 13. Comprender el alcance</h3>
+<p>¿Qué imprime este código?</p>
+<pre>x = 5
+def prueba():
+   x = 10
+   print("Dentro:", x)
+
+prueba()
+print("Fuera:", x)</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>Dentro: 10
+Fuera: 5</pre>
+<p>El <code>x = 10</code> de dentro crea una variable <strong>local nueva</strong>; la <code>x</code> global sigue valiendo 5.</p>
+</details>
+
+<h3 id="e4-14">Ejercicio 14. Contador global</h3>
+<p>Usa <code>global</code> para que una función <code>incrementar()</code> sume 1 a una variable global <code>contador</code>. Llámala dos veces e imprime el contador.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>contador = 0
+def incrementar():
+   global contador
+   contador += 1
+incrementar()
+incrementar()
+print(contador)</pre>
+<p>Imprime <code>2</code>. Sin <code>global contador</code>, el <code>contador += 1</code> daría <code>UnboundLocalError</code> (el mismo problema que el ejercicio 12).</p>
+</details>
+
+<h3 id="e4-15">Ejercicio 15. Función anidada sin nonlocal</h3>
+<p>¿Qué imprime este código?</p>
+<pre>def externa():
+   x = 10
+   def interna():
+       x = 20   <span class="c"># Python crea una variable local nueva</span>
+   interna()
+   print(x)
+externa()</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>10</pre>
+<p>El <code>x = 20</code> de <code>interna()</code> crea una variable local de <code>interna</code>; la <code>x</code> de <code>externa()</code> no cambia.</p>
+</details>
+
+<h3 id="e4-16">Ejercicio 16. La misma, con nonlocal</h3>
+<p>Arregla el anterior para que <code>interna()</code> sí cambie la <code>x</code> de <code>externa()</code>.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def externa():
+   x = 10
+   def interna():
+       nonlocal x
+       x = 20
+
+   interna()
+   print(x)
+externa()</pre>
+<p>Ahora imprime <code>20</code>: <code>nonlocal x</code> le dice a Python que use la <code>x</code> de la función de fuera más cercana, en vez de crear una nueva.</p>
+</details>
+
+<h3 id="e4-17">Ejercicio 17. Contador con nonlocal</h3>
+<p>Dentro de <code>externa()</code>, crea <code>contador = 0</code> y una función interna <code>incrementar()</code> que le sume 1 con <code>nonlocal</code> y muestre «Valor actual: …». Llámala tres veces. ¿Por qué el contador no vuelve a 0?</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def externa():
+    contador = 0
+
+    def incrementar():
+        nonlocal contador
+        contador += 1
+        print("Valor actual:", contador)
+
+    incrementar()
+    incrementar()
+    incrementar()
+
+externa()</pre>
+<p>Imprime 1, 2 y 3. <code>contador</code> pertenece a <code>externa()</code>, que no ha terminado: las tres llamadas a <code>incrementar()</code> modifican <strong>la misma</strong> variable, que vive mientras <code>externa()</code> esté en marcha.</p>
+<div class="key"><span class="key-title">Ojo con la solución</span><p>La solución del aula llama a <code>incrementar()</code> <strong>cuatro</strong> veces (llega a 4), pero el enunciado dice tres y que la salida es 1, 2, 3. Aquí está con tres.</p></div>
+</details>
+
+<h3 id="e4-18">Ejercicio 18. ¿Qué imprime? (nonlocal)</h3>
+<pre>def externa():
+   x = 5
+   def interna():
+       nonlocal x
+       x = x + 3
+   interna()
+   print(x)
+externa()</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>8</pre>
+<p><code>x</code> empieza en 5 y <code>interna()</code>, gracias a <code>nonlocal</code>, le suma 3 a esa misma <code>x</code>.</p>
+</details>
+
+<h3 id="e4-19">Ejercicio 19. Corrige el error</h3>
+<p>Este código da error. Corrígelo sin cambiar la estructura general y explica por qué fallaba.</p>
+<pre>contador = 0
+
+def incrementar():
+    print(contador)
+    contador += 1
+
+incrementar()</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>contador = 0
+
+def incrementar():
+    global contador
+    contador += 1
+    print(contador)
+
+incrementar()
+incrementar()</pre>
+<p>Fallaba porque <code>contador += 1</code> es una asignación: Python decide que <code>contador</code> es local y el <code>print</code> la lee antes de que exista. Con <code>global contador</code> se usa la global. La solución la llama dos veces e imprime 1 y 2.</p>
+</details>
+
+<h3 id="e4-20">Ejercicio 20. Retirar dinero con y sin global</h3>
+<p>Simula la retirada de dinero de un cajero:</p>
+<ul class="pts">
+<li>Una variable global <code>saldo</code> con 1000.</li>
+<li>Una función <code>retirar(cantidad)</code> que modifique <code>saldo</code>: si hay bastante, resta y muestra el nuevo saldo; si no, muestra «Saldo insuficiente».</li>
+<li>En el programa principal, un <code>while</code> que pregunte cuánto retirar hasta que se escriba 0, y al final el saldo final.</li>
+<li>Después, reescríbelo <strong>sin <code>global</code></strong>: la función recibe el saldo y devuelve el nuevo. ¿Qué versión es más modular?</li>
+</ul>
+<details class="sol"><summary>Ver solución (con global)</summary>
+<pre>saldo = 1000
+
+def retirar(cantidad):
+    global saldo
+    if cantidad &lt;= saldo:
+        saldo -= cantidad
+        print("Retiro realizado. Nuevo saldo:", saldo)
+    else:
+        print("Saldo insuficiente")
+
+while True:
+    print("\nSaldo actual:", saldo)
+    entrada = input("¿Cuánto quieres retirar? (0 para salir): ")
+
+    cantidad = int(entrada)
+
+    if cantidad == 0:
+        break
+
+    retirar(cantidad)
+
+print("\nSaldo final:", saldo)</pre>
+</details>
+<details class="sol"><summary>Ver solución (sin global)</summary>
+<pre>def retirar(saldo, cantidad):
+    if cantidad &lt;= saldo:
+        saldo -= cantidad
+        print("Retiro realizado. Nuevo saldo:", saldo)
+    else:
+        print("Saldo insuficiente")
+    return saldo
+
+saldo = 1000
+
+while True:
+    print("\nSaldo actual:", saldo)
+    entrada = input("¿Cuánto quieres retirar? (0 para salir): ")
+
+    cantidad = int(entrada)
+
+    if cantidad == 0:
+        break
+
+    saldo = retirar(saldo, cantidad)
+
+print("\nSaldo final:", saldo)</pre>
+<p><strong>La segunda es más modular</strong>: la función no depende de nada de fuera, recibe todo por parámetros y devuelve el nuevo estado. Es más fácil de reutilizar y de probar.</p>
+</details>
+
+<h3 id="e4-21">Ejercicio 21. ¿Qué imprime? (nonlocal dos veces)</h3>
+<pre>def externa():
+    x = 5
+
+    def interna():
+        nonlocal x
+        x += 2
+
+    interna()
+    interna()
+    print(x)
+
+externa()
+externa()</pre>
+<p>Explica por qué no vuelve a 5.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>9
+9</pre>
+<p>En cada <code>externa()</code>: <code>x</code> nace con 5 y las dos llamadas a <code>interna()</code> le suman 2 cada una (5 → 7 → 9). Dentro de una misma llamada no vuelve a 5 porque <code>nonlocal</code> modifica la <code>x</code> de <code>externa()</code>. Al llamar otra vez a <code>externa()</code> se crea una <code>x</code> nueva, por eso vuelve a salir 9.</p>
+</details>
+
+<h3 id="e4-22">Ejercicio 22. global frente a nonlocal</h3>
+<p>¿Qué imprime? Explica qué variable se modifica en cada caso.</p>
+<pre>x = 100
+def externa():
+    x = 10
+    def interna():
+        global x
+        x = 5
+    interna()
+    print("Dentro externa:", x)
+
+externa()
+print("Global:", x)</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>Dentro externa: 10
+Global: 5</pre>
+<p><code>global x</code> va <strong>siempre</strong> a la variable global (100 → 5), aunque <code>externa()</code> tenga su propia <code>x</code>. La <code>x</code> local de <code>externa()</code> sigue valiendo 10.</p>
+</details>
+
+<h2 id="e4-c">Modularidad, main() y docstrings</h2>
+<p>Ejercicios de la presentación <em>UT3.C. JGS – Modularización y buenas prácticas</em>: dividir programas en funciones, <code>main()</code>, docstrings y <code>return</code>. Los últimos son juegos completos.</p>
+
+<h3 id="e4-23">Ejercicio 23. Refactorizar: precio con descuento</h3>
+<p>Divide en funciones este programa:</p>
+<pre>precio = float(input("Precio: "))
+descuento = float(input("Descuento (%): "))
+precio_final = precio - (precio * descuento / 100)
+print("Precio final:", precio_final)</pre>
+<details class="sol"><summary>Ver solución</summary>
+<pre>precio = float(input("Precio: "))
+descuento = float(input("Descuento (%): "))
+
+precio_final = precio - (precio * descuento / 100)
+print("Precio final:", precio_final)
+
+<span class="c">#ahora lo dividimos en funciones, versión modular</span>
+def pedir_datos():
+    precio = float(input("Versión modular; Precio: "))
+    descuento = float(input("Versión modular; Descuento (%): "))
+    return precio, descuento
+
+def calcular_precio_final(precio, descuento):
+    return precio - (precio * descuento / 100)
+
+def mostrar_precio(precio_final):
+    print("Precio final:", precio_final)
+
+<span class="c"># Programa principal</span>
+precio, descuento = pedir_datos()
+precio_final = calcular_precio_final(precio, descuento)
+mostrar_precio(precio_final)</pre>
+<p>La solución deja arriba la versión original y debajo la modular: una función para pedir los datos (devuelve dos valores), otra para calcular y otra para mostrar.</p>
+</details>
+
+<h3 id="e4-24">Ejercicio 24. Estadísticas básicas (retorno múltiple)</h3>
+<p>Crea <code>calcular_estadisticas(n1, n2, n3)</code>, que devuelva <strong>tres valores</strong>: el mayor, el menor y el promedio. En el programa principal, desempaquétalos en tres variables y muéstralos.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>def calcular_estadisticas(n1, n2, n3):
+    mayor = max(n1, n2, n3)
+    menor = min(n1, n2, n3)
+    promedio = (n1 + n2 + n3) / 3
+    return mayor, menor, promedio
+
+<span class="c"># Llamada y desempaquetado</span>
+mayor, menor, promedio = calcular_estadisticas(10, 5, 8)
+
+print("Mayor:", mayor)
+print("Menor:", menor)
+print("Promedio:", promedio)
+
+<span class="c">#¿Qué pasaría si escribimos solo una variable a la izquierda?</span>
+resultado = calcular_estadisticas(10, 5, 8)
+print(resultado)
+<span class="c">#imprime una tupla</span></pre>
+<p>Si recoges el resultado en una sola variable, lo que guardas es una <strong>tupla</strong>: <code>(10, 5, 7.666…)</code>.</p>
+</details>
+
+<h3 id="e4-25">Ejercicio 25. Arcade de minijuegos</h3>
+<p>Junta en un solo programa modular los juegos hechos en clase (Ahorcado, Piedra-papel-tijera y Trivial):</p>
+<ul class="pts">
+<li>Un menú: <code>1) Ahorcado</code>, <code>2) Piedra, papel o tijera</code>, <code>3) Trivial</code>, <code>4) Salir</code>.</li>
+<li>Cada juego en su propia función (<code>jugar_ahorcado()</code>…). Nada de código de juego fuera de funciones.</li>
+<li>Una función <code>main()</code> que muestre el menú, lea la opción, llame al juego y repita hasta elegir salir. Al final del archivo, <code>main()</code>.</li>
+<li>Tras cada juego se vuelve al menú (puedes usar una función <code>pausa()</code>).</li>
+</ul>
+<p>Lo importante no es que los juegos funcionen (eso ya lo tenías), sino que el código esté bien organizado en funciones.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>import random
+
+<span class="c"># ------------------------------</span>
+<span class="c"># FUNCIÓN PAUSA</span>
+<span class="c"># ------------------------------</span>
+def pausa():
+    input("\nPulsa ENTER para volver al menú...")
+
+<span class="c"># ------------------------------</span>
+<span class="c"># MENÚ PRINCIPAL</span>
+<span class="c"># ------------------------------</span>
+def mostrar_menu():
+    print("\n🎮 ARCADE DE MINI-JUEGOS")
+    print("1) Ahorcado")
+    print("2) Piedra, papel o tijera")
+    print("3) Trivial (capitales)")
+    print("4) Salir")
+    return input("Elige una opción (1-4): ").strip() <span class="c">#strip() elimina los espacios en blanco</span>
+<span class="c"># al principio y al final de un texto</span>
+
+<span class="c"># ------------------------------</span>
+<span class="c"># JUEGO 1: AHORCADO</span>
+<span class="c"># ------------------------------</span>
+def jugar_ahorcado():
+    palabras = ["python", "teclado", "pantalla", "programar",
+                "diccionario", "lista", "tupla"]
+
+    palabra_secreta = random.choice(palabras)
+    progreso = ["_"] * len(palabra_secreta)
+    intentos = 6
+    letras_usadas = []
+
+    print("\n🎮 Juego del Ahorcado")
+    print("Adivina la palabra letra a letra.")
+    print("Tienes", intentos, "intentos.\n")
+
+    while intentos &gt; 0 and "_" in progreso:
+        print("Palabra:", " ".join(progreso))
+        print("Intentos restantes:", intentos)
+
+        letra = input("Introduce una letra: ").lower().strip()
+
+        if len(letra) != 1 or not letra.isalpha():
+            print("❗ Escribe solo UNA letra.\n")
+            continue
+
+        if letra in letras_usadas:
+            print("❗ Ya usaste esa letra.\n")
+            continue
+
+        letras_usadas.append(letra)
+
+        if letra in palabra_secreta:
+            print("✅ ¡Bien!\n")
+            for i in range(len(palabra_secreta)):
+                if palabra_secreta[i] == letra:
+                    progreso[i] = letra
+        else:
+            intentos -= 1
+            print("❌ Fallaste.\n")
+
+    if "_" not in progreso:
+        print("🎉 ¡Has ganado!")
+    else:
+        print("💀 ¡Has perdido!")
+
+    print("La palabra era:", palabra_secreta)
+    pausa()
+
+<span class="c"># ------------------------------</span>
+<span class="c"># JUEGO 2: PIEDRA PAPEL TIJERA</span>
+<span class="c"># ------------------------------</span>
+def jugar_piedra_papel_tijera():
+    opciones = ["piedra", "papel", "tijera"]
+    puntos_jugador = 0
+    puntos_pc = 0
+
+    print("\n🪨📄✂️ Piedra, Papel o Tijera")
+    print("Escribe 'salir' para terminar.\n")
+
+    while True:
+        jugador = input("Tu elección: ").lower().strip()
+
+        if jugador == "salir":
+            break
+
+        if jugador not in opciones:
+            print("Opción no válida.\n")
+            continue
+
+        pc = random.choice(opciones)
+        print("El ordenador eligió:", pc)
+
+        if jugador == pc:
+            print("Empate 🤝")
+        elif (jugador == "piedra" and pc == "tijera") or \
+             (jugador == "papel" and pc == "piedra") or \
+             (jugador == "tijera" and pc == "papel"):
+            print("¡Ganaste! ✅")
+            puntos_jugador += 1
+        else:
+            print("Perdiste 😅")
+            puntos_pc += 1
+
+        print(f"Marcador → Tú: {puntos_jugador} | PC: {puntos_pc}\n")
+
+    print("Resultado final → Tú:", puntos_jugador, "| PC:", puntos_pc)
+    pausa()
+
+<span class="c"># ------------------------------</span>
+<span class="c"># JUEGO 3: TRIVIAL</span>
+<span class="c"># ------------------------------</span>
+def jugar_trivial():
+    preguntas = {
+        "¿Capital de España?": "madrid",
+        "¿Capital de Francia?": "parís",
+        "¿Capital de Italia?": "roma",
+        "¿Capital de Alemania?": "berlín",
+        "¿Capital de Portugal?": "lisboa",
+        "¿Capital del Reino Unido?": "londres",
+        "¿Capital de Japón?": "tokio",
+        "¿Capital de Argentina?": "buenos aires",
+        "¿Capital de México?": "ciudad de méxico",
+        "¿Capital de Canadá?": "ottawa"
+    }
+
+    print("\n🌍 Trivial de capitales")
+    print("Escribe 'salir' en cualquier momento para terminar.\n")
+
+<span class="c"># Convertimos el diccionario en lista porque random.shuffle() solo funciona con listas y</span>
+<span class="c"># necesitamos mezclar las preguntas sin perder su relación con la respuesta.</span>
+
+    lista_preguntas = list(preguntas.items())
+    random.shuffle(lista_preguntas)
+
+    puntuacion = 0
+
+    for pregunta, respuesta_correcta in lista_preguntas:
+        respuesta = input(pregunta + " ").lower().strip()
+
+        if respuesta == "salir":
+            print("\nHas salido del trivial.")
+            break
+
+        if respuesta == respuesta_correcta:
+            print("✅ Correcto\n")
+            puntuacion += 1
+        else:
+            print("❌ Incorrecto")
+            print("La respuesta era:", respuesta_correcta, "\n")
+
+    print("🎉 Puntuación final:", puntuacion, "/", len(preguntas))
+    pausa()
+
+<span class="c"># ------------------------------</span>
+<span class="c"># PROGRAMA PRINCIPAL</span>
+<span class="c"># ------------------------------</span>
+def main():
+    while True:
+        opcion = mostrar_menu()
+
+        if opcion == "1":
+            jugar_ahorcado()
+        elif opcion == "2":
+            jugar_piedra_papel_tijera()
+        elif opcion == "3":
+            jugar_trivial()
+        elif opcion == "4":
+            print("👋 ¡Hasta la próxima!")
+            break
+        else:
+            print("❌ Opción inválida.")
+
+main()</pre>
+</details>
+
+<h3 id="e4-26">Ejercicio 26. Dados contra el ordenador</h3>
+<p>Pregunta cuántas rondas jugar. En cada ronda, el jugador y el ordenador tiran <strong>dos dados</strong> (1 a 6 cada uno) y gana la ronda quien sume más; si suman lo mismo, empate. Muestra los dados, las sumas y el ganador de cada ronda.</p>
+<p>Usa funciones <strong>con docstrings</strong>: tirar un dado, tirar dos dados, turno del jugador, turno del ordenador, decidir el ganador y una función principal.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>import random
+
+def tirar_dado():
+    """
+    Genera un número aleatorio entre 1 y 6 simulando el lanzamiento de un dado.
+
+    Returns:
+        int: valor obtenido en el dado.
+    """
+    return random.randint(1, 6)
+
+def tirar_dos_dados():
+    """
+    Lanza dos dados y muestra sus resultados.
+
+    Returns:
+        int: suma de los dos dados.
+    """
+    dado1 = tirar_dado()
+    dado2 = tirar_dado()
+
+    print("Dado 1:", dado1)
+    print("Dado 2:", dado2)
+
+    return dado1 + dado2
+
+def turno_jugador():
+    """
+    Ejecuta el turno del jugador.
+
+    Returns:
+        int: puntuación total del jugador.
+    """
+    input("Pulsa ENTER para tirar los dados...")
+    print("Turno del jugador")
+    total = tirar_dos_dados()
+    print("Total jugador:", total)
+    print()
+    return total
+
+def turno_ordenador():
+    """
+    Ejecuta el turno del ordenador.
+
+    Returns:
+        int: puntuación total del ordenador.
+    """
+    print("Turno del ordenador")
+    total = tirar_dos_dados()
+    print("Total ordenador:", total)
+    print()
+    return total
+
+def determinar_ganador(puntos_jugador, puntos_ordenador):
+    """
+    Determina quién gana la ronda.
+
+    Args:
+        puntos_jugador (int): puntuación obtenida por el jugador.
+        puntos_ordenador (int): puntuación obtenida por el ordenador.
+    """
+    if puntos_jugador &gt; puntos_ordenador:
+        print("¡Ganas la ronda!")
+    elif puntos_ordenador &gt; puntos_jugador:
+        print("El ordenador gana la ronda")
+    else:
+        print("Empate")
+
+def jugar():
+    """
+    Controla el flujo principal del juego.
+    """
+    rondas = int(input("¿Cuántas rondas quieres jugar? "))
+
+    for i in range(rondas):
+        print("\n--- Ronda", i + 1, "---")
+
+        puntos_jugador = turno_jugador()
+        puntos_ordenador = turno_ordenador()
+
+        determinar_ganador(puntos_jugador, puntos_ordenador)
+
+jugar()</pre>
+</details>
+
+<h3 id="e4-27">Ejercicio 27. Adivinar el número con pistas</h3>
+<p>El ordenador piensa un número del 1 al 100 y el jugador tiene un número limitado de intentos. Tras cada intento se dice «El número es mayor» o «El número es menor». Termina al acertar o al agotar los intentos.</p>
+<p>Intenta usar 5 funciones, docstrings, <code>random</code>, <code>return</code>, parámetros, una función principal <code>jugar()</code> y un bucle <code>for</code>.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>import random
+
+def generar_numero():
+    """
+    Genera un número aleatorio entre 1 y 100.
+
+    Returns:
+        int: número secreto generado.
+    """
+    return random.randint(1, 100)
+
+def pedir_numero():
+    """
+    Pide al jugador que introduzca un número.
+
+    Returns:
+        int: número introducido por el jugador.
+    """
+    return int(input("Introduce un número: "))
+
+def comprobar_intento(numero_secreto, intento):
+    """
+    Comprueba si el intento del jugador es correcto.
+
+    Args:
+        numero_secreto (int): número que hay que adivinar.
+        intento (int): número introducido por el jugador.
+
+    Returns:
+        bool: True si el jugador acertó, False si no.
+    """
+    if intento &lt; numero_secreto:
+        print("El número secreto es mayor.")
+        return False
+    elif intento &gt; numero_secreto:
+        print("El número secreto es menor.")
+        return False
+    else:
+        print("¡Correcto! Has adivinado el número.")
+        return True
+
+def jugar():
+    """
+    Controla el flujo principal del juego.
+    """
+    numero_secreto = generar_numero()
+    intentos_max = 7
+
+    print("🎯 Juego: Adivina el número")
+    print("Tienes", intentos_max, "intentos")
+
+    for intento in range(intentos_max):
+        print("\nIntento", intento + 1)
+
+        numero = pedir_numero()
+        acertado = comprobar_intento(numero_secreto, numero)
+
+        if acertado:
+            return
+
+    print("\nTe quedaste sin intentos.")
+    print("El número era:", numero_secreto)
+
+jugar()</pre>
+<p>Fíjate en el <code>return</code> dentro del <code>for</code>: al acertar, sale de <code>jugar()</code> en ese momento y no llega a «Te quedaste sin intentos». La solución usa 4 funciones; podrías añadir una quinta, por ejemplo para mostrar el mensaje final.</p>
+</details>
+
+<h3 id="e4-28">Ejercicio 28. Buscaminas en consola</h3>
+<p>Un tablero de 5 × 5 con <strong>3 minas</strong> en posiciones aleatorias. En cada turno el jugador escribe fila y columna: si hay mina, pierde; si no, la casilla se descubre. Gana al descubrir todas las casillas seguras. El tablero se muestra con <code>0</code> (oculta) y <code>1</code> (descubierta) después de cada jugada.</p>
+<p>Organízalo en funciones con docstrings, por ejemplo: <code>crear_tablero()</code>, <code>colocar_minas()</code>, <code>mostrar_tablero()</code> y <code>jugar()</code>.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>import random
+
+def crear_tablero():
+    """
+    Crea un tablero 5x5 con todas las casillas ocultas (0).
+    El tablero es una lista que contiene otras listas.
+    accedemos así: tablero[fila][columna]
+    """
+    tablero = []
+
+    <span class="c"># Este bucle crea las 5 filas del tablero</span>
+    for i in range(5):
+        fila = []
+
+        <span class="c"># Este bucle añade 5 columnas a cada fila</span>
+        for j in range(5):
+            fila.append(0)
+
+        tablero.append(fila)
+
+    return tablero
+
+def colocar_minas():
+    """
+    Coloca 3 minas en posiciones aleatorias.
+    Las minas son una lista, pero dentro guarda tuplas (fila, columna).
+    minas = [(1,3), (4,0), (2,2)]  --&gt;Es una lista de tuplas
+    Se usan tuplas para las minas porque representan coordenadas que no cambian durante el juego.
+
+    """
+    minas = []
+
+    <span class="c"># Repite hasta tener 3 minas distintas</span>
+    while len(minas) &lt; 3:
+        fila = random.randint(0, 4)
+        columna = random.randint(0, 4)
+
+        if (fila, columna) not in minas:
+            minas.append((fila, columna))
+
+    return minas
+
+def mostrar_tablero(tablero):
+    """
+    Muestra el tablero en consola.
+    """
+    print("\nTABLERO")
+
+    <span class="c"># Recorre cada fila del tablero</span>
+    for fila in tablero:
+
+        <span class="c"># Recorre cada casilla dentro de la fila</span>
+        for casilla in fila:
+            print(casilla, end=" ")
+
+        <span class="c"># Salto de línea al terminar cada fila</span>
+        print()
+
+def jugar():
+    """
+    Controla el juego.
+    """
+    tablero = crear_tablero()
+    minas = colocar_minas()
+
+    casillas_descubiertas = 0
+    casillas_seguras = len(tablero) * len(tablero[0]) - len(minas)
+    <span class="c"># len(tablero) --&gt;Número de filas, tablero es una lista con 5 listas (filas)</span>
+    <span class="c"># len(tablero[0]) --&gt; tablero[0] → [0,0,0,0,0]---&gt;Número de columnas, todas las filas tienen el mismo número de columnas.</span>
+    <span class="c"># Entonces basta con mirarla primera fila para saber cuántas columnas tiene el tablero.</span>
+
+    while True:
+
+        mostrar_tablero(tablero)
+
+        fila = int(input("Introduce la fila (0-4): "))
+        columna = int(input("Introduce la columna (0-4): "))
+
+        <span class="c"># Comprueba que la casilla existe (añadido: ver el aviso de abajo)</span>
+        if fila &lt; 0 or fila &gt; 4 or columna &lt; 0 or columna &gt; 4:
+            print("Esa casilla no existe. Usa números del 0 al 4.")
+            continue
+
+        <span class="c"># Comprueba si el jugador ha pisado una mina</span>
+        if (fila, columna) in minas:
+            print("💣 BOOM! Has perdido.")
+            break
+
+        <span class="c"># Descubre la casilla si todavía estaba oculta</span>
+        if tablero[fila][columna] == 0:
+            tablero[fila][columna] = 1
+            casillas_descubiertas += 1
+
+        <span class="c"># Comprueba si el jugador ya descubrió todas las casillas seguras</span>
+        if casillas_descubiertas == casillas_seguras:
+            print("🎉 ¡Has ganado!")
+            break
+
+jugar()</pre>
+<p>El tablero es una <strong>lista de listas</strong> (<code>tablero[fila][columna]</code>) y las minas, una lista de <strong>tuplas</strong> <code>(fila, columna)</code>.</p>
+<div class="key"><span class="key-title">Ojo con la solución</span><p>La del aula no comprobaba que la fila y la columna estuvieran entre 0 y 4. Con un 7 el programa se rompía (<code>IndexError</code>), y con un número negativo era peor: <code>tablero[-1]</code> es la última fila, así que descubría otra casilla sin avisar. He añadido la comprobación.</p></div>
+</details>
+
+<h3 id="e4-29">Ejercicio 29. Máquina tragaperras</h3>
+<p>El jugador empieza con 10 monedas y cada tirada cuesta 1. La máquina saca 3 símbolos al azar: <strong>3 iguales</strong> = gana 3 monedas; <strong>2 iguales</strong> = gana 1; ninguno = nada. Termina al quedarse sin monedas o al escribir <code>salir</code>. Usa funciones con docstrings y <code>random</code>.</p>
+<details class="sol"><summary>Ver solución</summary>
+<pre>import random
+
+def girar_maquina():
+    """
+    Genera una tirada de 3 símbolos aleatorios.
+    """
+
+    <span class="c"># Lista de símbolos de la máquina</span>
+    simbolos = ["cereza", "limon", "estrella", "siete"]
+
+    resultado = []
+
+    <span class="c"># Este bucle genera los 3 símbolos de la tirada</span>
+    for i in range(3):
+        simbolo = random.choice(simbolos)
+        resultado.append(simbolo)
+
+    return resultado
+
+def mostrar_tirada(resultado):
+    """
+    Muestra en pantalla los símbolos obtenidos.
+    """
+
+    print("\nResultado de la tirada:")
+
+    <span class="c"># Este bucle recorre e imprime cada símbolo de la tirada</span>
+    for simbolo in resultado:
+        print(simbolo, end=" ")
+
+    print()
+
+def calcular_premio(resultado):
+    """
+    Comprueba si hay premio según los símbolos obtenidos.
+    """
+
+    <span class="c"># Si los 3 símbolos son iguales gana 3 monedas</span>
+    if resultado[0] == resultado[1] and resultado[1] == resultado[2]:
+        return 3
+
+    <span class="c"># Si hay 2 símbolos iguales gana 1 moneda</span>
+    elif resultado[0] == resultado[1] or resultado[0] == resultado[2] or resultado[1] == resultado[2]:
+        return 1
+
+    <span class="c"># Si no hay coincidencias no gana nada</span>
+    else:
+        return 0
+
+def jugar():
+    """
+    Controla el juego principal.
+    """
+
+    monedas = 10
+
+    print("MAQUINA TRAGAPERRAS")
+    print("Empiezas con 10 monedas.")
+    print("Cada tirada cuesta 1 moneda.")
+    print("3 iguales = ganas 3 monedas.")
+    print("2 iguales = ganas 1 moneda.")
+
+    <span class="c"># Este bucle repite el juego mientras queden monedas</span>
+    while monedas &gt; 0:
+
+        print("\nTienes", monedas, "monedas.")
+        respuesta = input("Pulsa ENTER para jugar o escribe salir: ")
+
+        <span class="c"># Si el jugador escribe "salir" termina el juego</span>
+        if respuesta == "salir":
+            print("Has salido del juego.")
+            break
+
+        <span class="c"># Resta una moneda por jugar</span>
+        monedas = monedas - 1
+
+        <span class="c"># Genera la tirada</span>
+        resultado = girar_maquina()
+
+        <span class="c"># Muestra los símbolos obtenidos</span>
+        mostrar_tirada(resultado)
+
+        <span class="c"># Calcula el premio</span>
+        premio = calcular_premio(resultado)
+
+        <span class="c"># Si gana monedas se suman al total</span>
+        if premio &gt; 0:
+            monedas = monedas + premio
+            print("Has ganado", premio, "moneda(s).")
+        else:
+            print("No has ganado esta vez.")
+
+    <span class="c"># Si el jugador se queda sin monedas termina el juego</span>
+    if monedas == 0:
+        print("\nTe has quedado sin monedas.")
+
+<span class="c"># Inicia el juego</span>
+jugar()</pre>
+</details>
+</article>
+
 <!-- ===================== TAREA ===================== -->
 <article class="tema" id="tarea" data-num="T" data-title="Tarea UT01">
 <p class="tema-label">Tarea</p>
@@ -4132,6 +5243,58 @@ Gracias por usar el cajero.</pre>
 </ul>
 </article>
 
+<article class="tema" id="tarea-3" data-num="T3" data-title="Tarea UT03">
+<p class="tema-label">Tarea</p>
+<h1>Tarea UT03. Biblioteca de funciones</h1>
+<p class="intro">Un archivo <code>funciones.py</code> para entregar. Fecha límite: <strong>jueves 14 de enero de 2027 a las 23:59</strong>. No lleva nota numérica: se califica como <em>Corregido</em> y recibes comentarios con lo que hay que mejorar.</p>
+
+<h2 id="t3-que">Qué tienes que hacer</h2>
+<p>Escribe <code>funciones.py</code> con estas funciones. <strong>Respeta exactamente los nombres y los parámetros</strong>, porque se comprueban automáticamente.</p>
+<div class="tbl"><table>
+<thead><tr><th>Función</th><th>Qué devuelve (con <code>return</code>)</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><code>es_primo(n)</code></td><td><code>True</code> si <code>n</code> es primo y <code>False</code> si no. 0 y 1 no son primos.</td><td><code>es_primo(97)</code> → <code>True</code></td></tr>
+<tr><td><code>contar_primos(n)</code></td><td>Cuántos primos hay entre 2 y <code>n</code>. Debe usar <code>es_primo</code>.</td><td><code>contar_primos(20)</code> → <code>8</code></td></tr>
+<tr><td><code>factorial(n)</code></td><td><code>n! = 1 × 2 × … × n</code>. El factorial de 0 es 1.</td><td><code>factorial(5)</code> → <code>120</code></td></tr>
+<tr><td><code>mcd(a, b)</code></td><td>Máximo común divisor. Pista: algoritmo de Euclides (mientras <code>b</code> no sea 0, <code>a</code> pasa a ser <code>b</code> y <code>b</code> pasa a ser el resto de <code>a</code> entre <code>b</code>).</td><td><code>mcd(48, 18)</code> → <code>6</code></td></tr>
+<tr><td><code>suma_digitos(n)</code></td><td>Suma de las cifras, de forma <strong>recursiva</strong> (ver abajo).</td><td><code>suma_digitos(9875)</code> → <code>29</code></td></tr>
+<tr><td><code>division_entera(dividendo, divisor)</code></td><td>Dos valores: el cociente y el resto.</td><td><code>division_entera(17, 5)</code> → <code>3, 2</code></td></tr>
+<tr><td><code>precio_final(precio, descuento=0, iva=21)</code></td><td>Precio con el descuento (%) y después el IVA (%), redondeado con <code>round(..., 2)</code>. Los dos últimos parámetros tienen valor por defecto.</td><td><code>precio_final(100)</code> → <code>121.0</code><br><code>precio_final(100, 20)</code> → <code>96.8</code><br><code>precio_final(100, iva=10)</code> → <code>110.0</code></td></tr>
+<tr><td><code>aplicar_descuento(precios, porcentaje)</code></td><td>Rebaja cada precio de la lista el porcentaje indicado, redondeando a 2 decimales. <strong>No devuelve nada</strong>: modifica la propia lista.</td><td><code>carrito = [100, 50]</code><br><code>aplicar_descuento(carrito, 10)</code><br><code>carrito</code> pasa a ser <code>[90.0, 45.0]</code></td></tr>
+</tbody></table></div>
+
+<h3 id="t3-recursiva">Una función recursiva: suma_digitos</h3>
+<p>Una función es <strong>recursiva</strong> cuando se llama a sí misma para resolver una versión más pequeña del mismo problema. Necesita un <strong>caso base</strong>, en el que responde sin volver a llamarse; si no, se repetiría sin fin.</p>
+<p>La suma de las cifras de 9875 es la última cifra (5) más la suma de las cifras de 987, y así hasta que queda una sola cifra, que es el caso base:</p>
+<pre>suma_digitos(9875) = 5 + suma_digitos(987)
+                   = 5 + 7 + suma_digitos(98)
+                   = 5 + 7 + 8 + suma_digitos(9)
+                   = 5 + 7 + 8 + 9 = 29</pre>
+<div class="key"><span class="key-title">Pista</span><p><code>n % 10</code> da la última cifra y <code>n // 10</code> el número sin ella. Escribe <code>suma_digitos</code> llamándose a sí misma, y compárala con <code>factorial</code>, que harás con un bucle (forma <em>iterativa</em>).</p></div>
+
+<h3 id="t3-mutable">Listas y números como parámetros: aplicar_descuento</h3>
+<p>Una lista es <strong>mutable</strong>: la función recibe una referencia a la misma lista, así que lo que cambie dentro se ve también fuera. Un número es <strong>inmutable</strong>: aunque dentro de la función le asignes otro valor, la variable de fuera no cambia. Por eso <code>precio_final</code> tiene que <strong>devolver</strong> el resultado y <code>aplicar_descuento</code> no.</p>
+<p>En el docstring de <code>aplicar_descuento</code>, explica con tus palabras por qué la lista cambia fuera de la función.</p>
+
+<h3 id="t3-requisitos">Requisitos</h3>
+<ul class="pts">
+  <li>Cada función lleva un <strong>docstring</strong> que explique qué hace.</li>
+  <li>Las funciones <strong>no piden datos con <code>input</code> ni muestran nada con <code>print</code></strong>: reciben los datos por parámetros y devuelven el resultado.</li>
+  <li>Al final del archivo, un pequeño <strong>programa principal</strong> que pida un número y muestre si es primo, su factorial, la suma de sus cifras y cuántos primos hay hasta él, usando tus funciones.</li>
+  <li>Añade también una lista con varios precios: aplícale un descuento con <code>aplicar_descuento</code> y muéstrala antes y después.</li>
+</ul>
+
+<h3 id="t3-pruebas">Comprueba tu trabajo antes de entregarlo</h3>
+<p>En la tarea del aula hay un archivo <code>test_ut3.py</code>. Descárgalo y guárdalo en la misma carpeta que <code>funciones.py</code>. Ejecútalo en VS Code: verás <strong>OK</strong> o <strong>FALLA</strong> en cada prueba y, al final, cuántas superas. Si alguna falla, revisa esa función. No modifiques el archivo de pruebas.</p>
+
+<h2 id="t3-entrega">Cómo entregar</h2>
+<ul class="pts">
+  <li>Entrega solo <code>funciones.py</code> (no el de pruebas). Sin Word, PDF ni capturas.</li>
+  <li>Antes, ejecútalo en VS Code y comprueba que funciona.</li>
+  <li>En la plataforma: <em>Agregar entrega</em>, arrastra <code>funciones.py</code> (o usa el icono de añadir archivo desde tu carpeta python) y <em>Guardar cambios</em>.</li>
+</ul>
+</article>
+
 </main>
 </div>
 
@@ -4155,7 +5318,7 @@ Gracias por usar el cajero.</pre>
     const li=document.createElement('li');
     const btn=document.createElement('button');
     btn.type='button'; btn.className='tema-btn'; btn.dataset.target=t.id;
-    const label=isTarea(t)?'Tarea UT0'+(t.dataset.num.slice(1)||'1'):isAnexo(t)?'Anexo '+t.dataset.num:isEj(t)?(t.dataset.num==='E3'?'Ejercicios Tema 2':'Ejercicios '+t.dataset.num.slice(1)):'Tema '+t.dataset.num;
+    const label=isTarea(t)?'Tarea UT0'+(t.dataset.num.slice(1)||'1'):isAnexo(t)?'Anexo '+t.dataset.num:isEj(t)?({E3:'Ejercicios Tema 2',E4:'Ejercicios Tema 3'}[t.dataset.num]||'Ejercicios '+t.dataset.num.slice(1)):'Tema '+t.dataset.num;
     btn.innerHTML='<span class="n">'+t.dataset.num+'</span><span>'+label+'</span>';
     const sub=document.createElement('div'); sub.className='sub'; sub.hidden=true;
     t.querySelectorAll('h2[id],h3[id]').forEach(h=>{
@@ -4723,7 +5886,7 @@ aside .back-home{display:none!important}
 .daw-casa:active{filter:brightness(.95)}
 aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
 .menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
-main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.9rem + env(safe-area-inset-top,0px))!important}
 @media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
 @media print{ .daw-casa{display:none} }
 </style>

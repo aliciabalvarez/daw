@@ -1584,6 +1584,7 @@ ls /opt/tomcat/webapps                       <span class="c"># a los pocos segun
 <article class="tema" id="tema-2" data-num="2" data-title="Configuración y administración de servidores Web.">
   <p class="tema-label">Tema 2</p>
   <h1>Configuración y administración de servidores Web.</h1>
+  <p class="tema-extra" style="display:flex;flex-wrap:wrap;gap:.5rem"><a class="btn-pdf" href="#practica-2">🛠️ Práctica: instalar Apache</a><a class="btn-pdf" href="#tarea-2">📝 Tarea DAW02</a></p>
   <p class="intro">Cómo sirve Apache páginas <strong>estáticas y dinámicas</strong>, qué son <strong>HTTP/HTTPS</strong> y los <strong>tipos MIME</strong>, cómo alojar varios sitios en un servidor con <strong>servidores virtuales</strong>, cómo activar <strong>módulos</strong>, montar <strong>HTTPS</strong> con certificados, configurar y rotar los <strong>logs</strong> y proteger carpetas con <strong>autenticación</strong>. Caso práctico: BK programación monta un servidor (Ubuntu 22.04 + <code>apache2</code>, servidor en <code>192.168.56.56</code>, cliente de pruebas en <code>192.168.56.1</code>) para las webs de 7 sucursales de una empresa.</p>
   <div class="key">
     <span class="key-title">Pista</span>
@@ -2198,6 +2199,129 @@ Require ldap-user user1LDAP      # solo entra user1LDAP</code></pre>
 <!-- =====================================================
      TAREA 1
      ===================================================== -->
+<article class="tema" id="practica-2" data-num="E2" data-title="Práctica: instalación de Apache paso a paso">
+  <p class="tema-label">Práctica · Tema 2</p>
+  <h1>Práctica: instalación de Apache paso a paso</h1>
+  <p class="intro">Resumen del tutorial del profesor (<em>Instalación de UBUNTU en VirtualBox con Apache</em>): crear la máquina virtual con Ubuntu, dejarla lista y montar Apache (y, si quieres, PHP y MySQL). Es la base para hacer la <a href="#tarea-2">Tarea DAW02</a>.</p>
+
+  <h2 id="p2-1-maquina">1.- Crear la máquina virtual con Ubuntu</h2>
+  <ol class="pts">
+    <li>Descarga Ubuntu (escritorio) de <a href="https://ubuntu.com/download" target="_blank" rel="noopener">ubuntu.com/download</a>.</li>
+    <li>En VirtualBox, crea una máquina nueva y marca <strong>«Omitir instalación desatendida»</strong>: así haces la instalación clásica, paso a paso, que da menos problemas.</li>
+    <li>Recursos recomendados: <strong>8 GB de RAM y 4 CPU</strong>; disco de <strong>50 GB</strong> (es un máximo: solo ocupa lo que se va usando).</li>
+    <li><strong>EFI</strong> (el arranque moderno que sustituye a la BIOS): no hace falta activarlo. Si lo activas, hazlo <em>antes</em> de instalar; cambiarlo después impide arrancar la máquina.</li>
+    <li>Al arrancar, elige <strong>«Try or install Ubuntu»</strong> → <strong>Instalación interactiva</strong>. Si la pantalla se queda negra o colgada, prueba <em>Ubuntu (safe graphics)</em>, que usa un driver gráfico básico.</li>
+    <li>Crea tu usuario y contraseña, deja que instale y se reinicie. Antes de arrancar, quita el disco de instalación (la casilla del CD/DVD «vivo»).</li>
+  </ol>
+
+  <h2 id="p2-2-preparar">2.- Dejar Ubuntu preparado</h2>
+  <h3 id="p2-2-1-version">2.1.- Ver la versión instalada</h3>
+  <pre><code>lsb_release -a</code></pre>
+  <p>Muestra el distribuidor (Ubuntu), la versión (p. ej. 26.04.1 LTS, con soporte largo) y el nombre en clave.</p>
+
+  <h3 id="p2-2-2-actualizar">2.2.- Actualizar los paquetes</h3>
+  <pre><code>sudo apt update        # descarga el «catálogo» de versiones nuevas (no instala nada)
+sudo apt upgrade -y    # instala las actualizaciones (-y: responde «sí» a todo)</code></pre>
+  <div class="tbl"><table>
+    <thead><tr><th>Palabra</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><code>sudo</code></td><td><em>Superuser do</em>: ejecuta la orden con permisos de administrador (root).</td></tr>
+      <tr><td><code>apt</code></td><td>El gestor de paquetes de Ubuntu: busca, instala y quita programas.</td></tr>
+      <tr><td><code>update</code> / <code>upgrade</code></td><td>Actualizar la lista de paquetes / instalar las versiones nuevas.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los programas salen de los <strong>repositorios</strong> (servidores oficiales, como una tienda de apps). Su lista está en <code>/etc/apt/sources.list</code> y <code>/etc/apt/sources.list.d/</code>. Hay cuatro secciones: <strong>main</strong> (libre, soporte de Canonical), <strong>restricted</strong> (drivers privativos necesarios), <strong>universe</strong> (libre, mantenido por la comunidad) y <strong>multiverse</strong> (con restricciones legales o de licencia).</p>
+
+  <h3 id="p2-2-3-complementos">2.3.- Complementos del invitado (Guest Additions)</h3>
+  <p>Sirven para que la máquina virtual vaya bien: ajuste de pantalla, portapapeles compartido… Pulsa el disco que aparece en el menú de la izquierda o lánzalos a mano:</p>
+  <pre><code>sudo sh /media/*/*/VBoxLinuxAdditions.run
+sudo reboot</code></pre>
+  <p>Si falla, la solución más fiable es borrar los paquetes de Ubuntu y usar el instalador del CD de VirtualBox, que es de tu versión exacta:</p>
+  <pre><code>sudo apt purge -y virtualbox-guest-x11 virtualbox-guest-utils virtualbox-guest-dkms &amp;&amp; sudo apt autoremove -y
+sudo mkdir -p /mnt/cdrom &amp;&amp; sudo mount /dev/cdrom /mnt/cdrom
+cd /mnt/cdrom &amp;&amp; sudo ./VBoxLinuxAdditions.run
+sudo reboot</code></pre>
+  <p>Si te dice que falta algún paquete (p. ej. <code>bzip2</code>), instálalo con <code>sudo apt install bzip2</code> y repite.</p>
+
+  <h3 id="p2-2-4-instantanea">2.4.- Hacer una instantánea</h3>
+  <p>Con la máquina apagada, en VirtualBox → <strong>Instantáneas → Tomar</strong>. Guarda el estado para volver atrás si algo se rompe.</p>
+
+  <h2 id="p2-3-apache">3.- Instalar y manejar Apache</h2>
+  <pre><code>sudo su -                  # entrar como root (super privilegios)
+apt update
+apt install -y apache2     # -y: instala sin preguntar</code></pre>
+  <p>Comprueba que funciona en la terminal o abriendo <code>http://localhost</code> (o <code>127.0.0.1</code>) en el navegador: sale la página de bienvenida de Apache.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Orden</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td><code>systemctl status apache2</code></td><td>Ver si está activo (<em>active (running)</em>).</td></tr>
+      <tr><td><code>systemctl stop apache2</code></td><td>Pararlo.</td></tr>
+      <tr><td><code>systemctl start apache2</code></td><td>Arrancarlo.</td></tr>
+      <tr><td><code>systemctl enable apache2</code></td><td>Que arranque solo al encender la máquina.</td></tr>
+      <tr><td><code>systemctl reload apache2</code></td><td>Aplicar cambios de configuración sin cortar el servicio.</td></tr>
+      <tr><td><code>systemctl restart apache2</code></td><td>Reiniciarlo del todo (hace falta, p. ej., al activar módulos).</td></tr>
+      <tr><td><code>apachectl configtest</code></td><td>Revisar que la configuración no tiene errores (<em>Syntax OK</em>). El aviso de que no puede saber el nombre del servidor (<em>ServerName</em>) es normal en local.</td></tr>
+      <tr><td><code>sudo ufw status</code></td><td>Ver el cortafuegos y los puertos abiertos (en la máquina del tutorial estaba inactivo).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="p2-4-config">4.- Dónde está la configuración</h2>
+  <ul>
+    <li><code>/etc/apache2/apache2.conf</code>: configuración general.</li>
+    <li><code>/etc/apache2/sites-available/</code> y <code>sites-enabled/</code>: los sitios (servidores virtuales). El de serie es <code>000-default.conf</code>, que solo escucha en el <strong>puerto 80</strong> (no hay 443/HTTPS hasta que lo configures).</li>
+    <li><code>/var/www/html</code>: la carpeta de las páginas. El <code>index.html</code> de ahí es la página de bienvenida que viste en el navegador.</li>
+  </ul>
+  <pre><code>cd /etc/apache2
+ls
+nano apache2.conf                         # editar (Ctrl+O guarda, Ctrl+X sale)
+cp apache2.conf apache2.conf.backup       # copia de seguridad antes de tocar nada
+systemctl reload apache2                  # aplicar los cambios</code></pre>
+  <div class="key"><span class="key-title">Pista</span><p>Para crear o editar archivos en <code>/etc/apache2</code> o <code>/var/www/html</code> necesitas ser root (<code>sudo</code>); si no, el editor no te deja guardar.</p></div>
+
+  <h2 id="p2-5-php">5.- Opcional: PHP y MySQL (pila LAMP)</h2>
+  <pre><code>sudo apt update
+sudo apt install -y mysql-server
+sudo apt install -y php libapache2-mod-php php-mysql
+php --version
+sudo systemctl restart apache2</code></pre>
+  <p>Extras que usa el tutorial: <code>php-xml php-gd php-mbstring php-bcmath php-cli</code>, <code>curl git unzip</code>, Composer y phpMyAdmin (<code>sudo apt install phpmyadmin</code>).</p>
+
+  <h2 id="p2-6-linux">6.- Linux básico que vas a usar</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Carpeta / orden</th><th>Qué es</th></tr></thead>
+    <tbody>
+      <tr><td><code>/etc</code></td><td>Configuración del sistema y de los programas (aquí está <code>apache2</code>).</td></tr>
+      <tr><td><code>/var</code></td><td>Datos que cambian: webs (<code>/var/www</code>) y registros (<code>/var/log</code>, p. ej. <code>/var/log/apache2</code>).</td></tr>
+      <tr><td><code>/home</code> · <code>/root</code></td><td>Carpetas de los usuarios · carpeta del administrador.</td></tr>
+      <tr><td><code>/media</code> · <code>/mnt</code></td><td>Donde se montan discos, USB y CD.</td></tr>
+      <tr><td><code>pwd</code> · <code>ls</code> · <code>cd</code></td><td>Dónde estoy · qué hay · moverse de carpeta.</td></tr>
+      <tr><td><code>mkdir</code> · <code>touch</code> · <code>cat</code> · <code>less</code></td><td>Crear carpeta · crear archivo vacío · ver un archivo · verlo por páginas.</td></tr>
+      <tr><td><code>cp</code> · <code>mv</code> · <code>rm</code></td><td>Copiar · mover o renombrar · borrar.</td></tr>
+      <tr><td><code>sudo reboot</code></td><td>Reiniciar la máquina.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="p2-errores">Errores comunes de la práctica</h2>
+  <div class="tbl"><table>
+    <thead><tr><th class="bad">❌ Error</th><th class="good">✅ Corrección</th></tr></thead>
+    <tbody>
+      <tr><td><code>Systemctl status apache2</code></td><td><code>systemctl status apache2</code>: Linux distingue mayúsculas y minúsculas.</td></tr>
+      <tr><td>Cambiar la configuración y no ver nada distinto</td><td>Hay que aplicarla: <code>systemctl reload apache2</code> (antes, <code>apachectl configtest</code>).</td></tr>
+      <tr><td>Activar EFI con Ubuntu ya instalado</td><td>Decidirlo antes de instalar; si no, la máquina no arranca.</td></tr>
+      <tr><td>Editar <code>/etc/apache2</code> sin permisos</td><td>Usar <code>sudo</code> o entrar como root con <code>sudo su -</code>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="key"><span class="key-title">Ojo con los apuntes</span><p>El tutorial tiene algunas erratas que he corregido aquí:</p>
+    <ul>
+      <li>Escribe <code>Systemctl</code>, <code>Apachectl</code> y <code>Cp</code> con mayúscula, y en un sitio <code>system status apache2</code>. Lo correcto es <code>systemctl</code>, <code>apachectl</code> y <code>cp</code>, todo en minúscula.</li>
+      <li>En el resumen de PHP aparece <code>sudo mysql sudo apt install php7.4</code>, que son dos órdenes pegadas. Además, el paso «2º) instalar php» pone <code>apt install apache2</code>.</li>
+      <li>Usa <code>php7.4</code>, que ya no está en las versiones actuales de Ubuntu. Instala <code>php</code> sin número y te pondrá la versión que toque.</li>
+      <li>En <code>systemctl reboot -i sdfasdf</code>, lo de <code>sdfasdf</code> sobra. La orden buena es <code>systemctl reboot -i</code>.</li>
+    </ul>
+  </div>
+</article>
+
 <article class="tema" id="tarea-1" data-num="T1" data-title="Tarea DAW01 · Implantación de arquitecturas web">
   <p class="tema-label">Tarea</p>
   <h1>Tarea DAW01 · Implantación de arquitecturas web</h1>
@@ -2224,6 +2348,88 @@ Require ldap-user user1LDAP      # solo entra user1LDAP</code></pre>
   <div class="ej-actions"><button type="button" class="tarea-pdf">⬇ Descargar PDF</button><span class="tarea-pdf-msg"></span></div>
   <div class="tarea-doc" id="tarea1-doc"></div>
 </article>
+
+<article class="tema" id="tarea-2" data-num="T2" data-title="Tarea DAW02 · Configuración de un servidor Apache">
+  <p class="tema-label">Tarea</p>
+  <h1>Tarea DAW02 · Configuración de un servidor Apache</h1>
+  <p class="intro">Tarea del Tema 2: servidor virtual por nombre, tipo MIME, carpeta protegida con usuario y contraseña, HTTPS y logs con rotación, todo en Apache (<code>apache2</code>).</p>
+
+  <h2 id="tarea2-descripcion">1.- Descripción de la tarea</h2>
+  <h4>Caso práctico</h4>
+  <p>María (BK programación) monta la web de una empresa que quiere:</p>
+  <ul>
+    <li>Una web pública para presentar el negocio: quiénes somos (con un vídeo de presentación en formato <strong>flv</strong>), clientes habituales, dónde estamos y novedades.</li>
+    <li>Una zona de la web solo para el personal con el rol <strong>admin</strong>.</li>
+    <li>Comunicaciones seguras para el personal de la empresa.</li>
+  </ul>
+  <h4>¿Qué te pedimos que hagas?</h4>
+  <p>En un servidor web Apache (<code>apache2</code>):</p>
+  <ol class="pts">
+    <li>Configurar un <strong>servidor virtual basado en nombre</strong> llamado <code>empresa-tarea-daw02.local</code>. La web de la empresa está en la carpeta <code>todo-empresa-tarea-daw02</code> y es solo un HTML con un mensaje de bienvenida.</li>
+    <li>Hacer accesibles estas dos URL: <code>www.empresa-tarea-daw02.local</code> y <code>empresa-tarea-daw02.local</code>.</li>
+    <li>Crear una carpeta <code>videos</code> en el sitio y configurar el <strong>tipo MIME flv</strong> para todos los vídeos de esa carpeta, <em>tengan la extensión que tengan</em>.</li>
+    <li>Crear la subcarpeta <code>todo-empresa-tarea-daw02/delimitado</code>:
+      <ul>
+        <li><code>todo-empresa-tarea-daw02</code>: acceso libre para cualquiera.</li>
+        <li><code>delimitado</code>: solo para el personal con rol <strong>admin</strong>. Dentro, una página <code>privado.html</code> con el texto «Area de acceso restringido para admin» para comprobarlo.</li>
+        <li>Esta configuración va en un archivo <strong><code>.htaccess</code></strong> dentro de <code>delimitado</code>.</li>
+      </ul>
+    </li>
+    <li>Permitir <strong>HTTPS</strong> en el servidor virtual <code>empresa-tarea-daw02.local</code>.</li>
+    <li>Configurar los <strong>archivos de registro</strong>:
+      <ul>
+        <li>Log de acceso: <code>empresa-tarea-daw02-access.log</code></li>
+        <li>Log de errores: <code>empresa-tarea-daw02-error.log</code></li>
+        <li>Formato (alias <code>LogFormat</code>): <code>combined</code></li>
+      </ul>
+    </li>
+    <li><strong>Rotar los logs</strong> cada <strong>24 horas</strong>.</li>
+  </ol>
+  <h4>Notas importantes</h4>
+  <ul>
+    <li>Los dominios <code>.local</code> no existen en Internet: la tarea se prueba en red local, resolviendo los nombres con el archivo <strong>hosts</strong> (<code>C:\Windows\System32\drivers\etc\hosts</code> en Windows o <code>/etc/hosts</code> en Linux). En la realidad habría que comprar el dominio y apuntarlo con DNS a la IP del servidor.</li>
+    <li>La web se simula con dos HTML:
+      <ul>
+        <li><code>index.html</code> en la raíz de <code>todo-empresa-tarea-daw02</code>, con el texto «Bienvenido al servidor www.empresa-tarea-daw02.local».</li>
+        <li><code>privado.html</code> en <code>todo-empresa-tarea-daw02/delimitado</code>, con el texto «Area de acceso restringido para admin».</li>
+      </ul>
+    </li>
+    <li>En cada apartado se entrega <strong>el archivo que se configura y el código necesario</strong>.</li>
+  </ul>
+
+  <h2 id="tarea2-informacion">2.- Información de interés</h2>
+  <ul>
+    <li><strong>Necesitas:</strong> los contenidos del tema, Apache2 instalado (mira la <a href="#practica-2">práctica de instalación</a>), un navegador para comprobarlo y un procesador de textos para la documentación.</li>
+    <li><strong>Recomendaciones:</strong>
+      <ul>
+        <li>Hazla por orden y ve documentando cada paso a la vez.</li>
+        <li>Para el control de acceso, empieza por la autenticación <strong>HTTP Basic</strong>.</li>
+        <li>Para ver en tiempo real qué pasa al entrar en las carpetas, usa <code>tail -f fichero.log</code> con el log que quieras vigilar.</li>
+      </ul>
+    </li>
+    <li><strong>Entrega:</strong> un único documento con todas las respuestas, llamado <code>apellido1_apellido2_nombre_DAW02_Tarea</code>. Para ti: <code>Barroso_Alvarez_Alicia_DAW02_Tarea</code>.</li>
+  </ul>
+
+  <h2 id="tarea2-evaluacion">3.- Evaluación de la tarea</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Apartado</th><th>Puntos</th></tr></thead>
+    <tbody>
+      <tr><td>1. Configurar un virtualhost basado en nombre</td><td>1</td></tr>
+      <tr><td>2. Hacer accesibles las URL de la empresa</td><td>1</td></tr>
+      <tr><td>3. Configurar el tipo MIME</td><td>1</td></tr>
+      <tr><td>4. Crear el subdirectorio y controlar el acceso con autenticación de usuario</td><td>2</td></tr>
+      <tr><td>5. Permitir HTTPS en el virtualhost</td><td><strong>3</strong></td></tr>
+      <tr><td>6. Configurar los archivos de registro</td><td>1</td></tr>
+      <tr><td>7. Rotar logs</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hay que entregar <strong>capturas de pantalla de los pasos principales</strong> explicando el proceso de cada uno.</p>
+  <p>Criterios de evaluación: parámetros de administración de Apache, módulos, sitios virtuales, autenticación y control de acceso, certificados digitales, comunicaciones seguras, ajustes para implantar aplicaciones y documentación de la configuración.</p>
+  <div class="key">
+    <span class="key-title">Estado en el aula</span>
+    <p>Abierta. Fecha límite: <strong>jueves 7 de enero de 2027 a las 23:59</strong>. Todavía no has enviado nada. Los apartados se corresponden con el tema: virtualhost (2.1), MIME (1.4.1), HTTPS (4.3), logs y rotación (5) y autenticación (6).</p>
+  </div>
+</article>
 </main>
 </div>
 <script src="../data/guardado.js"></script>
@@ -2247,7 +2453,7 @@ Require ldap-user user1LDAP      # solo entra user1LDAP</code></pre>
     const btn=document.createElement('button');
     btn.type='button'; btn.className='tema-btn'; btn.dataset.target=t.id;
     const n=t.dataset.num;
-    const label=isTarea(t)?'Tarea DAW0'+n.slice(1):isAnexo(t)?'Anexo '+n:n==='E0'?'Antes de empezar':isEj(t)?'Ejercicios Tema '+n.slice(1):'Tema '+n;
+    const label=isTarea(t)?'Tarea DAW0'+n.slice(1):isAnexo(t)?'Anexo '+n:n==='E0'?'Antes de empezar':isEj(t)?(t.dataset.title.startsWith('Práctica')?'Práctica Tema ':'Ejercicios Tema ')+n.slice(1):'Tema '+n;
     btn.innerHTML='<span class="n">'+(n==='E0'?'0':n.replace(/^[ET]/,''))+'</span><span>'+label+'</span>';
     const sub=document.createElement('div'); sub.className='sub'; sub.hidden=true;
     t.querySelectorAll('h2[id],h3[id]').forEach(h=>{
@@ -2328,6 +2534,13 @@ Require ldap-user user1LDAP      # solo entra user1LDAP</code></pre>
   toggle.addEventListener('click',()=>{
     const open=body.classList.toggle('menu-open');
     toggle.setAttribute('aria-expanded',open);
+  });
+  // Enlaces internos a otro apartado (p. ej. #tarea-2): mostrar ese apartado
+  document.querySelector('main').addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    let el=null; try{ el=document.querySelector(a.getAttribute('href')); }catch(_){}
+    const t=el&&el.closest('.tema');
+    if(t&&t.hidden){ e.preventDefault(); show(t.id,true); history.replaceState(null,'',a.getAttribute('href')); if(el!==t) setTimeout(()=>el.scrollIntoView(),0); }
   });
 
   /* Autoevaluación */
@@ -3008,7 +3221,7 @@ aside .back-home{display:none!important}
 .daw-casa:active{filter:brightness(.95)}
 aside{padding-top:calc(3.9rem + env(safe-area-inset-top,0px))!important}
 .menu-close,.daw-plegar{top:calc(.6rem + env(safe-area-inset-top,0px))!important}
-main{padding-top:calc(4.2rem + env(safe-area-inset-top,0px))!important}
+main{padding-top:calc(4.9rem + env(safe-area-inset-top,0px))!important}
 @media (min-width:861px){ body:not(.daw-plegado):not(.menu-collapsed) main{padding-top:3rem!important} }
 @media print{ .daw-casa{display:none} }
 </style>
