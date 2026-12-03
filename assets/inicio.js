@@ -910,7 +910,7 @@
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (/-(subrayados|notas)$|tarea|^daw-/.test(k) && !/-historial$|^daw-guardado-version$/.test(k)) datos[k] = localStorage.getItem(k);
+        if (/-(subrayados|notas)$|tarea|^daw-/.test(k) && !/-historial$|^daw-guardado-version$|^daw-pos-/.test(k)) datos[k] = localStorage.getItem(k);
       }
     } catch (e) { msg.textContent = 'No se ha podido leer lo guardado en este navegador.'; return; }
     const n = Object.keys(datos).length;

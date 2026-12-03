@@ -139,6 +139,7 @@ td.good strong,td.bad strong{color:var(--ink)}
 .tarea-doc{background:#fff;color:#1a1a1a;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:2.2rem 2.4rem;margin:1rem 0 2rem;font-size:.95rem;line-height:1.6}
 .tarea-doc .td-title{font-size:1.35rem;font-weight:700;margin:0 0 .3rem;color:#1a1a1a}
 .tarea-doc .td-meta{margin:0 0 1.6rem;color:#555;font-size:.88rem;border-bottom:2px solid #1a1a1a;padding-bottom:.8rem}
+.tarea-doc .td-nota{margin:0 0 1.4rem;padding:.7rem .9rem;border:1px solid #3f4752;border-radius:6px;background:#f4f4f5;color:#1a1a1a;font-size:.92rem}
 .tarea-doc .td-sec{font-size:1.08rem;font-weight:700;color:#3f4752;margin:2rem 0 .2rem}
 .tarea-doc .td-q{font-weight:700;margin:1.1rem 0 .4rem;color:#1a1a1a}
 .tarea-doc .td-input{display:block;width:100%;box-sizing:border-box;min-height:3.2em;margin:.2rem 0 .4rem;padding:.55rem .7rem;font:inherit;font-size:.95rem;line-height:1.6;color:#1a1a1a;background:#fbfaf3;border:1px dashed #c9c3a6;border-radius:6px;resize:none;overflow:hidden}
@@ -1159,10 +1160,10 @@ td.good strong,td.bad strong{color:var(--ink)}
   </ul>
 
   <h2 id="tarea-2-3-resultado">3.- Resultado</h2>
-  <p>Escribe tus respuestas en cada recuadro: se guardan solas. Al final de cada apartado puedes añadir la <strong>captura del aula virtual con tu foto de perfil</strong>, que la rúbrica exige; sale en el PDF debajo de ese apartado. Cuando termines, descarga el PDF (<code>Barroso_Alvarez_Alicia_DASP_Tarea02.pdf</code>).</p>
+  <p>Escribe tus respuestas en cada recuadro: se guardan solas. Cuando termines, descarga el PDF (<code>Barroso_Alvarez_Alicia_DASP_Tarea02.pdf</code>).</p>
   <div class="key">
-    <span class="key-title">Pista: la captura</span>
-    <p>Abre el aula virtual con tu foto de perfil visible y pon encima el documento o la respuesta. En el iPad: botón de encendido + subir volumen, y luego "Añadir captura" → Fototeca. Las capturas se guardan solo en ese dispositivo (no se sincronizan), así que añádelas en el mismo dispositivo desde el que descargues el PDF.</p>
+    <span class="key-title">Sin capturas del aula virtual</span>
+    <p>En esta tarea no se ponen las capturas con el aula virtual de fondo. En su lugar, arriba del documento (y del PDF) va un recuadro pidiendo al profesor que explique en la corrección cómo hacerlo si se pide en las siguientes tareas.</p>
   </div>
   <div class="key">
     <span class="key-title">Pista: ideas para la empresa ficticia</span>
@@ -1311,8 +1312,9 @@ td.good strong,td.bad strong{color:var(--ink)}
   const T={
     title:'Tarea DASP02 – Tecnologías habilitadoras digitales',
     meta:'Digitalización aplicada a los sectores productivos (DASP) · Curso 2026/27 · Alicia Barroso Álvarez',
+    nota:'No entiendo lo de hacer una captura al aula virtual. Si para las siguientes tareas también hay que hacerlo, agradecería que en la corrección de esta tarea me explicaseis exactamente cómo tengo que hacerlo. Gracias.',
     secs:[
-      {t:'Apartado 1. Análisis y aplicación de THD', cap:true, items:[
+      {t:'Apartado 1. Análisis y aplicación de THD', items:[
         {k:'1.1', q:'Identifica y describe brevemente cinco tecnologías habilitadoras digitales clave y su aplicación en la industria.',
          tabla:{cols:['Nº','Tecnología','Descripción breve','Aplicación en la industria'], rows:['1','2','3','4','5'], w0:0.07}},
         {k:'1.2', q:'Explica cómo las tecnologías habilitadoras digitales pueden impulsar el desarrollo de nuevos productos y servicios en una empresa. Proporciona un ejemplo concreto.'},
@@ -1321,7 +1323,7 @@ td.good strong,td.bad strong{color:var(--ink)}
         {k:'1.5', q:'Analiza cómo la implementación de THD afecta tanto a la parte de negocio como a la parte de planta de una empresa manufacturera.'},
         {k:'1.6', q:'Describe dos mejoras específicas en los entornos IT y OT debido a la implantación de tecnologías habilitadoras digitales.'}
       ]},
-      {t:'Apartado 2. Informe sobre THD en una empresa industrial', cap:true, items:[
+      {t:'Apartado 2. Informe sobre THD en una empresa industrial', items:[
         {k:'2.1', q:'Introducción: breve descripción de la empresa y objetivos del informe.'},
         {k:'2.2', q:'Identificación de tecnologías: descripción de al menos cinco THD relevantes para la empresa.',
          tabla:{cols:['Nº','Tecnología','Características','Área de aplicación en la empresa'], rows:['1','2','3','4','5'], w0:0.07}},
@@ -1335,6 +1337,7 @@ td.good strong,td.bad strong{color:var(--ink)}
   const box=document.getElementById(BOX); if(!box) return;
   const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
   box.append(el('p','td-title',T.title), el('p','td-meta',T.meta));
+  if(T.nota) box.append(el('p','td-nota',T.nota));
 
   // Guardado: cada recuadro guarda su texto y su hora; al juntar versiones gana, recuadro a recuadro, la más nueva
   let ans={}, times={}; let docRef=null, saving=Promise.resolve(), timer=null, retry=null;
@@ -1556,6 +1559,9 @@ td.good strong,td.bad strong{color:var(--ink)}
       write(T.title,'helvetica','bold',16,2);
       write(T.meta,'helvetica','normal',10,3,[85,85,85]);
       doc.setDrawColor(26,26,26); doc.setLineWidth(0.5); doc.line(M,y,W-M,y); y+=6;
+      if(T.nota){ doc.setFont('helvetica','normal'); doc.setFontSize(10.5); const nl=doc.splitTextToSize(T.nota,CW-8), nh=nl.length*10.5*0.42+6;
+        doc.setFillColor(244,244,245); doc.setDrawColor(63,71,82); doc.setLineWidth(0.3); doc.rect(M,y,CW,nh,'FD'); doc.setTextColor(26,26,26);
+        nl.forEach((l,i)=>doc.text(l,M+4,y+3+10.5*0.42*(i+0.8))); y+=nh+6; }
       const byK={}; fields.forEach(x=>{ byK[x.k]=x.f; });
       T.secs.forEach((s,si)=>{
         need(20); y+=4; write(s.t,'helvetica','bold',13,2,SCOL);
