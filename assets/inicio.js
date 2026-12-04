@@ -134,7 +134,7 @@
       .map(t => ({ t, a: asig(t.asig), d: finReal(t), sin: true }));
   }
   function pintarHoySub() {
-    const pend = pendientesTem();
+    const pend = pendientesTem().concat(sinTareaProximas()).sort((p, q) => p.d - q.d);   // las sin tarea cuentan igual, con su fecha de fin
     const lTarde = pend.filter(p => p.d < HOY), lSemana = pend.filter(p => p.d >= HOY && diffDays(p.d, HOY) <= 7);
     const tarde = lTarde.length, semana = lSemana.length;
     // Al pasar el ratón por el contador se ve qué entregas son
@@ -194,7 +194,7 @@
         + `
         <span class="li-t">
           <span class="li-cab">${tag(a)}<span class="li-tit" title="${esc(t.titulo)}">${esc(t.titulo) || 'Tema ' + esc(t.tema)}</span></span>
-          <small class="li-pie">${sin ? '<span class="sin-tarea">Sin tarea</span> ' : ''}Tema ${esc(t.tema)} · ${sin ? 'fin de unidad ' : ''}${fmtCorta(d)}${hora ? ' · ' + hora : ''}</small>
+          <small class="li-pie">${sin ? '<span class="sin-tarea">Sin tarea</span> ' : ''}Tema ${esc(t.tema)} · ${fmtCorta(d)}${hora ? ' · ' + hora : ''}</small>
         </span>
         <span class="li-acc">${res}<a class="li-ico ir-tem" href="#temario" data-asig="${esc(t.asig)}" data-k="${esc(keyTem(t))}" title="Ver en el temario" aria-label="Ver el tema ${esc(t.tema)} en el temario">${ICO_TEM}</a></span>
         <span class="cuando ${c.cls}">${esc(c.txt)}</span>`;
@@ -796,7 +796,7 @@
   // Color de la fila: verde si el tema está terminado; rojo si se ha pasado el plazo; amarillo si caduca en 5 días o menos
   function claseFila(t) {
     if (t.estado === 'Terminado') return 'fila-terminado';   // verde solo si el TEMA está terminado
-    if (t.tarea || t.sinTarea) return '';   // tarea entregada o sin tarea: ni rojo ni amarillo
+    if (t.tarea) return '';   // tarea entregada: ni rojo ni amarillo (sin tarea: cuenta la fecha de fin de la unidad)
     const fin = t.fin && /^\d{4}-/.test(t.fin) ? parseISO(t.fin) : null;
     if (!fin) return '';
     const n = diffDays(fin, HOY);

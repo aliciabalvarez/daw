@@ -477,7 +477,6 @@ a.mini-asig-it[href]:hover{background:var(--chip)}
 .li-ico-vacio{visibility:hidden}
 .prox-item .cuando{min-width:8.6rem;text-align:center;box-sizing:border-box}
 /* Unidad sin tarea en "Próximas entregas": más apagada; se completa con la nota de la evaluación */
-.lista li.prox-sin .li-t,.lista li.prox-sin .cuando{opacity:.72}
 .sin-tarea{display:inline-block;margin-right:.3rem;padding:.05rem .45rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.02em;
   color:var(--muted);border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
 .li-ico{display:grid;place-items:center;width:1.85rem;height:1.85rem;border-radius:8px;color:var(--muted);background:transparent;border:1px solid transparent;
