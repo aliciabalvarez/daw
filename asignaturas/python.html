@@ -2675,441 +2675,6 @@ def cuadrado(x):
 </tbody></table></div>
 </article>
 
-<!-- ===================== ANEXO A ===================== -->
-<article class="tema" id="anexo-a" data-num="A" data-title="UT01 – Elementos de un programa informático (diapositivas)">
-<p class="tema-label">Anexo A</p>
-<h1>UT01 – Elementos de un programa informático <span style="font-weight:400;font-size:1.1rem">(diapositivas)</span></h1>
-<p class="intro">Diapositivas del módulo <em>Ampliación de Programación en Python</em> (DAW V). Profesora: Julia Gallego Sánchez — IES Virgen de la Paz, Alcobendas.</p>
-<p><a href="UT01_Python.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 Abrir / descargar PDF</a></p>
-
-<h2 id="a-python">El lenguaje Python</h2>
-<p>Python es un <strong>lenguaje de alto nivel, interpretado y multiparadigma</strong> (estructurado, orientado a objetos o funcional, incluso combinados). Es fácil de aprender, rápido para escribir código nuevo, gratuito, abierto y multiplataforma.</p>
-<p>A diferencia de los lenguajes compilados (C, Java), Python no genera código máquina directamente:</p>
-<ul class="pts">
-  <li>El código fuente (<code>.py</code>) se compila a <strong>bytecode</strong> (<code>.pyc</code>).</li>
-  <li>El bytecode lo interpreta la <strong>PVM (Python Virtual Machine)</strong>, que lo convierte en código binario y lo ejecuta.</li>
-</ul>
-<p>Esto le da portabilidad: el mismo programa funciona en cualquier sistema operativo sin tocar el código.</p>
-
-<h2 id="a-entorno">Qué se necesita para ejecutar Python</h2>
-<ul class="pts">
-  <li><strong>El intérprete de Python</strong> — lee, traduce y ejecuta el código. Incluye el compilador a bytecode y la PVM. Descarga: <a href="https://www.python.org" target="_blank">python.org</a>.</li>
-  <li><strong>Un editor o IDE</strong> — donde escribir el código. Opciones: editores simples (Bloc de notas, Notepad++, Sublime Text) o entornos completos (Visual Studio Code, PyCharm, Thonny, IDLE).</li>
-</ul>
-
-<h2 id="a-convenciones">Convenciones de nombres en Python (PEP 8)</h2>
-<div class="tbl"><table>
-<thead><tr><th>Elemento</th><th>Estilo</th><th>Correcto</th><th>Incorrecto</th></tr></thead>
-<tbody>
-<tr><td>Archivo (.py)</td><td>minúsculas_con_guiones_bajos</td><td><code>ejercicio1.py</code></td><td><code>Ejercicio1.py</code></td></tr>
-<tr><td>Variable</td><td>minúsculas_con_guiones_bajos</td><td><code>nombre</code>, <code>color_favorito</code></td><td><code>Nombre</code>, <code>EdadAlumno</code></td></tr>
-<tr><td>Función</td><td>minúsculas_con_guiones_bajos</td><td><code>calcular_media()</code></td><td><code>CalcularMedia()</code></td></tr>
-<tr><td>Clase</td><td>CamelCase</td><td><code>Alumno</code>, <code>CuentaBancaria</code></td><td><code>alumno</code>, <code>cuenta_bancaria</code></td></tr>
-<tr><td>Constante</td><td>MAYÚSCULAS_CON_GUIONES_BAJOS</td><td><code>PI = 3.1416</code>, <code>MAX_ALUMNOS = 30</code></td><td><code>pi</code>, <code>MaxAlumnos</code></td></tr>
-<tr><td>Módulo / Paquete</td><td>minúsculas_con_guiones_bajos</td><td><code>utilidades</code></td><td><code>MiPaquete</code></td></tr>
-<tr><td>Comentario / Docstring</td><td>Frase clara y breve</td><td><code># calcula el promedio de las notas</code></td><td><code># CALCULA EL PROMEDIO</code></td></tr>
-</tbody></table></div>
-
-<h2 id="a-print">La función print() y sobrecarga</h2>
-<p>Una función recibe argumentos, produce un efecto y devuelve un resultado. La <strong>sobrecarga</strong> es la capacidad de que una función actúe diferente según el número o tipo de argumentos. <code>print()</code> es el ejemplo más directo:</p>
-<div class="tbl"><table>
-<thead><tr><th>Uso</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td>Texto simple</td><td><code>print("Hola mundo")</code></td><td>Hola mundo</td></tr>
-<tr><td>Varios argumentos</td><td><code>print("Hola", "Python")</code></td><td>Hola Python</td></tr>
-<tr><td>Separador</td><td><code>print("A", "B", sep="-")</code></td><td>A-B</td></tr>
-<tr><td>Sin salto de línea</td><td><code>print("Hola", end="")</code></td><td>Hola (sin nueva línea)</td></tr>
-<tr><td>sep y end combinados</td><td><code>print("Py", "Java", sep=" | ", end=" →Fin")</code></td><td>Py | Java →Fin</td></tr>
-<tr><td>f-string</td><td><code>print(f"Hola, {nombre}")</code></td><td>Hola, Ana</td></tr>
-<tr><td>Tabulación / salto</td><td><code>print("Nombre\tEdad\n")</code></td><td>Nombre   Edad (+ línea)</td></tr>
-</tbody></table></div>
-<div class="key">Caracteres especiales: <code>\t</code> = tabulador, <code>\n</code> = salto de línea.</div>
-
-<h2 id="a-tipos-num">Tipos numéricos en Python</h2>
-<div class="tbl"><table>
-<thead><tr><th>Tipo</th><th>Qué es</th><th>Nota</th><th>Ejemplo</th></tr></thead>
-<tbody>
-<tr><td><code>int</code></td><td>Entero, positivo o negativo, sin decimales.</td><td>El más común para contar o indexar.</td><td><code>x = 10</code></td></tr>
-<tr><td><code>float</code></td><td>Decimal con parte fraccionaria.</td><td>Cuidado con los redondeos.</td><td><code>x = 3.14</code></td></tr>
-<tr><td><code>complex</code></td><td>Número complejo (parte real + imaginaria).</td><td><code>j</code> representa √−1.</td><td><code>x = 2 + 3j</code></td></tr>
-<tr><td>Conversión</td><td>Transforma entre tipos.</td><td>Usa <code>int()</code>, <code>float()</code>, <code>complex()</code>.</td><td><code>float(5)</code> → 5.0</td></tr>
-</tbody></table></div>
-<div class="key"><code>long</code> era de Python 2; en Python 3 todos los enteros son <code>int</code> sin límite de tamaño.</div>
-
-<h2 id="a-operadores-arit">Operadores aritméticos en Python</h2>
-<div class="tbl"><table>
-<thead><tr><th>Operador</th><th>Descripción</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td><code>+</code></td><td>Suma</td><td><code>5 + 3</code></td><td>8</td></tr>
-<tr><td><code>-</code></td><td>Resta</td><td><code>10 - 4</code></td><td>6</td></tr>
-<tr><td><code>*</code></td><td>Multiplicación</td><td><code>2 * 5</code></td><td>10</td></tr>
-<tr><td><code>/</code></td><td>División decimal (<code>float</code>)</td><td><code>8 / 2</code></td><td>4.0</td></tr>
-<tr><td><code>//</code></td><td>División entera (descarta decimales)</td><td><code>8 // 3</code></td><td>2</td></tr>
-<tr><td><code>%</code></td><td>Resto (módulo)</td><td><code>10 % 3</code></td><td>1</td></tr>
-<tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 3</code></td><td>8</td></tr>
-</tbody></table></div>
-<div class="key">La división con <code>/</code> siempre devuelve <code>float</code>, aunque sea exacta: <code>8/2</code> → <code>4.0</code>.</div>
-
-<h2 id="a-precedencia">Precedencia o prioridad de operadores</h2>
-<div class="tbl"><table>
-<thead><tr><th>Nivel</th><th>Tipo</th><th>Ejemplo</th><th>Evaluación</th></tr></thead>
-<tbody>
-<tr><td>1 (mayor)</td><td>Paréntesis <code>()</code></td><td><code>(2 + 3) * 4</code></td><td>Siempre primero. Cambian el orden natural.</td></tr>
-<tr><td>2</td><td>Potencia <code>**</code></td><td><code>2 ** 3 → 8</code></td><td>De <strong>derecha a izquierda</strong>.</td></tr>
-<tr><td>3</td><td><code>* / % //</code></td><td><code>10 / 2 * 3 → 15.0</code></td><td>Misma prioridad, de <strong>izquierda a derecha</strong>.</td></tr>
-<tr><td>4 (menor)</td><td><code>+ -</code></td><td><code>10 - 2 + 4 → 12</code></td><td>Misma prioridad, de <strong>izquierda a derecha</strong>.</td></tr>
-</tbody></table></div>
-
-<h2 id="a-strings">Operaciones con Strings (<code>str</code>)</h2>
-<p>El tipo <code>str</code> representa texto entre comillas simples o dobles. Principales operaciones:</p>
-<div class="tbl"><table>
-<thead><tr><th>Operación</th><th>Método / Operador</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td>Concatenar</td><td><code>+</code></td><td><code>"Hola " + "Mundo"</code></td><td>Hola Mundo</td></tr>
-<tr><td>Repetir</td><td><code>*</code></td><td><code>"ha" * 3</code></td><td>hahaha</td></tr>
-<tr><td>Longitud</td><td><code>len()</code></td><td><code>len("Python")</code></td><td>6</td></tr>
-<tr><td>Indexación</td><td><code>[]</code></td><td><code>"Python"[0]</code></td><td>P</td></tr>
-<tr><td>Slicing</td><td><code>[:]</code></td><td><code>"Python"[0:3]</code></td><td>Pyt</td></tr>
-<tr><td>Invertir</td><td><code>[::-1]</code></td><td><code>"Python"[::-1]</code></td><td>nohtyP</td></tr>
-<tr><td>Mayúsculas</td><td><code>.upper()</code></td><td><code>"hola".upper()</code></td><td>HOLA</td></tr>
-<tr><td>Minúsculas</td><td><code>.lower()</code></td><td><code>"HOLA".lower()</code></td><td>hola</td></tr>
-<tr><td>Primera mayús.</td><td><code>.capitalize()</code></td><td><code>"python".capitalize()</code></td><td>Python</td></tr>
-<tr><td>Título</td><td><code>.title()</code></td><td><code>"hola mundo".title()</code></td><td>Hola Mundo</td></tr>
-<tr><td>Eliminar espacios</td><td><code>.strip()</code></td><td><code>" hola ".strip()</code></td><td>hola</td></tr>
-<tr><td>Buscar</td><td><code>.find()</code></td><td><code>"programar".find("gra")</code></td><td>3</td></tr>
-<tr><td>Reemplazar</td><td><code>.replace()</code></td><td><code>"hola mundo".replace("mundo","Python")</code></td><td>hola Python</td></tr>
-<tr><td>Contiene</td><td><code>in</code></td><td><code>"Py" in "Python"</code></td><td>True</td></tr>
-<tr><td>Dividir</td><td><code>.split()</code></td><td><code>"uno dos tres".split()</code></td><td>['uno','dos','tres']</td></tr>
-<tr><td>Unir</td><td><code>.join()</code></td><td><code>" - ".join(["uno","dos"])</code></td><td>uno - dos</td></tr>
-<tr><td>Formato</td><td>f-string</td><td><code>f"Hola {nombre}"</code></td><td>Hola Ana</td></tr>
-</tbody></table></div>
-
-<h2 id="a-bool">Tipo de dato Booleano (<code>bool</code>)</h2>
-<p>Solo dos valores posibles: <code>True</code> (verdadero) y <code>False</code> (falso). Son el resultado de los operadores de comparación y sirven para controlar el flujo (<code>if</code>, <code>while</code>…).</p>
-
-<h2 id="a-comparacion">Operadores de comparación</h2>
-<div class="tbl"><table>
-<thead><tr><th>Operador</th><th>Descripción</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td><code>==</code></td><td>Igual a</td><td><code>5 == 5</code></td><td>True</td></tr>
-<tr><td><code>!=</code></td><td>Distinto de</td><td><code>5 != 3</code></td><td>True</td></tr>
-<tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>7 &gt; 3</code></td><td>True</td></tr>
-<tr><td><code>&lt;</code></td><td>Menor que</td><td><code>4 &lt; 2</code></td><td>False</td></tr>
-<tr><td><code>&gt;=</code></td><td>Mayor o igual</td><td><code>5 &gt;= 5</code></td><td>True</td></tr>
-<tr><td><code>&lt;=</code></td><td>Menor o igual</td><td><code>6 &lt;= 8</code></td><td>True</td></tr>
-<tr><td><code>and</code></td><td>Verdadero si ambas condiciones lo son</td><td><code>(5&gt;3) and (8&gt;2)</code></td><td>True</td></tr>
-<tr><td><code>or</code></td><td>Verdadero si al menos una lo es</td><td><code>(5&gt;10) or (8&gt;2)</code></td><td>True</td></tr>
-</tbody></table></div>
-<ul class="pts">
-  <li>Siempre devuelven <code>True</code> o <code>False</code>.</li>
-  <li>Funcionan con texto, pero comparan por orden alfabético (lexicográfico).</li>
-  <li>Mayúsculas y minúsculas son distintas: <code>"Python" &lt; "python"</code> → True.</li>
-  <li>Para comparar longitud: <code>len("hola") &gt; len("adiós")</code> → True.</li>
-</ul>
-
-<h2 id="a-variables-ref">Las variables y referencias en Python</h2>
-<p>En Python una variable no guarda el valor directamente: actúa como una <strong>etiqueta que apunta a una posición de memoria</strong> donde vive el objeto.</p>
-<pre>x = 5     <span class="c"># x apunta al objeto 5</span>
-y = x     <span class="c"># y apunta al mismo objeto</span>
-x = 10    <span class="c"># x pasa a apuntar a 10; y sigue en 5</span>
-print(id(x), id(y))  <span class="c"># id() muestra la dirección de memoria</span></pre>
-<p>Reglas para nombrar variables: deben empezar por letra o <code>_</code>, solo letras/números/guiones bajos, son <em>case-sensitive</em> (<code>Edad ≠ edad</code>), sin espacios ni símbolos. Convención: <strong>snake_case</strong> y nombres descriptivos (<code>precio_total</code> en vez de <code>x</code>).</p>
-
-<h2 id="a-palabras">Palabras reservadas en Python</h2>
-<p>No se pueden usar como nombres de variables o funciones.</p>
-<div class="tbl"><table>
-<thead><tr><th>Categoría</th><th>Palabras clave</th></tr></thead>
-<tbody>
-<tr><td>Control de flujo</td><td><code>if elif else for while break continue pass</code></td></tr>
-<tr><td>Definición y estructura</td><td><code>def class return yield lambda with as</code></td></tr>
-<tr><td>Valores lógicos y nulos</td><td><code>True False None</code></td></tr>
-<tr><td>Operadores lógicos</td><td><code>and or not in is</code></td></tr>
-<tr><td>Excepciones</td><td><code>try except finally raise assert</code></td></tr>
-<tr><td>Módulos</td><td><code>import from global nonlocal</code></td></tr>
-<tr><td>Contexto</td><td><code>del async await</code></td></tr>
-<tr><td>Otros (desde 3.10)</td><td><code>match case</code></td></tr>
-</tbody></table></div>
-
-<h2 id="a-constantes-pdf">Constantes en Python</h2>
-<p>Un valor que no debe cambiar durante la ejecución. Python no tiene palabra clave para declararlas, así que se usan <strong>MAYÚSCULAS con guiones bajos</strong> por convención (PEP 8). Python permite modificarlas técnicamente, pero está mal visto.</p>
-<pre>PI = 3.1416
-IVA = 0.21
-MENSAJE = "Bienvenido al sistema"
-
-<span class="c"># En proyectos grandes, se agrupan en un módulo:</span>
-<span class="c"># archivo constantes.py</span>
-MAX_ALUMNOS = 30
-TASA_CAMBIO = 0.92</pre>
-
-<h2 id="a-input">La función input() en Python</h2>
-<p><code>input()</code> pide datos al usuario por pantalla, pausa el programa y guarda lo que escribe en una variable <strong>siempre como texto (<code>str</code>)</strong>.</p>
-<pre>nombre = input("¿Cómo te llamas? ")
-print("Hola", nombre)</pre>
-<p>Si se necesita operar numéricamente, hay que convertir:</p>
-<div class="tbl"><table>
-<thead><tr><th>Conversión</th><th>Para qué</th><th>Ejemplo</th></tr></thead>
-<tbody>
-<tr><td><code>int()</code></td><td>Entero</td><td><code>edad = int(input("Edad: "))</code></td></tr>
-<tr><td><code>float()</code></td><td>Decimal</td><td><code>nota = float(input("Nota: "))</code></td></tr>
-</tbody></table></div>
-<pre>edad = int(input("¿Cuántos años tienes? "))
-print("El año que viene tendrás", edad + 1)</pre>
-<div class="key">Sin conversión explícita, sumar un número a lo que devuelve <code>input()</code> da <code>TypeError</code>.</div>
-</article>
-
-<!-- ===================== ANEXO B ===================== -->
-<article class="tema" id="anexo-b" data-num="B" data-title="UT1: Preparación del entorno">
-<p class="tema-label">Anexo B</p>
-<h1>UT1: Preparación del entorno</h1>
-<p class="intro">Guía de instalación de Python y VSCode en Windows, verificación del entorno y primeros pasos para ejecutar y depurar programas. Módulo: Ampliación de Programación en Python (CFGS DAW).</p>
-<p><a href="Preparacion_Entorno.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 Abrir / descargar PDF</a></p>
-
-<h2 id="b-pasos">1 Pasos para la preparación del entorno.</h2>
-
-<h3 id="b-paso1">Paso 1 — Instalar Python</h3>
-<p>Descargar el instalador para Windows desde <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a>. En la ventana del instalador, marcar las dos opciones antes de continuar:</p>
-<ul class="pts">
-  <li><strong>Use admin privileges when installing py.exe</strong></li>
-  <li><strong>Add python.exe to PATH</strong> — imprescindible para ejecutar Python desde cualquier carpeta.</li>
-</ul>
-<p>Pulsar <em>Install Now</em> y esperar a que aparezca "Setup was successful".</p>
-
-<h3 id="b-paso2">Paso 2 — Verificar la instalación</h3>
-<p>Abrir el símbolo del sistema (<kbd>cmd</kbd>) y ejecutar:</p>
-<pre>py -3 --version</pre>
-<p>Si muestra el número de versión, la instalación es correcta.</p>
-
-<h3 id="b-paso3">Paso 3 — Instalar Visual Studio Code</h3>
-<p>Descargar desde <a href="https://code.visualstudio.com/Download" target="_blank">code.visualstudio.com/Download</a>. Abrir el panel de extensiones con <kbd>Ctrl + Mayús + X</kbd>, buscar <strong>Python</strong> e instalar la extensión de Microsoft. Instala automáticamente <strong>Pylance</strong>, <strong>Jupyter</strong> e <strong>isort</strong>.</p>
-<div class="tbl"><table>
-<thead><tr><th>Extensión</th><th>Qué aporta</th></tr></thead>
-<tbody>
-<tr><td>Python (Microsoft)</td><td>IntelliSense, linting, depuración, formateo, refactorización, explorador de variables y pruebas.</td></tr>
-<tr><td>Indent-rainbow <em>(opcional)</em></td><td>Colorea los niveles de sangría para evitar errores de indentación.</td></tr>
-<tr><td>Python Indent <em>(opcional)</em></td><td>Al pulsar Intro, determina automáticamente la sangría de la línea siguiente.</td></tr>
-<tr><td>Jupyter Notebook Renderers <em>(opcional)</em></td><td>Renderiza salidas plotly, vega, gif, png, svg y jpeg.</td></tr>
-<tr><td>autoDocstring <em>(opcional)</em></td><td>Genera docstrings escribiendo <code>"""</code> o <code>'''</code> dentro de una función.</td></tr>
-</tbody></table></div>
-
-<h2 id="b-prueba">2 Programa de prueba</h2>
-<p>Crear un archivo <code>hello.py</code> con extensión <code>.py</code> y escribir el código. Para ejecutarlo hay tres formas:</p>
-<ul class="pts">
-  <li>Pulsar el botón ▶ en la esquina superior derecha del editor.</li>
-  <li>Clic derecho → <em>Run Python</em> → <em>Run Python File in Terminal</em>.</li>
-  <li>Seleccionar líneas y pulsar <kbd>Shift + Enter</kbd> para ejecutar solo esa selección.</li>
-</ul>
-<pre>msg = "Roll a dice!"
-print(msg)</pre>
-
-<h2 id="b-proyectos">3 Desarrollar proyectos en Python</h2>
-<p>Dos formas de trabajar en VSCode:</p>
-<ul class="pts">
-  <li><strong>Open File</strong>: crear un archivo nuevo directamente (File → New File → Python File).</li>
-  <li><strong>Open Folder</strong>: abrir una carpeta raíz del proyecto (por ejemplo <code>workspace/hola-python</code>) y desde el explorador crear archivos <code>.py</code> y subcarpetas organizadas.</li>
-</ul>
-<p>Con la extensión Python se pueden además:</p>
-<ul class="pts">
-  <li><strong>Run:</strong> ejecutar el programa completo.</li>
-  <li><strong>Debug:</strong> depurar línea a línea estableciendo <em>breakpoints</em> (clic en el margen izquierdo). Se inicia con <kbd>F5</kbd> o el icono de depuración. Botones del depurador:</li>
-</ul>
-<div class="tbl"><table>
-<thead><tr><th>Botón</th><th>Qué hace</th></tr></thead>
-<tbody>
-<tr><td><strong>Continue</strong></td><td>Reanuda hasta el siguiente breakpoint o hasta que el programa termine.</td></tr>
-<tr><td><strong>Step Over</strong></td><td>Avanza a la siguiente línea; si hay una función la ejecuta completa sin entrar en ella.</td></tr>
-<tr><td><strong>Step Into</strong></td><td>Entra dentro de la función para depurarla paso a paso.</td></tr>
-<tr><td><strong>Step Out</strong></td><td>Sale de la función actual y vuelve a la línea que la llamó.</td></tr>
-<tr><td><strong>Restart</strong></td><td>Reinicia el programa desde el principio con los mismos breakpoints.</td></tr>
-<tr><td><strong>Stop</strong></td><td>Detiene la ejecución y cierra la sesión de depuración.</td></tr>
-</tbody></table></div>
-<ul class="pts">
-  <li><strong>Test:</strong> pruebas unitarias con <strong>Unittest</strong> o <strong>pytest</strong> para verificar que el código funciona correctamente.</li>
-</ul>
-</article>
-
-
-<!-- ===================== ANEXO C ===================== -->
-<article class="tema" id="anexo-c" data-num="C" data-title="UT2 – Control de flujo (presentación)">
-<p class="tema-label">Anexo C · UT2</p>
-<h1>UT2 – Control de flujo (presentación)</h1>
-<p class="intro">Resumen de la presentación «UT2.A JGS – Control de flujo». Repasa lo del tema con más ejemplos y añade tres cosas que la versión imprimible no trae: <code>match</code>, bucles anidados y el <code>else</code> de los bucles.</p>
-
-<h2 id="c-condicionales">Condicionales: if, if-else, if-elif-else</h2>
-<ul class="pts">
-  <li>Ejecutan un bloque u otro según la condición sea verdadera o falsa. Los bloques se marcan con la <strong>indentación</strong>.</li>
-  <li>Para unir condiciones: <code>and</code>, <code>or</code>, <code>not</code>.</li>
-  <li><code>elif</code> es la abreviatura de «else if» y evita meter <code>if</code> dentro de <code>else</code> una y otra vez.</li>
-</ul>
-<div class="pair">
-<div><span class="tag bad">❌ En lugar de esto</span><pre>if precio &lt; 50:
-    categoria = "Económico"
-else:
-    if precio &lt; 100:
-        categoria = "Moderado"
-    else:
-        if precio &lt; 150:
-            categoria = "Caro"
-        else:
-            categoria = "Muy caro"</pre></div>
-<div><span class="tag ok">✅ Haz esto (equivalente)</span><pre>if precio &lt; 50:
-    categoria = "Económico"
-elif precio &lt; 100:
-    categoria = "Moderado"
-elif precio &lt; 150:
-    categoria = "Caro"
-else:
-    categoria = "Muy caro"</pre></div>
-</div>
-
-<h2 id="c-match">La instrucción match</h2>
-<p>Desde <strong>Python 3.10</strong> existe <code>match</code>, el equivalente al <code>switch</code> de otros lenguajes. Compara un valor con varios <code>case</code> y ejecuta el primero que coincide. <code>case _</code> es el comodín: recoge todo lo demás (como el <code>else</code>).</p>
-<pre>dia = int(input("Número del día de la semana (1-lunes, 7-domingo): "))
-match dia:
-    case 1:
-        print("Lunes")
-    case 2:
-        print("Martes")
-    <span class="c"># ... case 3 a 6 ...</span>
-    case 7:
-        print("Domingo")
-    case _:
-        print("Error. El número debe estar entre 1 y 7")</pre>
-<p>Con <code>|</code> se juntan varios valores en un mismo caso:</p>
-<pre>error = int(input("Introduce el número de error: "))
-match error:
-    case 401 | 403 | 404:
-        print("Acceso no permitido")
-    case 418:
-        print("Soy una tetera")
-    case _:
-        print("Algo va mal en Internet")</pre>
-<div class="key">⚠️ <strong>Ojo con los apuntes:</strong> en la presentación, el primer ejemplo guarda el día en una variable llamada <code>mes</code>, y el segundo lee el número en <code>error</code> pero luego hace <code>match estado</code>, una variable que no existe (daría <code>NameError</code>). Aquí está corregido: la variable que se lee es la misma que va en el <code>match</code>.</div>
-
-<h2 id="c-bucles">Bucles while y for</h2>
-<ul class="pts">
-  <li>Si <strong>sabes</strong> cuántas veces se repite → <code>for</code>. Si <strong>no lo sabes</strong> → <code>while</code>. No hay <code>do while</code>.</li>
-  <li>El <code>while</code> se ejecuta <strong>0 o más veces</strong>: si la condición es falsa al principio, no entra nunca.</li>
-</ul>
-<h4>Validar un dato con while</h4>
-<pre>numero = int(input("Introduce un número entre 0 y 10: "))
-while numero &lt; 0 or numero &gt; 10:
-    print("Error. El número debe estar entre 0 y 10")
-    numero = int(input("Introduce un número entre 0 y 10: "))
-print(numero)</pre>
-<h4>for sobre una cadena y sobre range</h4>
-<pre>frase = input("Introduce una frase: ")
-for car in frase:
-    print(car, end="")      <span class="c"># end="" evita el salto de línea</span>
-print()
-
-for i in range(4, 20, 2):
-    print(i, end=" ")       <span class="c"># 4 6 8 10 12 14 16 18</span></pre>
-<ul class="pts">
-  <li><code>range(inicio, fin, salto)</code>: por ejemplo <code>range(4, 200, 2)</code> genera del 4 al 198 de 2 en 2.</li>
-  <li>Sin salto: <code>range(3, 8)</code> → 3 a 7. Sin inicio: <code>range(4)</code> → 0 a 3.</li>
-</ul>
-<div class="key">⚠️ <strong>Ojo con los apuntes:</strong> la presentación dice que <code>range(4, 200, 2)</code> genera «del 4 al 199 con saltos de 3». Es un error: el salto es de <strong>2</strong> (el tercer número) y, como empieza en 4 y va de 2 en 2, el último es el <strong>198</strong>.</div>
-
-<h2 id="c-anidados">Bucles anidados</h2>
-<p>Un bucle dentro de otro. Por <strong>cada vuelta del bucle de fuera</strong>, el de dentro se ejecuta <strong>entero</strong>. Ejemplo: tablas de multiplicar del 1 al 4.</p>
-<pre>for i in range(1, 5):          <span class="c"># tabla del 1 al 4</span>
-    for j in range(1, 11):     <span class="c"># del 1 al 10</span>
-        print(f"{j} * {i} = {i * j}")
-    print()                    <span class="c"># línea en blanco entre tablas</span></pre>
-
-<h2 id="c-otras">break, continue, else en bucles y pass</h2>
-<ul class="pts">
-  <li>En general, la profesora <strong>no recomienda abusar</strong> de estas instrucciones.</li>
-  <li><code>break</code> termina el bucle <code>for</code> o <code>while</code> <strong>más interno</strong> (si hay bucles anidados, solo sale del de dentro).</li>
-  <li><code>continue</code> pasa a la siguiente vuelta.</li>
-  <li><code>pass</code> no hace nada.</li>
-  <li><strong>Un bucle puede tener <code>else</code></strong>: se ejecuta cuando el bucle termina <em>de forma normal</em>. <strong>No se ejecuta si se ha salido con <code>break</code>.</strong></li>
-</ul>
-<pre>for i in range(1, 6):
-    print(i)
-    if i == 3:
-        print("Me salgo del bucle")
-        break
-else:
-    print("El bucle se completó sin interrupciones")   <span class="c"># no sale: hubo break</span></pre>
-<div class="key">🔑 El <code>else</code> del bucle es muy útil para búsquedas: «recorro todo; si no he encontrado nada (no hubo <code>break</code>), entonces…». Lo verás en el ejercicio del número primo.</div>
-</article>
-
-<!-- ===================== ANEXO D ===================== -->
-<article class="tema" id="anexo-d" data-num="D" data-title="UT2 – pass, try-except y finally">
-<p class="tema-label">Anexo D · UT2</p>
-<h1>UT2 – pass, try-except y finally</h1>
-<p class="intro">Resumen del documento «UT2.B JGS – pass, try-except y finally». Los ejercicios 12, 13 y 14 que aparecen aquí están en <strong>Ejercicios Tema 2</strong>.</p>
-
-<h2 id="d-pass">La instrucción pass</h2>
-<p><code>pass</code> es una <strong>instrucción nula</strong>: cuando Python la ejecuta no hace nada. Sirve para «rellenar» un bloque que por sintaxis no puede estar vacío, cuando estás preparando la estructura y todavía no sabes qué irá dentro. Sin ella, daría <code>IndentationError</code> o <code>SyntaxError</code>.</p>
-<pre>for i in range(5):
-    pass   <span class="c"># aquí no hacemos nada todavía, pero el bucle es válido</span>
-
-def funcion_en_construccion():
-    pass   <span class="c"># ya la implementaré después</span></pre>
-
-<h2 id="d-try">try – except</h2>
-<p>Si ocurre un error durante la ejecución, el programa se detiene y muestra una <strong>excepción</strong>. <code>try</code>–<code>except</code> atrapa ese error y lo maneja <strong>sin que el programa se rompa</strong>.</p>
-<pre>try:
-    numero = int(input("Introduce un número entero: "))
-    print(f"El doble es {numero * 2}")
-except ValueError:
-    print("❌ Error: eso no era un número entero.")</pre>
-
-<h4>Lo mismo con if (sin try)</h4>
-<p>Habría que comprobar a mano si el texto es numérico antes de convertirlo:</p>
-<pre>texto = input("Introduce un número: ")
-if texto.isdigit():
-    numero = int(texto)
-    print("El doble es:", numero * 2)
-else:
-    print("❌ Error: Debes escribir un número entero.")</pre>
-<div class="key">🔑 <code>isdigit()</code> devuelve <code>False</code> con negativos (<code>"-5"</code>) y con decimales (<code>"2.5"</code>). Por eso <code>try</code>/<code>except</code> suele ser más fiable.</div>
-
-<h4>Varios except y except Exception as e</h4>
-<pre>try:
-    <span class="c"># código que puede fallar</span>
-except TipoDeError1:
-    <span class="c"># si ocurre ese tipo de error</span>
-except TipoDeError2:
-    <span class="c"># si ocurre otro tipo</span>
-except Exception as e:
-    <span class="c"># cualquier otro error; e guarda el mensaje</span>
-    print("Error:", e)</pre>
-
-<h4>Qué hace Python paso a paso</h4>
-<ol>
-  <li>Ejecuta el bloque <code>try</code>. Si todo va bien, ignora los <code>except</code> y sigue.</li>
-  <li>Si hay un error, compara su tipo con cada <code>except</code> <strong>en orden</strong>. Se ejecuta el <strong>primero que coincida</strong> y los demás se saltan.</li>
-  <li>Con <code>as e</code>, el error se guarda en la variable <code>e</code> para mostrarlo o analizarlo.</li>
-</ol>
-<div class="key">🔑 Pon <code>except Exception as e</code> <strong>el último</strong>: como recoge cualquier error, si va primero los demás <code>except</code> nunca se ejecutarían.</div>
-
-<h2 id="d-finally">finally</h2>
-<p>El bloque <code>finally</code> se ejecuta <strong>siempre</strong>, haya error o no, incluso si hay un <code>return</code> o un <code>break</code>. Se usa para cerrar archivos, limpiar datos o liberar memoria.</p>
-<pre>try:
-    numero = int(input("Introduce un número: "))
-    resultado = 10 / numero
-    print("El resultado es:", resultado)
-except ZeroDivisionError:
-    print("❌ No puedes dividir entre 0.")
-except ValueError:
-    print("❌ Debes introducir un número.")
-finally:
-    print("✅ Fin del programa. Gracias por usarlo.")</pre>
-<p>Con 0: «❌ No puedes dividir entre 0.» + «✅ Fin del programa…». Con 5: «El resultado es: 2.0» + «✅ Fin del programa…».</p>
-
-<h2 id="d-resumen">Resumen</h2>
-<div class="tbl"><table>
-<thead><tr><th>Instrucción</th><th>En una frase</th></tr></thead>
-<tbody>
-<tr><td>🔹 <code>pass</code></td><td>«De momento no hago nada.»</td></tr>
-<tr><td>🔸 <code>try</code>/<code>except</code></td><td>«Intento hacer algo y, si falla, lo manejo.»</td></tr>
-<tr><td>🟩 <code>finally</code></td><td>«Pase lo que pase, esto se ejecuta siempre.»</td></tr>
-</tbody></table></div>
-</article>
-
 <!-- ===================== CONFIGURACIÓN ===================== -->
 <article class="tema" id="setup" data-num="E0" data-title="Cómo preparar el entorno de trabajo">
 <p class="tema-label">Antes de empezar</p>
@@ -3176,14 +2741,17 @@ print(msg)</pre>
 <p>Desde el explorador de VSCode (panel izquierdo) puedes crear archivos y carpetas nuevas con los iconos de la barra superior.</p>
 </article>
 
-<!-- ===================== EJERCICIOS UT1.1 ===================== -->
-<article class="tema" id="ej-t2" data-num="E1" data-title="Ejercicios UT1.1">
+<!-- ===================== EJERCICIOS TEMA 1 ===================== -->
+<article class="tema" id="ej-t1" data-num="E1" data-title="Ejercicios Tema 1">
 <p class="tema-label">Ejercicios Tema 1</p>
-<h1>Ejercicios UT1.1</h1>
-<p class="intro">Primera entrega de ejercicios del Tema 1. En el enunciado del aula se titula «UT 02: Ejercicios de variables y datos» y los archivos se llaman <code>UT02_Ej0N…</code>, pero son del <strong>Tema 1</strong>. 6 programas sin condicionales, bucles ni estructuras. Practican variables, operadores, casting, conversión de bases y manipulación de cadenas.</p>
+<h1>Ejercicios Tema 1</h1>
+<p class="intro">Las dos entregas de ejercicios del Tema 1 del aula, en orden: <a href="#e1-ut11">Ejercicios UT1.1</a> y <a href="#e1-ut12">Ejercicios UT1.2.</a></p>
+
+<h2 id="e1-ut11">Ejercicios UT1.1</h2>
+<p>En el enunciado del aula se titula «UT 02: Ejercicios de variables y datos» y los archivos se llaman <code>UT02_Ej0N…</code>, pero son del <strong>Tema 1</strong>. 6 programas sin condicionales, bucles ni estructuras. Practican variables, operadores, casting, conversión de bases y manipulación de cadenas.</p>
 <p><a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=153651" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 Enunciado en el aula</a></p>
 
-<h2 id="e2-1">1. UT02_Ej01_AreaCirculo.py</h2>
+<h3 id="e11-1">1. UT02_Ej01_AreaCirculo.py</h3>
 <p>Pide el radio en centímetros y calcula el área del círculo (π × r²) en tres unidades:</p>
 <ul class="pts">
   <li><strong>mm²</strong> → multiplica el área en cm² × 100</li>
@@ -3191,22 +2759,22 @@ print(msg)</pre>
   <li><strong>m²</strong> → divide el área en cm² entre 10 000</li>
 </ul>
 
-<h2 id="e2-2">2. UT02_Ej02_NumerosBinarios.py</h2>
+<h3 id="e11-2">2. UT02_Ej02_NumerosBinarios.py</h3>
 <p>Pide un número en base decimal y muestra:</p>
 <ul class="pts">
   <li>Su representación en <strong>binario</strong>: <code>bin(n)</code></li>
   <li>Su representación en <strong>hexadecimal</strong>: <code>hex(n)</code></li>
 </ul>
 
-<h2 id="e2-3">3. UT02_Ej03_NumCifras.py</h2>
+<h3 id="e11-3">3. UT02_Ej03_NumCifras.py</h3>
 <p>Pide un número entero al usuario y muestra cuántos dígitos tiene.</p>
 <div class="key">🔑 Convierte el número a string con <code>str()</code> y aplica <code>len()</code>.</div>
 
-<h2 id="e2-4">4. UT02_Ej04_ConjuntoEdades.py</h2>
+<h3 id="e11-4">4. UT02_Ej04_ConjuntoEdades.py</h3>
 <p>Pide nombre y edad a 3 personas. Muestra los datos de cada una y la edad media de las tres.</p>
 <div class="key">🔑 Edad media: <code>(edad1 + edad2 + edad3) / 3</code>.</div>
 
-<h2 id="e2-5">5. UT02_Ej05_TablaMultiplicar.py</h2>
+<h3 id="e11-5">5. UT02_Ej05_TablaMultiplicar.py</h3>
 <p>Pide un número entre 0 y 9 y muestra su tabla de multiplicar del 1 al 10, con marcos de separación (ej: <code>"====="</code>) y un mensaje de despedida.</p>
 <pre>print("=" * 20)
 print(f"{n} x 1 = {n*1}")
@@ -3216,23 +2784,19 @@ print("=" * 20)
 print("¡Hasta luego!")</pre>
 <div class="key">🔑 Puedes repetir el separador con <code>"=" * 20</code> sin bucles.</div>
 
-<h2 id="e2-6">6. UT02_Ej06_LongitudCadena.py</h2>
+<h3 id="e11-6">6. UT02_Ej06_LongitudCadena.py</h3>
 <p>Pide un mensaje de texto al usuario y muestra:</p>
 <ul class="pts">
   <li>El número de letras: <code>len(texto)</code></li>
   <li>El número de palabras: <code>len(texto.split())</code></li>
   <li>Las palabras separadas por comas: <code>", ".join(texto.split())</code></li>
 </ul>
-</article>
 
-<!-- ===================== EJERCICIOS UT1.2 ===================== -->
-<article class="tema" id="ej-t1" data-num="E2" data-title="Ejercicios UT1.2.">
-<p class="tema-label">Ejercicios Tema 1</p>
-<h1>Ejercicios UT1.2.</h1>
-<p class="intro">13 ejercicios prácticos sobre los contenidos del Tema 1: strings, booleanos, operadores, casting, input y operaciones básicas. Sin condicionales ni bucles.</p>
+<h2 id="e1-ut12">Ejercicios UT1.2.</h2>
+<p>13 ejercicios prácticos sobre los contenidos del Tema 1: strings, booleanos, operadores, casting, input y operaciones básicas. Sin condicionales ni bucles.</p>
 <p><a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=154839" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 Enunciado en el aula</a></p>
 
-<h2 id="e1-1">1. Comprobador de Palíndromos</h2>
+<h3 id="e12-1">1. Comprobador de Palíndromos</h3>
 <p>Determina si una palabra se lee igual al derecho que al revés (ej: "radar", "oso").</p>
 <ul class="pts">
   <li>Pide una palabra al usuario.</li>
@@ -3241,7 +2805,7 @@ print("¡Hasta luego!")</pre>
 </ul>
 <div class="key">🔑 Pista: <code>"hola"[::-1]</code> → <code>"aloh"</code>. El <code>[::-1]</code> es slicing con paso −1: recorre la cadena al revés.</div>
 
-<h2 id="e1-2">2. Contraseña con vocales y números</h2>
+<h3 id="e12-2">2. Contraseña con vocales y números</h3>
 <p>Comprueba si una contraseña cumple tres condiciones y muestra el resultado de cada una:</p>
 <ul class="pts">
   <li>Tiene al menos 8 caracteres → <code>len(password) >= 8</code></li>
@@ -3250,7 +2814,7 @@ print("¡Hasta luego!")</pre>
 </ul>
 <p>Al final indica si la contraseña es <strong>segura</strong> (las tres condiciones) o <strong>débil</strong>.</p>
 
-<h2 id="e1-3">3. Casting y operadores con texto y números</h2>
+<h3 id="e12-3">3. Casting y operadores con texto y números</h3>
 <p>Practica la diferencia entre operar con números y con cadenas:</p>
 <ul class="pts">
   <li>Pide un número <em>escrito como texto</em> (ej: <code>"25"</code>) y otro número entero real (ej: <code>5</code>).</li>
@@ -3259,7 +2823,7 @@ print("¡Hasta luego!")</pre>
 </ul>
 <div class="key">🔑 <code>"25"</code> es texto → no se puede sumar directamente. <code>int("25") + 5</code> → 30. <code>"25" * 5</code> → <code>"2525252525"</code>.</div>
 
-<h2 id="e1-4">4. Lógica booleana en una sola expresión</h2>
+<h3 id="e12-4">4. Lógica booleana en una sola expresión</h3>
 <p>Comprueba si un número cumple dos condiciones a la vez:</p>
 <ul class="pts">
   <li>Está entre 1 y 100 (ambos incluidos): <code>1 &lt;= x &lt;= 100</code></li>
@@ -3267,20 +2831,20 @@ print("¡Hasta luego!")</pre>
 </ul>
 <p>Muestra el resultado de tres formas: con variables normales, con f-string simple y con f-string con operación.</p>
 
-<h2 id="e1-5">5. Casting con valores booleanos</h2>
+<h3 id="e12-5">5. Casting con valores booleanos</h3>
 <p>Pide al usuario tres valores (texto, entero, decimal), conviértelos a <code>bool()</code> y muestra si cada uno es <code>True</code> o <code>False</code>.</p>
 <div class="key">🔑 En Python: <code>bool(0)</code> → <code>False</code>, <code>bool("")</code> → <code>False</code>. Todo lo demás es <code>True</code>.</div>
 
-<h2 id="e1-6">6. Comprobación de campos vacíos con booleanos</h2>
+<h3 id="e12-6">6. Comprobación de campos vacíos con booleanos</h3>
 <p>Pide nombre, correo y edad al usuario. Convierte cada dato a <code>bool()</code> y muestra si se rellenó o quedó vacío. Al final indica si todos los campos están completos.</p>
 <div class="key">🔑 <code>input()</code> devuelve <code>""</code> si el usuario pulsa Enter sin escribir nada → <code>bool("") == False</code>. Combina con <code>and</code> para comprobar todos.</div>
 
-<h2 id="e1-7">7. Comprobación de números positivos con booleanos</h2>
+<h3 id="e12-7">7. Comprobación de números positivos con booleanos</h3>
 <p>Pide tres números enteros. Convierte cada uno a <code>bool()</code> y determina si al menos dos son positivos (distintos de 0).</p>
 <pre>(bool(a) and bool(b)) or (bool(a) and bool(c)) or (bool(b) and bool(c))</pre>
 <div class="key">🔑 <code>bool(0)</code> → <code>False</code>. Cualquier número positivo o negativo distinto de 0 → <code>True</code>.</div>
 
-<h2 id="e1-8">8. Comparación de edades</h2>
+<h3 id="e12-8">8. Comparación de edades</h3>
 <p>Pide las edades de dos personas y muestra con <code>True</code>/<code>False</code>:</p>
 <ul class="pts">
   <li>Si la primera es mayor que la segunda.</li>
@@ -3288,7 +2852,7 @@ print("¡Hasta luego!")</pre>
   <li>Si ambas tienen la misma edad.</li>
 </ul>
 
-<h2 id="e1-9">9. Cálculo del IMC (sin if)</h2>
+<h3 id="e12-9">9. Cálculo del IMC (sin if)</h3>
 <p>Calcula el Índice de Masa Corporal a partir del peso (kg) y la altura (m).</p>
 <pre>imc = peso / altura ** 2</pre>
 <ul class="pts">
@@ -3297,7 +2861,7 @@ print("¡Hasta luego!")</pre>
 </ul>
 <div class="key">🔑 Usa <code>**</code> para la potencia y comparaciones encadenadas como <code>18.5 &lt;= imc &lt;= 24.9</code>.</div>
 
-<h2 id="e1-10">10. Mostrar una tabla con caracteres de escape</h2>
+<h3 id="e12-10">10. Mostrar una tabla con caracteres de escape</h3>
 <p>Muestra una tabla con nombres y edades de dos personas, alineada en columnas con caracteres de escape:</p>
 <ul class="pts">
   <li><code>\t</code> → tabulación (separación entre columnas)</li>
@@ -3305,7 +2869,7 @@ print("¡Hasta luego!")</pre>
 </ul>
 <pre>print("Nombre\tEdad\nAna\t25\nLuis\t30")</pre>
 
-<h2 id="e1-11">11. Combinación alterna de letras (cadenas de 5 caracteres)</h2>
+<h3 id="e12-11">11. Combinación alterna de letras (cadenas de 5 caracteres)</h3>
 <p>Trabaja con dos textos de exactamente 5 caracteres. El programa debe:</p>
 <ul class="pts">
   <li>Imprimir las dos cadenas separadas por <code>|</code>.</li>
@@ -3315,7 +2879,7 @@ print("¡Hasta luego!")</pre>
 </ul>
 <div class="key">🔑 Usa <code>texto1[0] + texto2[1] + texto1[2] + texto2[3]…</code> Sin <code>if</code> ni bucles.</div>
 
-<h2 id="e1-12">12. Combinación e inversión de cadenas</h2>
+<h3 id="e12-12">12. Combinación e inversión de cadenas</h3>
 <p>Pide dos cadenas al usuario. El programa debe:</p>
 <ul class="pts">
   <li>Imprimirlas separadas por <code>_</code>.</li>
@@ -3324,7 +2888,7 @@ print("¡Hasta luego!")</pre>
   <li>Mostrar las tres cadenas separadas por comas.</li>
 </ul>
 
-<h2 id="e1-13">13. Manipulación de dos cadenas</h2>
+<h3 id="e12-13">13. Manipulación de dos cadenas</h3>
 <p>Pide dos cadenas al usuario y realiza estas operaciones:</p>
 <ul class="pts">
   <li>Muestra cuántas letras tiene cada una (<code>len()</code>).</li>
@@ -3335,9 +2899,11 @@ print("¡Hasta luego!")</pre>
 <div class="key">🔑 Posiciones en Python empiezan en 0. La mitad de una cadena: <code>len(texto)//2</code> (división entera).</div>
 </article>
 
+<!-- ===================== EJERCICIOS UT1.2 ===================== -->
+
 
 <!-- ===================== EJERCICIOS TEMA 2 ===================== -->
-<article class="tema" id="ej-ut2" data-num="E3" data-title="Ejercicios Tema 2">
+<article class="tema" id="ej-ut2" data-num="E2" data-title="Ejercicios Tema 2">
 <p class="tema-label">Ejercicios Tema 2</p>
 <h1>Ejercicios Tema 2</h1>
 <p class="intro">Todos los ejercicios de la UT2 del aula, en orden: <strong>if</strong> (1–11), <strong>while</strong> (1–10) y <strong>for, pass y try</strong> (1–14). Cada uno tiene la solución desplegable: es la del profesorado, corregida donde tenía fallos (te aviso en cada caso).</p>
@@ -3712,7 +3278,7 @@ while intento &lt; MAX_INTENTOS:
 else:
     <span class="c"># solo entra si el bucle acabó sin break: se gastaron los intentos</span>
     print(f"💀 Se acabaron los intentos. El número era {numero_secreto}.")</pre>
-<p>Uso el <code>else</code> del bucle (anexo C): es más claro que la comprobación final del aula.</p>
+<p>Uso el <code>else</code> del bucle: es más claro que la comprobación final del aula.</p>
 </details>
 
 <h3 id="e3-w10">While 10. Número misterioso con continue</h3>
@@ -3945,7 +3511,7 @@ finally:
 </article>
 
 <!-- ===================== EJERCICIOS TEMA 3 ===================== -->
-<article class="tema" id="ej-ut3" data-num="E4" data-title="Ejercicios Tema 3">
+<article class="tema" id="ej-ut3" data-num="E3" data-title="Ejercicios Tema 3">
 <p class="tema-label">Ejercicios Tema 3</p>
 <h1>Ejercicios Tema 3</h1>
 <p class="intro">Los ejercicios de las tres presentaciones de funciones del aula (A, B y C), del 1 al 29, más dos extra de la presentación A. Cada uno tiene la solución desplegable: es la del profesorado (<em>Soluciones Ejercicios Tema 3</em>), corregida donde tenía fallos (te aviso en cada caso).</p>
@@ -5056,54 +4622,33 @@ jugar()</pre>
 </article>
 
 <!-- ===================== TAREA ===================== -->
-<article class="tema" id="tarea" data-num="T" data-title="Tarea UT01">
+<article class="tema" id="tarea" data-num="T" data-title="Tarea UT1. Ticket de compra">
 <p class="tema-label">Tarea</p>
-<h1>Tarea UT01</h1>
-<p class="intro">Dos archivos <code>.py</code> para entregar. Fecha límite: <strong>martes 27 de octubre de 2026 a las 23:59</strong>.</p>
+<h1>Tarea UT1. Ticket de compra</h1>
+<p class="intro">Cierre: <strong>martes, 27 de octubre de 2026, 23:59</strong>. <a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=182118" target="_blank" rel="noopener">Abrir en el aula</a> (archivo adjunto: <code>consumo_con_errores.py</code>).</p>
 
-<h2 id="t-entrega">Cómo entregar</h2>
-<ul class="pts">
-  <li>Entrega los dos archivos: <code>ticket.py</code> y <code>consumo.py</code>. Sin Word, PDF ni capturas.</li>
-  <li>Antes de entregarlos, ejecútalos en VSCode y comprueba que funcionan.</li>
-  <li>En la plataforma: pulsa <em>Agregar entrega</em>, arrastra los dos archivos (o usa el icono de añadir archivo desde tu carpeta python) y pulsa <em>Guardar cambios</em>.</li>
+<p>La tarea tiene dos partes y en cada una entregas un archivo <code>.py</code>.</p>
+<h2 id="t-parte-1-ticket-de-compra-ticket-py">Parte 1. Ticket de compra (<code>ticket.py</code>)</h2>
+<p>Escribe un programa en Python llamado <strong>ticket.py</strong> que calcule el ticket de compra de un producto.</p>
+<ol>
+<li><strong>Pide por teclado</strong> (con <code>input</code>): el nombre del producto, el precio unitario en euros, la cantidad de unidades y el porcentaje de descuento.</li>
+<li><strong>Calcula</strong>:
+<ul>
+<li>Subtotal = precio × cantidad</li>
+<li>Descuento = subtotal × porcentaje de descuento / 100</li>
+<li>Base imponible = subtotal − descuento</li>
+<li>IVA = 21 % de la base imponible</li>
+<li>Total = base imponible + IVA</li>
 </ul>
-
-<h2 id="t-parte1">Parte 1 — Ticket de compra (<code>ticket.py</code>)</h2>
-<p>Un programa que calcula el ticket de compra de un producto.</p>
-
-<h3 id="t-p1-entrada">Qué pide al usuario</h3>
-<ul class="pts">
-  <li>Nombre del producto</li>
-  <li>Precio unitario en euros</li>
-  <li>Cantidad de unidades</li>
-  <li>Porcentaje de descuento</li>
-</ul>
-
-<h3 id="t-p1-calculos">Qué calcula</h3>
-<div class="tbl"><table>
-<thead><tr><th>Concepto</th><th>Fórmula</th></tr></thead>
-<tbody>
-<tr><td>Subtotal</td><td><code>precio × cantidad</code></td></tr>
-<tr><td>Descuento</td><td><code>subtotal × descuento / 100</code></td></tr>
-<tr><td>Base imponible</td><td><code>subtotal − descuento</code></td></tr>
-<tr><td>IVA</td><td><code>base imponible × IVA / 100</code> (IVA = 21, como constante)</td></tr>
-<tr><td>Total</td><td><code>base imponible + IVA</code></td></tr>
-</tbody></table></div>
-<p>Muestra cada resultado redondeado a 2 decimales con <code>round(valor, 2)</code>.</p>
-
-<h3 id="t-p1-requisitos">Requisitos</h3>
-<ul class="pts">
-  <li>El 21 del IVA debe guardarse como constante al inicio: <code>IVA = 21</code></li>
-  <li>Convierte los datos numéricos con <code>float()</code> o <code>int()</code> — <code>input()</code> siempre devuelve texto.</li>
-  <li>Nombres de variables descriptivos y comentarios que expliquen cada parte.</li>
-  <li>Los decimales se escriben con punto: <code>24.90</code>, no con coma.</li>
-</ul>
-
-<h3 id="t-p1-ejemplo">Ejemplo de ejecución</h3>
-<pre>Producto: Auriculares
-Precio unitario (€): 24.90
-Cantidad: 3
-Descuento (%): 10
+</li>
+<li><strong>Muestra</strong> cada resultado en pantalla redondeado a 2 decimales con <code>round(valor, 2)</code>.</li>
+</ol>
+<p><strong>Requisitos:</strong> el 21 del IVA debe guardarse en una <strong>constante</strong> al principio del programa (<code>IVA = 21</code>); convierte los datos que lees con <code>float()</code> o <code>int()</code> (recuerda que <code>input</code> siempre devuelve texto); usa nombres de variables que se entiendan y añade <strong>comentarios</strong> que expliquen cada parte.</p>
+<p><strong>Ejemplo de ejecución</strong> (lo que escribe el usuario aparece en negrita):</p>
+<pre>Producto: <strong>Auriculares</strong>
+Precio unitario (€): <strong>24.90</strong>
+Cantidad: <strong>3</strong>
+Descuento (%): <strong>10</strong>
 --- TICKET ---
 3 x Auriculares a 24.9 €
 Subtotal: 74.7 €
@@ -5111,188 +4656,175 @@ Descuento: 7.47 €
 Base imponible: 67.23 €
 IVA (21 %): 14.12 €
 TOTAL: 81.35 €</pre>
-<div class="key">Tu programa debe dar exactamente estos resultados con estos datos. Pruébalo también con otros datos inventados.</div>
-
-<h2 id="t-parte2">Parte 2 — Encuentra y corrige los errores (<code>consumo.py</code>)</h2>
-<p>Se parte del archivo <code>consumo_con_errores.py</code> (descárgalo de la plataforma). Calcula el consumo de un coche cada 100 km y el coste del viaje, pero tiene errores y malas prácticas.</p>
-
-<h3 id="t-p2-pasos">Qué hay que hacer</h3>
-<ul class="pts">
-  <li><strong>Corregir los errores:</strong> ábrelo en VSCode, ejecútalo, lee el mensaje de error, corrígelo y vuelve a ejecutar. Repite hasta que funcione.</li>
-  <li><strong>Corregir las malas prácticas:</strong> nombres de variables sin significado, valores "mágicos" escritos directamente en las fórmulas que deberían ser constantes, falta de comentarios.</li>
-  <li><strong>Documentar:</strong> al principio del archivo, añade un comentario con la lista de errores encontrados y qué has hecho con cada uno.</li>
-  <li>Guárdalo como <code>consumo.py</code>.</li>
+<p>Tu programa debe dar estos mismos resultados con estos datos. Pruébalo también con otros datos inventados por ti. <strong>Pista:</strong> los decimales se escriben con punto (<code>24.90</code>), no con coma.</p>
+<h2 id="t-parte-2-encuentra-y-corrige-los-errores-">Parte 2. Encuentra y corrige los errores (<code>consumo.py</code>)</h2>
+<p>Más abajo tienes el archivo <strong>consumo_con_errores.py</strong>. Es un programa que calcula el consumo de un coche cada 100 km y el coste del viaje, pero tiene <strong>errores que impiden que funcione</strong> y también <strong>malas prácticas</strong>.</p>
+<ol>
+<li>Descárgalo, ábrelo en VS Code y ejecútalo. Lee el mensaje de error, corrígelo y vuelve a ejecutar, hasta que el programa funcione.</li>
+<li>Corrige también las malas prácticas: nombres de variables que no dicen nada, valores escritos directamente en las fórmulas que deberían ser constantes y falta de comentarios.</li>
+<li>Al principio del archivo, escribe un <strong>comentario con la lista de errores</strong> que has encontrado y qué has hecho con cada uno.</li>
+<li>Guárdalo como <strong>consumo.py</strong>.</li>
+</ol>
+<p>Con 450 km y 31.5 litros debe mostrar un consumo de 7.0 litros cada 100 km y un coste de 50.4 €.</p>
+<h2 id="t-como-entregar-la-tarea">Cómo entregar la tarea</h2>
+<ul>
+<li>Entrega <strong>los dos archivos: <code>ticket.py</code> y <code>consumo.py</code></strong>. No hace falta documento Word, PDF ni capturas de pantalla.</li>
+<li>Antes de entregarlos, ejecútalos en VS Code y comprueba que funcionan.</li>
+<li>Para subirlos: pulsa <strong>Agregar entrega</strong>, arrastra los dos archivos al recuadro (o pulsa el icono de añadir archivo y búscalos en tu carpeta <em>python</em>) y pulsa <strong>Guardar cambios</strong>.</li>
+<li>Fecha límite: <strong>martes 27 de octubre de 2026 a las 23:59</strong>.</li>
 </ul>
-
-<h3 id="t-p2-original">Código original (con errores)</h3>
-<pre><span class="c"># Este programa tiene errores. Corrígelo y guárdalo como consumo.py</span>
-x = input("Kilómetros recorridos: ")
-y = input("Litros consumidos: ")
-  z = y / x * 100
-print("Consumo cada 100 km:" z)
-print("Coste del viaje:", y * 1.60, "€")</pre>
-
-<h3 id="t-p2-errores">Errores que hay que encontrar</h3>
-<div class="tbl"><table>
-<thead><tr><th>Línea</th><th>Error</th><th>Por qué falla</th></tr></thead>
-<tbody>
-<tr><td><code>x = input(...)</code><br><code>y = input(...)</code></td><td>No se convierten a número</td><td><code>input()</code> devuelve texto. Dividir texto da <code>TypeError</code>.</td></tr>
-<tr><td><code>  z = y / x * 100</code></td><td>Indentación incorrecta</td><td>Hay espacios al inicio sin estar dentro de ningún bloque → <code>IndentationError</code>.</td></tr>
-<tr><td><code>print("Consumo cada 100 km:" z)</code></td><td>Falta la coma entre los argumentos</td><td>Dos valores seguidos sin coma → <code>SyntaxError</code>.</td></tr>
-<tr><td><code>y * 1.60</code></td><td>El precio del litro está escrito directamente en la fórmula</td><td>Mala práctica: ese <code>1.60</code> debería ser una constante con nombre.</td></tr>
-<tr><td><code>x</code>, <code>y</code>, <code>z</code></td><td>Nombres de variables sin significado</td><td>Mala práctica: no se entiende qué contienen.</td></tr>
-<tr><td>Todo el archivo</td><td>Sin comentarios</td><td>Mala práctica: no se explica qué hace cada parte.</td></tr>
-</tbody></table></div>
-
-<h3 id="t-p2-solucion">Solución corregida</h3>
-<pre><span class="c"># Errores corregidos:</span>
-<span class="c"># 1. x e y no se convertían a float → añadido float()</span>
-<span class="c"># 2. z tenía indentación incorrecta → eliminados los espacios</span>
-<span class="c"># 3. Faltaba la coma en print("Consumo cada 100 km:" z) → añadida</span>
-<span class="c"># 4. El precio del litro (1.60) estaba hardcoded → convertido a constante</span>
-<span class="c"># 5. Variables renombradas: x→km, y→litros, z→consumo</span>
-
-<span class="c"># Constante</span>
-PRECIO_LITRO = 1.60
-
-<span class="c"># Entrada de datos</span>
-km = float(input("Kilómetros recorridos: "))
-litros = float(input("Litros consumidos: "))
-
-<span class="c"># Cálculos</span>
-consumo = litros / km * 100
-coste = litros * PRECIO_LITRO
-
-<span class="c"># Resultados</span>
-print("Consumo cada 100 km:", consumo)
-print("Coste del viaje:", coste, "€")</pre>
-
-<h3 id="t-p2-resultado">Resultado esperado</h3>
-<div class="key">Con 450 km y 31.5 litros debe mostrar un consumo de <strong>7.0 litros cada 100 km</strong> y un coste de <strong>50.4 €</strong>.</div>
+<h2 id="t-calificacion">Calificación</h2>
+<p>Esta tarea no lleva nota numérica: se calificará como <strong>Corregido</strong> y recibirás comentarios con los fallos que haya que mejorar.</p>
 </article>
 
 <!-- ===================== TAREA UT02 ===================== -->
-<article class="tema" id="tarea-2" data-num="T2" data-title="Tarea UT02">
+<article class="tema" id="tarea-2" data-num="T2" data-title="Tarea UT2. Cajero automático">
 <p class="tema-label">Tarea</p>
-<h1>Tarea UT02. Cajero automático</h1>
-<p class="intro">Un archivo <code>.py</code> para entregar. Fecha límite: <strong>jueves 26 de noviembre de 2026 a las 23:59</strong>. No lleva nota numérica: se califica como <em>Corregido</em> y recibes comentarios con lo que hay que mejorar.</p>
+<h1>Tarea UT2. Cajero automático</h1>
+<p class="intro">Cierre: <strong>jueves, 26 de noviembre de 2026, 23:59</strong>. <a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=182121" target="_blank" rel="noopener">Abrir en el aula</a>.</p>
 
-<h2 id="t2-que">Qué tienes que hacer</h2>
-<p>Escribe un programa llamado <code>cajero.py</code> que simule un cajero automático.</p>
-
-<h3 id="t2-pin">PIN</h3>
-<ul class="pts">
-  <li>Al empezar, pide el PIN. El correcto es <code>1234</code> y se guarda en una <strong>constante</strong>.</li>
-  <li>Hay <strong>3 intentos</strong>. Si falla los 3, muestra <code>Tarjeta bloqueada.</code> y termina.</li>
-  <li>Si escribe algo que no es un número, se le avisa y <strong>cuenta como intento fallido</strong>.</li>
-</ul>
-
-<h3 id="t2-menu">Menú</h3>
-<p>Si el PIN es correcto, muestra este menú una y otra vez hasta que se elija salir. El saldo inicial es de <strong>1000 €</strong>.</p>
+<h2 id="t2-que-tienes-que-hacer">Qué tienes que hacer</h2>
+<p>Escribe un programa llamado <strong>cajero.py</strong> que simule un cajero automático.</p>
+<ol>
+<li><strong>PIN.</strong> Al empezar, pide el PIN. El PIN correcto es <code>1234</code> y se guarda en una constante. Hay <strong>3 intentos</strong>: si en los 3 no se acierta, muestra <em>Tarjeta bloqueada.</em> y termina. Si el usuario escribe algo que no es un número, se le avisa y cuenta como intento fallido.</li>
+<li><strong>Menú.</strong> Si el PIN es correcto, muestra este menú una y otra vez hasta que se elija salir:
 <pre>1. Consultar saldo
 2. Ingresar dinero
 3. Retirar dinero
 4. Salir</pre>
-
-<h3 id="t2-operaciones">Operaciones</h3>
-<ul class="pts">
-  <li><strong>Consultar:</strong> muestra el saldo.</li>
-  <li><strong>Ingresar:</strong> pide la cantidad y la suma al saldo.</li>
-  <li><strong>Retirar:</strong> pide la cantidad y la resta, salvo que no haya saldo suficiente; en ese caso muestra <code>Saldo insuficiente</code>.</li>
-  <li>Si la cantidad <strong>no es un número, es 0 o es negativa</strong>, muestra un aviso y vuelve al menú sin cambiar el saldo.</li>
-  <li>Si se elige una opción que no existe: <code>Opción no válida</code>.</li>
+El saldo inicial es de 1000 €.</li>
+<li><strong>Operaciones.</strong>
+<ul>
+<li>Consultar: muestra el saldo.</li>
+<li>Ingresar: pide la cantidad y la suma al saldo.</li>
+<li>Retirar: pide la cantidad y la resta, salvo que no haya saldo suficiente; en ese caso muestra <em>Saldo insuficiente.</em></li>
+<li>Si la cantidad no es un número o es 0 o negativa, muestra un aviso y vuelve al menú sin cambiar el saldo.</li>
+<li>Si se elige una opción que no existe, muestra <em>Opción no válida.</em></li>
 </ul>
-
-<h3 id="t2-requisitos">Requisitos</h3>
-<ul class="pts">
-  <li>Un bucle <code>for</code> o <code>while</code> para los intentos del PIN y un <code>while</code> para el menú.</li>
-  <li><code>if</code>/<code>elif</code>/<code>else</code> para elegir la operación.</li>
-  <li><code>try</code>/<code>except ValueError</code> para controlar que el PIN y las cantidades sean números.</li>
-  <li>Comentarios que expliquen cada parte.</li>
+</li>
+</ol>
+<h2 id="t2-requisitos">Requisitos</h2>
+<ul>
+<li>Usa un bucle <code>for</code> o <code>while</code> para los intentos del PIN y un <code>while</code> para el menú.</li>
+<li>Usa <code>if</code>/<code>elif</code>/<code>else</code> para elegir la operación.</li>
+<li>Controla con <code>try</code>/<code>except ValueError</code> que el PIN y las cantidades sean números.</li>
+<li>Pon comentarios que expliquen cada parte.</li>
 </ul>
-
-<h3 id="t2-ejemplo">Ejemplo de ejecución</h3>
-<p>El menú se ha omitido tras la primera vez:</p>
-<pre>Introduce tu PIN: 1111
+<h2 id="t2-ejemplo-de-ejecucion">Ejemplo de ejecución</h2>
+<p>Lo que escribe el usuario aparece en negrita (el menú se ha omitido tras la primera vez):</p>
+<pre>Introduce tu PIN: <strong>1111</strong>
 PIN incorrecto. Intentos usados: 1 de 3
-Introduce tu PIN: 1234
+Introduce tu PIN: <strong>1234</strong>
+
 1. Consultar saldo
 2. Ingresar dinero
 3. Retirar dinero
 4. Salir
-Elige una opción: 2
-Cantidad: 200
+Elige una opción: <strong>2</strong>
+Cantidad: <strong>200</strong>
 Ingreso realizado. Saldo: 1200.0 €
-Elige una opción: 3
-Cantidad: 5000
+Elige una opción: <strong>3</strong>
+Cantidad: <strong>5000</strong>
 Saldo insuficiente.
-Elige una opción: 3
-Cantidad: hola
+Elige una opción: <strong>3</strong>
+Cantidad: <strong>hola</strong>
 Cantidad no válida.
-Elige una opción: 1
+Elige una opción: <strong>1</strong>
 Tu saldo es 1200.0 €
-Elige una opción: 4
+Elige una opción: <strong>4</strong>
 Gracias por usar el cajero.</pre>
-<div class="key">No hace falta que los mensajes sean idénticos, pero sí que el programa se comporte así. Prueba también a fallar el PIN tres veces.</div>
-
-<h2 id="t2-entrega">Cómo entregar</h2>
-<ul class="pts">
-  <li>Entrega solo <code>cajero.py</code>. Sin Word, PDF ni capturas.</li>
-  <li>Antes, ejecútalo en VS Code y comprueba que funciona.</li>
-  <li>En la plataforma: <em>Agregar entrega</em>, arrastra <code>cajero.py</code> (o usa el icono de añadir archivo desde tu carpeta python) y <em>Guardar cambios</em>.</li>
+<p>No hace falta que los mensajes sean idénticos, pero sí que el programa se comporte así. Prueba también a fallar el PIN tres veces.</p>
+<h2 id="t2-como-entregar-la-tarea">Cómo entregar la tarea</h2>
+<ul>
+<li>Entrega <strong>solo el archivo <code>cajero.py</code></strong>. No hace falta documento Word, PDF ni capturas de pantalla.</li>
+<li>Antes de entregarlo, ejecútalo en VS Code y comprueba que funciona.</li>
+<li>Para subirlo: pulsa <strong>Agregar entrega</strong>, arrastra el archivo <code>cajero.py</code> al recuadro (o pulsa el icono de añadir archivo y búscalo en tu carpeta <em>python</em>) y pulsa <strong>Guardar cambios</strong>.</li>
+<li>Fecha límite: <strong>jueves 26 de noviembre de 2026 a las 23:59</strong>.</li>
 </ul>
+<h2 id="t2-calificacion">Calificación</h2>
+<p>Esta tarea no lleva nota numérica: se calificará como <strong>Corregido</strong> y recibirás comentarios con los fallos que haya que mejorar.</p>
 </article>
 
-<article class="tema" id="tarea-3" data-num="T3" data-title="Tarea UT03">
+<article class="tema" id="tarea-3" data-num="T3" data-title="Tarea UT3. Biblioteca de funciones">
 <p class="tema-label">Tarea</p>
-<h1>Tarea UT03. Biblioteca de funciones</h1>
-<p class="intro">Un archivo <code>funciones.py</code> para entregar. Fecha límite: <strong>jueves 14 de enero de 2027 a las 23:59</strong>. No lleva nota numérica: se califica como <em>Corregido</em> y recibes comentarios con lo que hay que mejorar.</p>
+<h1>Tarea UT3. Biblioteca de funciones</h1>
+<p class="intro">Cierre: <strong>jueves, 14 de enero de 2027, 23:59</strong>. <a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=182123" target="_blank" rel="noopener">Abrir en el aula</a> (archivo adjunto: <code>test_ut3.py</code>).</p>
 
-<h2 id="t3-que">Qué tienes que hacer</h2>
-<p>Escribe <code>funciones.py</code> con estas funciones. <strong>Respeta exactamente los nombres y los parámetros</strong>, porque se comprueban automáticamente.</p>
+<h2 id="t3-que-tienes-que-hacer">Qué tienes que hacer</h2>
+<p>Escribe un archivo llamado <strong>funciones.py</strong> con las siguientes funciones. Respeta exactamente los nombres y los parámetros, porque se comprobarán automáticamente.</p>
 <div class="tbl"><table>
-<thead><tr><th>Función</th><th>Qué devuelve (con <code>return</code>)</th><th>Ejemplo</th></tr></thead>
 <tbody>
-<tr><td><code>es_primo(n)</code></td><td><code>True</code> si <code>n</code> es primo y <code>False</code> si no. 0 y 1 no son primos.</td><td><code>es_primo(97)</code> → <code>True</code></td></tr>
-<tr><td><code>contar_primos(n)</code></td><td>Cuántos primos hay entre 2 y <code>n</code>. Debe usar <code>es_primo</code>.</td><td><code>contar_primos(20)</code> → <code>8</code></td></tr>
-<tr><td><code>factorial(n)</code></td><td><code>n! = 1 × 2 × … × n</code>. El factorial de 0 es 1.</td><td><code>factorial(5)</code> → <code>120</code></td></tr>
-<tr><td><code>mcd(a, b)</code></td><td>Máximo común divisor. Pista: algoritmo de Euclides (mientras <code>b</code> no sea 0, <code>a</code> pasa a ser <code>b</code> y <code>b</code> pasa a ser el resto de <code>a</code> entre <code>b</code>).</td><td><code>mcd(48, 18)</code> → <code>6</code></td></tr>
-<tr><td><code>suma_digitos(n)</code></td><td>Suma de las cifras, de forma <strong>recursiva</strong> (ver abajo).</td><td><code>suma_digitos(9875)</code> → <code>29</code></td></tr>
-<tr><td><code>division_entera(dividendo, divisor)</code></td><td>Dos valores: el cociente y el resto.</td><td><code>division_entera(17, 5)</code> → <code>3, 2</code></td></tr>
-<tr><td><code>precio_final(precio, descuento=0, iva=21)</code></td><td>Precio con el descuento (%) y después el IVA (%), redondeado con <code>round(..., 2)</code>. Los dos últimos parámetros tienen valor por defecto.</td><td><code>precio_final(100)</code> → <code>121.0</code><br><code>precio_final(100, 20)</code> → <code>96.8</code><br><code>precio_final(100, iva=10)</code> → <code>110.0</code></td></tr>
-<tr><td><code>aplicar_descuento(precios, porcentaje)</code></td><td>Rebaja cada precio de la lista el porcentaje indicado, redondeando a 2 decimales. <strong>No devuelve nada</strong>: modifica la propia lista.</td><td><code>carrito = [100, 50]</code><br><code>aplicar_descuento(carrito, 10)</code><br><code>carrito</code> pasa a ser <code>[90.0, 45.0]</code></td></tr>
-</tbody></table></div>
-
-<h3 id="t3-recursiva">Una función recursiva: suma_digitos</h3>
-<p>Una función es <strong>recursiva</strong> cuando se llama a sí misma para resolver una versión más pequeña del mismo problema. Necesita un <strong>caso base</strong>, en el que responde sin volver a llamarse; si no, se repetiría sin fin.</p>
-<p>La suma de las cifras de 9875 es la última cifra (5) más la suma de las cifras de 987, y así hasta que queda una sola cifra, que es el caso base:</p>
+<tr>
+<th>Función</th>
+<th>Qué devuelve (con <code>return</code>)</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td><code>es_primo(n)</code></td>
+<td><code>True</code> si n es primo, <code>False</code> si no. 0 y 1 no son primos.</td>
+<td><code>es_primo(97)</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>contar_primos(n)</code></td>
+<td>Cuántos primos hay entre 2 y n. <strong>Debe usar <code>es_primo</code></strong>.</td>
+<td><code>contar_primos(20)</code> → <code>8</code></td>
+</tr>
+<tr>
+<td><code>factorial(n)</code></td>
+<td>n! = 1 × 2 × … × n. El factorial de 0 es 1.</td>
+<td><code>factorial(5)</code> → <code>120</code></td>
+</tr>
+<tr>
+<td><code>mcd(a, b)</code></td>
+<td>Máximo común divisor. Pista: algoritmo de Euclides (mientras b no sea 0, a pasa a ser b y b pasa a ser el resto de a entre b).</td>
+<td><code>mcd(48, 18)</code> → <code>6</code></td>
+</tr>
+<tr>
+<td><code>suma_digitos(n)</code></td>
+<td>Suma de las cifras, de forma <strong>recursiva</strong> (ver el recuadro de abajo).</td>
+<td><code>suma_digitos(9875)</code> → <code>29</code></td>
+</tr>
+<tr>
+<td><code>division_entera(dividendo, divisor)</code></td>
+<td><strong>Dos valores</strong>: el cociente y el resto.</td>
+<td><code>division_entera(17, 5)</code> → <code>3, 2</code></td>
+</tr>
+<tr>
+<td><code>precio_final(precio, descuento=0, iva=21)</code></td>
+<td>Precio con el descuento (%) y después el IVA (%) aplicados, redondeado con <code>round(..., 2)</code>. Los dos últimos parámetros tienen <strong>valores por defecto</strong>.</td>
+<td><code>precio_final(100)</code> → <code>121.0</code><br><code>precio_final(100, 20)</code> → <code>96.8</code><br><code>precio_final(100, iva=10)</code> → <code>110.0</code></td>
+</tr>
+<tr>
+<td><code>aplicar_descuento(precios, porcentaje)</code></td>
+<td>Recibe una <strong>lista</strong> de precios y rebaja cada uno el porcentaje indicado, redondeando a 2 decimales. <strong>No devuelve nada</strong>: modifica la propia lista.</td>
+<td><code>carrito = [100, 50]</code><br><code>aplicar_descuento(carrito, 10)</code><br><code>carrito</code> pasa a ser <code>[90.0, 45.0]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="t3-una-funcion-recursiva-suma-digitos">Una función recursiva: <code>suma_digitos</code></h2>
+<p>Una función es <strong>recursiva</strong> cuando se llama a sí misma para resolver una versión más pequeña del mismo problema. Necesita un <strong>caso base</strong>, en el que responde sin volver a llamarse, para no repetirse infinitamente.</p>
+<p>La suma de las cifras de 9875 es la última cifra (5) más la suma de las cifras de 987; y la de 987 es 7 más la de 98, y así hasta que queda una sola cifra, que es el caso base:</p>
 <pre>suma_digitos(9875) = 5 + suma_digitos(987)
                    = 5 + 7 + suma_digitos(98)
                    = 5 + 7 + 8 + suma_digitos(9)
                    = 5 + 7 + 8 + 9 = 29</pre>
-<div class="key"><span class="key-title">Pista</span><p><code>n % 10</code> da la última cifra y <code>n // 10</code> el número sin ella. Escribe <code>suma_digitos</code> llamándose a sí misma, y compárala con <code>factorial</code>, que harás con un bucle (forma <em>iterativa</em>).</p></div>
-
-<h3 id="t3-mutable">Listas y números como parámetros: aplicar_descuento</h3>
-<p>Una lista es <strong>mutable</strong>: la función recibe una referencia a la misma lista, así que lo que cambie dentro se ve también fuera. Un número es <strong>inmutable</strong>: aunque dentro de la función le asignes otro valor, la variable de fuera no cambia. Por eso <code>precio_final</code> tiene que <strong>devolver</strong> el resultado y <code>aplicar_descuento</code> no.</p>
+<p>Pista: <code>n % 10</code> da la última cifra y <code>n // 10</code> el número sin ella. Escribe <code>suma_digitos</code> de esta forma, llamándose a sí misma. Compárala con <code>factorial</code>, que harás con un bucle (forma <strong>iterativa</strong>).</p>
+<h2 id="t3-listas-y-numeros-como-parametros-aplicar">Listas y números como parámetros: <code>aplicar_descuento</code></h2>
+<p>Una lista es un objeto <strong>mutable</strong>: la función recibe una referencia a la misma lista, así que los cambios que haga dentro se ven también fuera. Un número es <strong>inmutable</strong>: aunque dentro de la función le asignes otro valor, la variable de fuera no cambia. Por eso <code>precio_final</code> tiene que <em>devolver</em> el resultado y <code>aplicar_descuento</code> no.</p>
 <p>En el docstring de <code>aplicar_descuento</code>, explica con tus palabras por qué la lista cambia fuera de la función.</p>
-
-<h3 id="t3-requisitos">Requisitos</h3>
-<ul class="pts">
-  <li>Cada función lleva un <strong>docstring</strong> que explique qué hace.</li>
-  <li>Las funciones <strong>no piden datos con <code>input</code> ni muestran nada con <code>print</code></strong>: reciben los datos por parámetros y devuelven el resultado.</li>
-  <li>Al final del archivo, un pequeño <strong>programa principal</strong> que pida un número y muestre si es primo, su factorial, la suma de sus cifras y cuántos primos hay hasta él, usando tus funciones.</li>
-  <li>Añade también una lista con varios precios: aplícale un descuento con <code>aplicar_descuento</code> y muéstrala antes y después.</li>
+<p>Cada función debe llevar un <strong>docstring</strong> que explique qué hace. Las funciones no deben pedir datos con <code>input</code> ni mostrar nada con <code>print</code>: reciben los datos por parámetros y devuelven el resultado.</p>
+<p>Al final del archivo, escribe un pequeño <strong>programa principal</strong> que pida un número al usuario y muestre si es primo, su factorial, la suma de sus cifras y cuántos primos hay hasta él, usando tus funciones. Añade también una lista con varios precios, aplícale un descuento con <code>aplicar_descuento</code> y muéstrala antes y después.</p>
+<h2 id="t3-comprueba-tu-trabajo-antes-de-entregarlo">Comprueba tu trabajo antes de entregarlo</h2>
+<p>Descarga el archivo <strong>test_ut3.py</strong> que hay más abajo y guárdalo en la misma carpeta que tu <code>funciones.py</code>. Ábrelo en VS Code y ejecútalo: verás <em>OK</em> o <em>FALLA</em> en cada prueba y, al final, cuántas superas. Si alguna falla, revisa esa función. No modifiques el archivo de pruebas.</p>
+<h2 id="t3-como-entregar-la-tarea">Cómo entregar la tarea</h2>
+<ul>
+<li>Entrega <strong>solo el archivo <code>funciones.py</code></strong> (no el de pruebas). No hace falta documento Word, PDF ni capturas de pantalla.</li>
+<li>Antes de entregarlo, ejecútalo en VS Code y comprueba que funciona.</li>
+<li>Para subirlo: pulsa <strong>Agregar entrega</strong>, arrastra el archivo <code>funciones.py</code> al recuadro (o pulsa el icono de añadir archivo y búscalo en tu carpeta <em>python</em>) y pulsa <strong>Guardar cambios</strong>.</li>
+<li>Fecha límite: <strong>jueves 14 de enero de 2027 a las 23:59</strong>.</li>
 </ul>
-
-<h3 id="t3-pruebas">Comprueba tu trabajo antes de entregarlo</h3>
-<p>En la tarea del aula hay un archivo <code>test_ut3.py</code>. Descárgalo y guárdalo en la misma carpeta que <code>funciones.py</code>. Ejecútalo en VS Code: verás <strong>OK</strong> o <strong>FALLA</strong> en cada prueba y, al final, cuántas superas. Si alguna falla, revisa esa función. No modifiques el archivo de pruebas.</p>
-
-<h2 id="t3-entrega">Cómo entregar</h2>
-<ul class="pts">
-  <li>Entrega solo <code>funciones.py</code> (no el de pruebas). Sin Word, PDF ni capturas.</li>
-  <li>Antes, ejecútalo en VS Code y comprueba que funciona.</li>
-  <li>En la plataforma: <em>Agregar entrega</em>, arrastra <code>funciones.py</code> (o usa el icono de añadir archivo desde tu carpeta python) y <em>Guardar cambios</em>.</li>
-</ul>
+<h2 id="t3-calificacion">Calificación</h2>
+<p>Esta tarea no lleva nota numérica: se calificará como <strong>Corregido</strong> y recibirás comentarios con los fallos que haya que mejorar.</p>
 </article>
 
 </main>
@@ -5318,7 +4850,7 @@ Gracias por usar el cajero.</pre>
     const li=document.createElement('li');
     const btn=document.createElement('button');
     btn.type='button'; btn.className='tema-btn'; btn.dataset.target=t.id;
-    const label=isTarea(t)?'Tarea UT0'+(t.dataset.num.slice(1)||'1'):isAnexo(t)?'Anexo '+t.dataset.num:isEj(t)?({E1:'Ejercicios UT1.1',E2:'Ejercicios UT1.2',E3:'Ejercicios Tema 2',E4:'Ejercicios Tema 3'}[t.dataset.num]||'Ejercicios '+t.dataset.num.slice(1)):'Tema '+t.dataset.num;
+    const label=isTarea(t)?'Tarea UT0'+(t.dataset.num.slice(1)||'1'):isAnexo(t)?'Anexo '+t.dataset.num:t.dataset.num==='E0'?'Antes de empezar':isEj(t)?'Ejercicios Tema '+t.dataset.num.slice(1):'Tema '+t.dataset.num;
     btn.innerHTML='<span class="n">'+t.dataset.num+'</span><span>'+label+'</span>';
     const sub=document.createElement('div'); sub.className='sub'; sub.hidden=true;
     t.querySelectorAll('h2[id],h3[id]').forEach(h=>{
