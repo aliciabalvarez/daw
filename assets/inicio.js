@@ -126,10 +126,11 @@
     return D.temario.filter(t => conTarea(t) && finReal(t) && !tareaHecha(t))
       .map(t => ({ t, a: asig(t.asig), d: finReal(t) })).sort((p, q) => p.d - q.d);
   }
-  // Unidades sin tarea que aún no han terminado: salen en "Próximas entregas" con la etiqueta «Sin tarea»
+  // Unidades sin tarea no completadas: salen en "Próximas entregas" con la etiqueta «Sin tarea»,
+  // también cuando ya ha pasado el fin de la unidad, hasta que se marquen (con la nota de la evaluación)
   // (no cuentan en los contadores de arriba ni en el temario)
   function sinTareaProximas() {
-    return D.temario.filter(t => t.sinTarea && finReal(t) && t.estado !== 'Terminado' && startOfDay(finReal(t)) >= HOY)
+    return D.temario.filter(t => t.sinTarea && finReal(t) && t.estado !== 'Terminado')
       .map(t => ({ t, a: asig(t.asig), d: finReal(t), sin: true }));
   }
   function pintarHoySub() {
