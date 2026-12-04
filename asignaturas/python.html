@@ -3176,12 +3176,61 @@ print(msg)</pre>
 <p>Desde el explorador de VSCode (panel izquierdo) puedes crear archivos y carpetas nuevas con los iconos de la barra superior.</p>
 </article>
 
-<!-- ===================== EJERCICIOS TEMA 1 ===================== -->
-<article class="tema" id="ej-t1" data-num="E1" data-title="Ejercicios Tema 1">
+<!-- ===================== EJERCICIOS UT1.1 ===================== -->
+<article class="tema" id="ej-t2" data-num="E1" data-title="Ejercicios UT1.1">
 <p class="tema-label">Ejercicios Tema 1</p>
-<h1>Ejercicios Tema 1</h1>
+<h1>Ejercicios UT1.1</h1>
+<p class="intro">Primera entrega de ejercicios del Tema 1. En el enunciado del aula se titula «UT 02: Ejercicios de variables y datos» y los archivos se llaman <code>UT02_Ej0N…</code>, pero son del <strong>Tema 1</strong>. 6 programas sin condicionales, bucles ni estructuras. Practican variables, operadores, casting, conversión de bases y manipulación de cadenas.</p>
+<p><a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=153651" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 Enunciado en el aula</a></p>
+
+<h2 id="e2-1">1. UT02_Ej01_AreaCirculo.py</h2>
+<p>Pide el radio en centímetros y calcula el área del círculo (π × r²) en tres unidades:</p>
+<ul class="pts">
+  <li><strong>mm²</strong> → multiplica el área en cm² × 100</li>
+  <li><strong>cm²</strong> → <code>3.14159 * radio ** 2</code></li>
+  <li><strong>m²</strong> → divide el área en cm² entre 10 000</li>
+</ul>
+
+<h2 id="e2-2">2. UT02_Ej02_NumerosBinarios.py</h2>
+<p>Pide un número en base decimal y muestra:</p>
+<ul class="pts">
+  <li>Su representación en <strong>binario</strong>: <code>bin(n)</code></li>
+  <li>Su representación en <strong>hexadecimal</strong>: <code>hex(n)</code></li>
+</ul>
+
+<h2 id="e2-3">3. UT02_Ej03_NumCifras.py</h2>
+<p>Pide un número entero al usuario y muestra cuántos dígitos tiene.</p>
+<div class="key">🔑 Convierte el número a string con <code>str()</code> y aplica <code>len()</code>.</div>
+
+<h2 id="e2-4">4. UT02_Ej04_ConjuntoEdades.py</h2>
+<p>Pide nombre y edad a 3 personas. Muestra los datos de cada una y la edad media de las tres.</p>
+<div class="key">🔑 Edad media: <code>(edad1 + edad2 + edad3) / 3</code>.</div>
+
+<h2 id="e2-5">5. UT02_Ej05_TablaMultiplicar.py</h2>
+<p>Pide un número entre 0 y 9 y muestra su tabla de multiplicar del 1 al 10, con marcos de separación (ej: <code>"====="</code>) y un mensaje de despedida.</p>
+<pre>print("=" * 20)
+print(f"{n} x 1 = {n*1}")
+print(f"{n} x 2 = {n*2}")
+<span class="c"># ... hasta x 10</span>
+print("=" * 20)
+print("¡Hasta luego!")</pre>
+<div class="key">🔑 Puedes repetir el separador con <code>"=" * 20</code> sin bucles.</div>
+
+<h2 id="e2-6">6. UT02_Ej06_LongitudCadena.py</h2>
+<p>Pide un mensaje de texto al usuario y muestra:</p>
+<ul class="pts">
+  <li>El número de letras: <code>len(texto)</code></li>
+  <li>El número de palabras: <code>len(texto.split())</code></li>
+  <li>Las palabras separadas por comas: <code>", ".join(texto.split())</code></li>
+</ul>
+</article>
+
+<!-- ===================== EJERCICIOS UT1.2 ===================== -->
+<article class="tema" id="ej-t1" data-num="E2" data-title="Ejercicios UT1.2.">
+<p class="tema-label">Ejercicios Tema 1</p>
+<h1>Ejercicios UT1.2.</h1>
 <p class="intro">13 ejercicios prácticos sobre los contenidos del Tema 1: strings, booleanos, operadores, casting, input y operaciones básicas. Sin condicionales ni bucles.</p>
-<p><a href="Ejercicios_UT1.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 PDF original</a></p>
+<p><a href="https://aulavirtual32.educa.madrid.org/ies.lapaz.alcobendas/mod/assign/view.php?id=154839" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 Enunciado en el aula</a></p>
 
 <h2 id="e1-1">1. Comprobador de Palíndromos</h2>
 <p>Determina si una palabra se lee igual al derecho que al revés (ej: "radar", "oso").</p>
@@ -3284,55 +3333,6 @@ print(msg)</pre>
   <li>Imprime las tres cadenas separadas por <code>-</code> en una sola línea.</li>
 </ul>
 <div class="key">🔑 Posiciones en Python empiezan en 0. La mitad de una cadena: <code>len(texto)//2</code> (división entera).</div>
-</article>
-
-<!-- ===================== EJERCICIOS UT02 ===================== -->
-<article class="tema" id="ej-t2" data-num="E2" data-title="UT02: Ejercicios de variables y datos">
-<p class="tema-label">UT02 · Ejercicios</p>
-<h1>UT02: Ejercicios de variables y datos</h1>
-<p class="intro">6 programas sin condicionales, bucles ni estructuras. Practican variables, operadores, casting, conversión de bases y manipulación de cadenas.</p>
-<p><a href="Ejercicios_UT2.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .9rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.93rem">📄 PDF original</a></p>
-
-<h2 id="e2-1">1. UT02_Ej01_AreaCirculo.py</h2>
-<p>Pide el radio en centímetros y calcula el área del círculo (π × r²) en tres unidades:</p>
-<ul class="pts">
-  <li><strong>mm²</strong> → multiplica el área en cm² × 100</li>
-  <li><strong>cm²</strong> → <code>3.14159 * radio ** 2</code></li>
-  <li><strong>m²</strong> → divide el área en cm² entre 10 000</li>
-</ul>
-
-<h2 id="e2-2">2. UT02_Ej02_NumerosBinarios.py</h2>
-<p>Pide un número en base decimal y muestra:</p>
-<ul class="pts">
-  <li>Su representación en <strong>binario</strong>: <code>bin(n)</code></li>
-  <li>Su representación en <strong>hexadecimal</strong>: <code>hex(n)</code></li>
-</ul>
-
-<h2 id="e2-3">3. UT02_Ej03_NumCifras.py</h2>
-<p>Pide un número entero al usuario y muestra cuántos dígitos tiene.</p>
-<div class="key">🔑 Convierte el número a string con <code>str()</code> y aplica <code>len()</code>.</div>
-
-<h2 id="e2-4">4. UT02_Ej04_ConjuntoEdades.py</h2>
-<p>Pide nombre y edad a 3 personas. Muestra los datos de cada una y la edad media de las tres.</p>
-<div class="key">🔑 Edad media: <code>(edad1 + edad2 + edad3) / 3</code>.</div>
-
-<h2 id="e2-5">5. UT02_Ej05_TablaMultiplicar.py</h2>
-<p>Pide un número entre 0 y 9 y muestra su tabla de multiplicar del 1 al 10, con marcos de separación (ej: <code>"====="</code>) y un mensaje de despedida.</p>
-<pre>print("=" * 20)
-print(f"{n} x 1 = {n*1}")
-print(f"{n} x 2 = {n*2}")
-<span class="c"># ... hasta x 10</span>
-print("=" * 20)
-print("¡Hasta luego!")</pre>
-<div class="key">🔑 Puedes repetir el separador con <code>"=" * 20</code> sin bucles.</div>
-
-<h2 id="e2-6">6. UT02_Ej06_LongitudCadena.py</h2>
-<p>Pide un mensaje de texto al usuario y muestra:</p>
-<ul class="pts">
-  <li>El número de letras: <code>len(texto)</code></li>
-  <li>El número de palabras: <code>len(texto.split())</code></li>
-  <li>Las palabras separadas por comas: <code>", ".join(texto.split())</code></li>
-</ul>
 </article>
 
 
@@ -5318,7 +5318,7 @@ Gracias por usar el cajero.</pre>
     const li=document.createElement('li');
     const btn=document.createElement('button');
     btn.type='button'; btn.className='tema-btn'; btn.dataset.target=t.id;
-    const label=isTarea(t)?'Tarea UT0'+(t.dataset.num.slice(1)||'1'):isAnexo(t)?'Anexo '+t.dataset.num:isEj(t)?({E3:'Ejercicios Tema 2',E4:'Ejercicios Tema 3'}[t.dataset.num]||'Ejercicios '+t.dataset.num.slice(1)):'Tema '+t.dataset.num;
+    const label=isTarea(t)?'Tarea UT0'+(t.dataset.num.slice(1)||'1'):isAnexo(t)?'Anexo '+t.dataset.num:isEj(t)?({E1:'Ejercicios UT1.1',E2:'Ejercicios UT1.2',E3:'Ejercicios Tema 2',E4:'Ejercicios Tema 3'}[t.dataset.num]||'Ejercicios '+t.dataset.num.slice(1)):'Tema '+t.dataset.num;
     btn.innerHTML='<span class="n">'+t.dataset.num+'</span><span>'+label+'</span>';
     const sub=document.createElement('div'); sub.className='sub'; sub.hidden=true;
     t.querySelectorAll('h2[id],h3[id]').forEach(h=>{
